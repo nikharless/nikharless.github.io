@@ -10,44 +10,42 @@ last-modified: October 25, 2026
                 <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
                 <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Meaningful images must have a descriptive text alternative that conveys the same information as the image in context.
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> An informative image must have a descriptive text alternative that conveys the same information as the image in context.
                     <ul>
-                        <li>If the image does not provide any information not already conveyed elsewhere on the page, it may be considered redundant. Check against <a href="{{ checkpoint_data["110104"].link | relative_url }}">{{ checkpoint_data["110104"].name }}</a>.</li>
+                        <li>If an image does not provide any information not already conveyed elsewhere on the page, it may be considered redundant and purely decorative. Check against <a href="{{ checkpoint_data["110102"].link | relative_url }}">{{ checkpoint_data["110102"].name }}</a>.</li>
                     </ul>
                 </li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Meaningful images must not be presented as background images.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If the image contains meaningful text, the text alternative must contain that exact text.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives for meaningful images should not include words such as "image" or "graphic".</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Information conveyed by an informative background image must be available as text.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Informative text shown in an image must be included in the text alternative or be available elsewhere in the content.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative for an informative image should not include words such as "image" or "graphic". The image role provides this information.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Trademarks, copyright symbols, etc. on an image should be included in the text alternative.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives should be as succinct as possible.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative should be concise, preferably a short phrase or sentence.</li>
             </ul>
 
-            <p>Methods for providing text alternatives for meaningful images include the following:</p>
+            <p>Methods for providing text alternatives for informative images include the following:</p>
             <ul>
-                <li><code>alt</code> attribute value</li>
-                <li><code>title</code> attribute value</li>
-                <li><code>aria-label</code> property</li>
-                <li><code>aria-labelledby</code> property</li>
-                <li>CSS clipped text</li>
+                <li>Use <code>alt</code> for any <code>&lt;img&gt;</code>.</li>
+                <li>Use <code>&lt;title&gt;</code> for any inline <code>&lt;svg&gt;</code>, along with <code>aria-labelledby</code> pointing to the <code>&lt;title&gt;</code>.</li>
+                <li>Use <code>aria-labelledby</code> for other image types, such as CSS background images or emojis, pointing to visible or hidden text.</li>
+                <li>Use <code>aria-label</code> for other image types when no visible or hidden text exists.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
-            <p>Text alternatives depend on context. The same image might convey different information in different situations.</p>
+            <p>An informative image is an image that conveys information not otherwise available in text. The appropriate text alternative depends on the context. The same image might convey different information in different situations, and it generally isn't a literal description of the image.</p>
 
             <h3>Example</h3>
             <img src="{{ '/assets/images/110102-fallingwater_640.jpg' | relative_url }}" alt="Frank Lloyd Wright's Fallingwater" />
             <p>If this image were used in an article about Frank Lloyd Wright, the text alternative might be "Frank Lloyd Wright's Fallingwater". However, if it were in a tutorial about photography, it might include information relevant to the lesson's content.</p>
-
         </div>
 
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Are there meaningful non-interactive images on the page?</h3>
+            <h3 id="test1">Are there informative non-interactive images on the page?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the meaningful image have a text alternative?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the informative image have a text alternative?</span>
                     <ul role="group">
                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative serve the same purpose as the image?</span>
                             <ul role="group">
@@ -67,16 +65,16 @@ last-modified: October 25, 2026
                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is there text on the page that conveys the same information as the image?</span>
                             <ul role="group">
                                 <li role="treeitem" class="na"><span><strong>Yes</strong>; This checkpoint is not applicable. Test under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></span></li>
-                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an <code>&lt;img&gt;</code> element?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image an <code>&lt;img&gt;</code>?</span>
                                     <ul role="group">
                                         <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010101"].name }}.</a></span></li>
-                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an <code>&lt;svg&gt;</code> element?</span>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image an inline <code>&lt;svg&gt;</code>?</span>
                                             <ul role="group">
                                                 <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010102"].name }}.</a></span></li>
                                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image a CSS background image?</span>
                                                     <ul role="group">
                                                         <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010103"].name }}.</a></span></li>
-                                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image a meaningful emoji?</span>
+                                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image an informative emoji?</span>
                                                             <ul role="group">
                                                                 <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010104"].name }}.</a></span></li>
                                                                 <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010105"].name }}.</a></span></li>
@@ -95,7 +93,7 @@ last-modified: October 25, 2026
                 <li role="treeitem" class="na"><span><strong>No</strong>; This checkpoint is not applicable.</span></li>
             </ul>
 
-            <h3 id="test2">Are there meaningful images which change dynamically?</h3>
+            <h3 id="test2">Are there informative images which change dynamically?</h3>
             <ul role="tree" aria-labelledby="test2">
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative change to match the current image?</span>
                     <ul role="group">
@@ -118,19 +116,19 @@ last-modified: October 25, 2026
 
             <h4>Screen Reader</h4>
             <ol>
-                <li>Locate each meaningful image on the page using one or more of the following methods:
+                <li>Locate each informative image on the page using one or more of the following methods:
                     <ul>
                         <li><strong>Windows / NVDA</strong>: Use the <kbd>G</kbd> key to cycle through images.</li>
                         <li><strong>MacOS / VoiceOver</strong>: Use <kbd>VO+Command+G</kbd> to cycle through images.</li>
                     </ul>
                 </li>
-                <li>Verify that each meaningful image has a text alternative which accurately describes its purpose.</li>
+                <li>Verify that each informative image has a text alternative which accurately describes its purpose.</li>
             </ol>
 
             <h3>Mobile</h3>
             <ol>
                 <li>For iOS devices, <a href="https://support.apple.com/en-us/111799">turn off image recognition features</a>.</li>
-                <li>Navigate to each meaningful image.</li>
+                <li>Navigate to each informative image.</li>
                 <li>Verify that the name spoken by the screen reader accurately describes the purpose of the image.</li>
             </ol>
 
@@ -153,7 +151,7 @@ last-modified: October 25, 2026
 
             <h3>Verify the text alternatives are sufficient.</h3>
             <ol>
-                <li>Locate each meaningful image in the PDF using one or more of the following methods:
+                <li>Locate each informative image in the PDF using one or more of the following methods:
                     <ul>
                         <li>Visually</li>
                         <li><strong>Windows / NVDA</strong>: Use the <kbd>G</kbd> key to cycle through images.</li>
@@ -220,7 +218,9 @@ last-modified: October 25, 2026
 
             <h3>Additional Information</h3>
             <ul>
+                <li><a href="https://www.w3.org/WAI/tutorials/images/informative/">W3C WAI Images Tutorial: Informative Images</a></li>
                 <li><a href="https://ictbaseline.access-board.gov/web-baselines/06Images/">Section 508 ICT Testing Baseline Portfolio: Images (Web)</a></li>
+                <li><a href="https://www.section508.gov/create/alternative-text/">Section 508: Content Creation: Authoring Meaningful Alternative Text</a></li>
                 <li><a href="https://webaim.org/techniques/alttext/">WebAIM: Alternative Text</a></li>
                 <li><a href="https://webaim.org/techniques/css/invisiblecontent/#absolutepositioning">WebAIM: CSS in Action - Invisible Content Just for Screen Reader Users</a></li>
                 <li><a href="https://fontawesome.com/v4/accessibility/">Font Awesome & Accessibility</a></li>
@@ -228,4 +228,4 @@ last-modified: October 25, 2026
                 <li><a href="https://uxdesign.cc/how-to-write-an-image-description-2f30d3bf5546">How to write an image description</a></li>
                 <li><a href="https://18f.gsa.gov/2015/03/24/making-twitter-images-more-accessible/">18F: Making Twitter images accessible</a></li>
             </ul>
-        </div>
+        </div 
