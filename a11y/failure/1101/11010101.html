@@ -69,16 +69,38 @@ last-modified: November 29, 2026
 
                 <h3><code>title</code></h3>
                 <p>The <code>title</code> attribute provides a visual tooltip, and it is generally <a href="https://www.powermapper.com/tests/screen-readers/labelling/img-title/">read by screen readers</a>. However, it is not guaranteed to work across all environments and should be tested across a range of screen readers and browsers.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, An artist's concept of a NASA Mars Exploration Rover on the surface of Mars.
 "</li>
                 </ul>
+
                 <div class="example">
                     <p><img src="{{ '/assets/images/11010201-mars-rover.png' | relative_url }}" title="An artist's concept of a NASA Mars Exploration Rover on the surface of Mars."></p>
                     <pre><code>&lt;img 
     src="mars-rover.png" 
     <strong>title="An artist's concept of a NASA Mars Exploration Rover on the surface of Mars."</strong>&gt;</code></pre>
+                </div>
+
+                <h3>Informational image within a link</h3>
+                <p>This link's function is to open a PDF file. The image's function within the link is to convey the file type. Since the link already contains text describing its target, the image's text alternative only needs to identify the target as a PDF.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, An artist's concept of a NASA Mars Exploration Rover on the surface of Mars.
+"</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="#">Download the User Guide <img src="{{ '/assets/images/110101-pdf-icon_60.png' | relative_url }}" width="24" height="24" alt="PDF"></a></p>
+
+                    <pre><code>&lt;a href="user-guide.pdf"&gt;
+    Download the User Guide 
+    &lt;img 
+        src="pdf-icon.png" 
+        alt="PDF"&gt;
+&lt;/a&gt;</code></pre>
                 </div>
             </div>
         </div>
