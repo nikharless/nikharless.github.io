@@ -11,74 +11,74 @@ last-modified: October 24, 2026
                 <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
                 <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If a control is labeled with only an image AND the control itself does not have alternative text, the image must have alternative text which describes the function or destination of the control.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If a control is labeled with only an image, and the control itself does not have an accessible name, the image must have a text alternative that describes the function or destination of the control.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If a control is labeled with both an image and text:
                     <ul>
                         <li>If the image provides information not conveyed by the associated text, the image's alternative text along with the visible text must together describe the function or destination of the control.</li>
-                        <li>If the image does not provide any information not conveyed by the associated text, check against <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
+                        <li>If the image does not provide any information not conveyed by the associated text, check against <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}</a>.</li>
                     </ul>
                 </li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Client-side image map <code>&lt;area&gt;</code> elements must have alternative text describing the area of the image it represents.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Server-side image maps must have an alternative list of accessible links.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If the image contains meaningful text, the text alternative must contain that exact text.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives for linked images should not duplicate adjacent link text for the same destination. Combine the image and text into a single link and check the image against <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives for functional images should not include words such as "link" or "button".</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Client-side image map active <code>&lt;area&gt;</code> elements must have a text alternative describing the purpose of its link.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Informative text shown in an image must be included in the text alternative or be available elsewhere in the content.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternatives for a linked image should not duplicate adjacent link text for the same destination. Combine the image and text into a single link and check the image against <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}</a>.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative for a functional image should not include words such as "graphic", "image", "link" or "button". The role provides this information.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Trademarks, copyright symbols, etc. on an image should be included in the text alternative.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives should be as succinct as possible.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative should be concise, preferably a short phrase or sentence.</li>
             </ul>
 
             <p>Text alternatives for functional images include the following:</p>
             <ul>
-                <li><code>alt</code> attribute value</li>
-                <li><code>title</code> attribute value</li>
-                <li><code>aria-label</code> property</li>
-                <li><code>aria-labelledby</code> property</li>
+                <li>Use <code>alt</code> for an <code>&lt;img&gt;</code> inside a link or an <code>&lt;input type="image"&gt;</code>.</li>
+                <li>Use <code>&lt;title&gt;</code> for an inline <code>&lt;svg&gt;</code> inside a link.</li>
+                <li>Use <code>aria-labelledby</code> on a control that contains only an image, and point it to visible or hidden text.</li>
+                <li>Use <code>aria-label</code> on a control that contains only an image when there is no visible or hidden text.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
+            <p>Functional images are images that are interactive, such as images within links or controls. The text alternative should convey the function of the control rather than a description of the image.</p>
 
             <h3>Examples</h3>
-            <p>Functional images include the following:</p>
-            <h4>Image as Link</h4>
+            
+            <h4>Image as the only content within a link</h4>
             <p>This link's function on the site is to view the home page, so this is what the text alternative should describe. The fact that it is a logo is not relevant and should not be included in the text alternative.</p>
             <p><a href="#"><img src="{{ '/assets/images/110101-github-mark.png' | relative_url }}" width="60" height="60" alt="GitHub home"></a></p>
             <pre><code>&lt;a href="http://github.com"&gt;
     &lt;img 
-    src="github-mark.png" 
-    <strong>alt="GitHub home"</strong>&gt;
+        src="github-mark.png" 
+        <strong>alt="GitHub home"</strong>&gt;
 &lt;/a&gt;</code></pre>
 
-            <h4>Informational Image within Link</h4>
+            <h4>Informational image within a link</h4>
             <p>This link's function is to open a PDF file. The image's function within the link is to convey the file type. Since the link already contains text describing its target, the image's text alternative only needs to identify the target as a PDF.</p>
             <p><a href="#">Download the User Guide <img src="{{ '/assets/images/110101-pdf-icon_60.png' | relative_url }}" width="24" height="24" alt="PDF"></a></p>
             <pre><code>&lt;a href="user-guide.pdf"&gt;
     Download the User Guide 
     &lt;img 
-    src="pdf-icon.png" 
-    <strong>alt="PDF"</strong>&gt;
+        src="pdf-icon.png" 
+        <strong>alt="PDF"</strong>&gt;
 &lt;/a&gt;</code></pre>
 
-            <h4>Image as Button</h4>
-            <p>This button's function is to add an item to the cart, so this is what the text alternative should convey. Using "Shopping Cart" would be inappropriate, as that does not describe the actual function, and the user would assume that they are going to a page displaying their cart contents.</p>
-            <p>Because the image is within a <code>&lt;button&gt;</code>, it's best to attach the alternative text to the button rather than the image. This prevents the screen reader from unnecessarily saying "graphic". In this case, the <code>&lt;img&gt;</code> should have a null <code>alt</code> attribute.</p>
+            <h4>Image as the only content within a button</h4>
+            <p>This button's function is to add an item to the cart, so this is what the text alternative should convey. Using "Shopping Cart" would be inappropriate, as that does not describe the actual function, and the user may assume that they are going to a page displaying their cart contents.</p>
+            <p>Because the image is within a <code>&lt;button&gt;</code>, it's best to attach the text alternative to the button rather than the image. This prevents the screen reader from unnecessarily saying "graphic." In this case, the <code>&lt;img&gt;</code> should have <code>alt=""</code>.</p>
             <p><button aria-label="Add to Cart" style="background-color: transparent; border: 0;"><img src="{{ '/assets/images/110101-shopping-cart.png' | relative_url }}" alt=""></button></p>
             <pre><code>&lt;button <strong>aria-label="Add to Cart"</strong>&gt;
     &lt;img 
-    src="shopping-cart.png" 
-    <strong>alt=""</strong>&gt;
+        src="shopping-cart.png" 
+        <strong>alt=""</strong>&gt;
 &lt;/button&gt;</code></pre>
 
-            <h4>Input Image</h4>
+            <h4>Input image</h4>
             <p>This button's function is to submit a form and continue to the next step in a process, so this is what the text alternative should convey.</p>
             <p><input type="image" src="{{ '/assets/images/110101-next-arrow_60.png' | relative_url }}" alt="Submit and continue"></p>
             <pre><code>&lt;input type="image" 
     src="next-button.png" 
     <strong>alt="Submit and continue"</strong>&gt;</code></pre>
 
-           <h4>Client-side Image Map</h4>
-            <p>Each circle on this example image is an <code>&lt;area&gt;</code> which is a link. The alt text for each area must describe the target of the link.</p>
+           <h4>Client-side image map</h4>
+            <p>Each circle on this example image is an <code>&lt;area&gt;</code> with a link. The alt text for each area must describe the target of the link.</p>
             <img src="{{ '/assets/images/110101-infographic.png' | relative_url }}"
              alt="Steps of the Process"
              usemap="#csimap">
@@ -138,11 +138,11 @@ last-modified: October 24, 2026
                             <ul role="group">
                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative repeat the text already within the link or button?</span>
                                     <ul role="group">
-                                        <li role="treeitem" class="na"><span><strong>Yes</strong>; The image is redundant. Test under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></span></li>
+                                        <li role="treeitem" class="na"><span><strong>Yes</strong>; The image is redundant. Test under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}</a>.</span></li>
                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the text alternative accurately describe the purpose of the image?</span>
                                             <ul role="group">
                                                 <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010208"].name }}.</a></span></li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010208"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
                                     </ul>
@@ -152,10 +152,10 @@ last-modified: October 24, 2026
                                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative accurately describe the purpose of the image?</span>
                                             <ul role="group">
                                                 <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010211"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010211"].name }}.</a></span></li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010211"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010211"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
-                                        <li role="treeitem" class="na"><span><strong>No</strong>; The image is redundant. Test under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></span></li>
+                                        <li role="treeitem" class="na"><span><strong>No</strong>; The image is redundant. Test under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}</a>.</span></li>
                                     </ul>
                                 </li>
                             </ul>
@@ -165,7 +165,7 @@ last-modified: October 24, 2026
                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative accurately describe the purpose of the image?</span>
                                     <ul role="group">
                                         <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010208"].name }}.</a></span></li>
+                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010208"].name }}</a>.</span></li>
                                     </ul>
                                 </li>
                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the containing link or button have a text alternative?</span>
@@ -173,23 +173,23 @@ last-modified: October 24, 2026
                                         <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an <code>&lt;img&gt;</code> element?</span>
                                             <ul role="group">
-                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}.</a></span></li>
+                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}</a>.</span></li>
                                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an <code>&lt;svg&gt;</code> element?</span>
                                                     <ul role="group">
-                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}.</a></span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}</a>.</span></li>
                                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an <code>&lt;input type="image"&gt;</code> element?</span>
                                                             <ul role="group">
-                                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}.</a></span></li>
+                                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}</a>.</span></li>
                                                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image a CSS background image?</span>
                                                                     <ul role="group">
-                                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}.</a></span></li>
+                                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}</a>.</span></li>
                                                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in an image map <code>&lt;area&gt;</code> element?</span>
                                                                             <ul role="group">
-                                                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010205"].name }}.</a></span></li>
+                                                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010205"].name }}</a>.</span></li>
                                                                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image in a server-side image map?</span>
                                                                                     <ul role="group">
-                                                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010206"].name }}.</a></span></li>
-                                                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010207"].name }}.</a></span></li>
+                                                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010206"].name }}</a>.</span></li>
+                                                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010207"].name }}</a>.</span></li>
                                                                                     </ul>
                                                                                 </li>
                                                                             </ul>
@@ -216,7 +216,7 @@ last-modified: October 24, 2026
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the text alternative change to match the current functional image?</span>
                     <ul role="group">
                         <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010210"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010210"].name }}.</a></span></li>
+                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010210"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010210"].name }}</a>.</span></li>
                     </ul>
                 </li>
                 <li role="treeitem" class="na"><span><strong>No</strong>; This test is not applicable.</span></li>
