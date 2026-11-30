@@ -3,7 +3,7 @@ layout: default
 current: "11010201"
 criterion: "1101"
 checkpoint: "110102"
-last-modified: November 22, 2026
+last-modified: November 29, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -17,22 +17,25 @@ last-modified: November 22, 2026
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
                 Assistive technology does not receive a name that identifies the control’s purpose.
-
             </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                Add an <code>alt</code> attribute to the <code>&lt;img&gt;</code> that concisely conveys the control's purpose.
+                <p>Add a text alternative that concisely conveys the control's purpose.</p>
+                <ul>
+                    <li>For links, add <code>alt</code> to the <code>&lt;img&gt;</code> and give it text that conveys the link's purpose.</li>
+                    <li>For controls, add a text alternative to the control itself, and add <code>alt=""</code> to the <code>&lt;img&gt;</code>.</li>
+                </ul>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>Image as link</h3>
-                <p>The image is the only content in this link, and neither the link nor the image have an accessible name.</p>
+                <p>The image is the only content in this link, and neither the link nor the image has an accessible name.</p>
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "Unlabeled graphic link"</li>
@@ -64,7 +67,7 @@ last-modified: November 22, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Preferred: Link image with <code>alt</code> text</h3>
-                <p>A text alternative describing the link is added to the image using <code>alt</code>. Native HTML methods are preferred over ARIA solutions. The <code>alt</code> attribute also provides visible text for the button in situations where the image fails to load.</p>
+                <p>A text alternative describing the link is added to the image using <code>alt</code>. Native HTML methods are preferred over ARIA solutions. The <code>alt</code> attribute also provides visible text for the link in situations where the image fails to load.</p>
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "Our Parks graphic link"</li>
@@ -78,29 +81,33 @@ last-modified: November 22, 2026
 &lt;/a&gt;</code></pre>
                 </div>
 
-                <h3>Preferred: Button image with <code>alt</code> text</h3>
-                <p>A text alternative describing the button's function is added to the image using <code>alt</code>. Native HTML methods are preferred over ARIA solutions. The <code>alt</code> attribute also provides visible text for the button in situations where the image fails to load.</p>
-                <p>How a screen reader reads it:</p>
-                <ul>
-                    <li>NVDA 2026 / Chrome 158: "Share graphic button"</li>
-                </ul>
-                <div class="example">
-                    <button><img src="{{ '/assets/images/forward-arrow-icon.png' | relative_url }}" alt="Share" height="24" width="24"></button>
-                    <pre><code>&lt;button&gt;
-    &lt;img src="forward-arrow-icon.png" <strong>alt="Share"</strong>&gt;
-&lt;/button&gt;</code></pre>
-                </div>
-
                 <h3>Button with <code>aria-label</code></h3>
-                <p>An <code>aria-label</code> is added to the button, and the image is hidden with <code>alt=""</code>.</p>
+                <p>An <code>aria-label</code> is added to the button, and the image is hidden with <code>alt=""</code>. Placing the text alternative on the <code>&lt;button&gt;</code> prevents the screen reader from announcing both the image and the button roles.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "Share button"</li>
                 </ul>
+
                 <div class="example">
                     <button aria-label="Share"><img src="{{ '/assets/images/forward-arrow-icon.png' | relative_url }}" height="24" width="24" alt=""></button>
                     <pre><code>&lt;button <strong>aria-label="Share"</strong>&gt;
-    &lt;img src="forward-arrow-icon.png" alt=""&gt;
+    &lt;img src="forward-arrow-icon.png" <strong>alt=""</strong>&gt;
+&lt;/button&gt;</code></pre>
+                </div>
+
+                <h3>Button image with <code>alt</code> text</h3>
+                <p>A text alternative describing the button's function is added to the image using <code>alt</code>. The <code>alt</code> attribute also provides visible text for the button in situations where the image fails to load.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Share graphic button"</li>
+                </ul>
+
+                <div class="example">
+                    <button><img src="{{ '/assets/images/forward-arrow-icon.png' | relative_url }}" alt="Share" height="24" width="24"></button>
+                    <pre><code>&lt;button&gt;
+    &lt;img src="forward-arrow-icon.png" <strong>alt="Share"</strong>&gt;
 &lt;/button&gt;</code></pre>
                 </div>
             </div>
@@ -111,15 +118,15 @@ last-modified: November 22, 2026
             <div>
                 <ul>
                     <li><strong>Functional <code>&lt;svg&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}</a>.</li>
                     <li><strong><code>&lt;input&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}</a>.</li>
                     <li><strong>Functional CSS background images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}.</a></li>
-                    <li><strong>Meaningful non-interactive <code>&lt;img&gt;</code>:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010101"].name }}.</a></li>
-                    <li><strong>Decorative non-interactive <code>&lt;img&gt;</code>:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010401"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}</a>.</li>
+                    <li><strong>Informative non-interactive <code>&lt;img&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010101"].name }}</a>.</li>
+                    <li><strong>Decorative <code>&lt;img&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010401"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
