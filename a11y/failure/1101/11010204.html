@@ -43,6 +43,8 @@ last-modified: November 30, 2026
                     <style>
                         .action {
                             background-image: url("{{ '/assets/images/110101-shopping-cart.png' | relative_url }}");
+                            background-color: transparent; 
+                            border: 0;
                             width: 44px;
                             height: 44px;
                         }
@@ -80,8 +82,12 @@ last-modified: November 30, 2026
                 </div>
 
                 <h3>Font Awesome CSS Pseudo-element with <code>aria-label</code></h3>
-                <p>Icon fonts are commonly used in CSS pseudo-elements. This example uses <code>aria-label</code> to provide the accessible name.</p>
+                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> which automatically add <code>aria-hidden="true"</code> to all instances. While they say to add a <code>title</code> to remedy this, screen readers still do not identify it consistently. In order to get assistive technology to read the icon, enclose it in <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>aria-label</code>.</p>
                 <style>
+                    .fb {
+                        width: 48px;
+                        height: 48px;
+                    }
                     .fb::before {
                         display: inline-block;
                         text-rendering: auto;
@@ -92,7 +98,7 @@ last-modified: November 30, 2026
                         color: #4267B2;
                     }
                 </style>
-                <p><a href="https://www.facebook.com/niksebastianartist/"><span class="fb fa-brands fa-facebook" aria-label="Nik's Facebook Page"></span></a></p>
+                <p><a href="https://www.facebook.com/niksebastianartist/"><span role="img" class="fb fa-brands fa-facebook" title="Nik's Facebook Page"></span></a></p>
                 <pre><code>&lt;style&gt;
     .fb::before {
         display: inline-block;
