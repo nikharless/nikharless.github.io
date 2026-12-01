@@ -82,24 +82,31 @@ last-modified: November 30, 2026
                 </div>
 
                 <h3>Font Awesome CSS Pseudo-element with <code>aria-label</code></h3>
-                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> which automatically add <code>aria-hidden="true"</code> to all instances. While they say to add a <code>title</code> to remedy this, screen readers still do not identify it consistently. In order to get assistive technology to read the icon, enclose it in <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>aria-label</code>.</p>
-                <style>
-                    .fb {
-                        width: 48px;
-                        height: 48px;
-                    }
-                    .fb::before {
-                        display: inline-block;
-                        text-rendering: auto;
-                        -webkit-font-smoothing: antialiased;
-                        font: var(--fa-font-brands);
-                        font-size: 48px;
-                        content: "\f09a";
-                        color: #4267B2;
-                    }
-                </style>
-                <p><a href="https://www.facebook.com/niksebastianartist/"><span role="img" class="fb fa-brands fa-facebook" title="Nik's Facebook Page"></span></a></p>
-                <pre><code>&lt;style&gt;
+                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> which automatically add <code>aria-hidden="true"</code> to all instances. Their documentation suggests using <code>title</code> to remedy this. Use <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>title</code>.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Nik's Facebook Page link"</li>
+                </ul>
+
+                <div class="example">
+                    <style>
+                        .fb {
+                            width: 48px;
+                            height: 48px;
+                        }
+                        .fb::before {
+                            display: inline-block;
+                            text-rendering: auto;
+                            -webkit-font-smoothing: antialiased;
+                            font: var(--fa-font-brands);
+                            font-size: 48px;
+                            content: "\f09a";
+                            color: #4267B2;
+                        }
+                    </style>
+                    <p><a href="https://www.facebook.com/niksebastianartist/"><span role="img" class="fb fa-brands fa-facebook" title="Nik's Facebook Page"></span></a></p>
+                    <pre><code>&lt;style&gt;
     .fb::before {
         display: inline-block;
         text-rendering: auto;
@@ -108,7 +115,8 @@ last-modified: November 30, 2026
         content: "\f09a";
     }
 &lt;/style&gt;
-&lt;p&gt;&lt;a href="#"&gt;&lt;span class="fb fa-brands fa-facebook" <strong>aria-label="Nik's Facebook Page"</strong>&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+&lt;p&gt;&lt;a href="#"&gt;&lt;span class="fb fa-brands fa-facebook" <strong>role="img" title="Nik's Facebook Page"</strong>&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -117,13 +125,13 @@ last-modified: November 30, 2026
             <div>
                 <ul>
                     <li><strong>Functional <code>&lt;img&gt;</code>:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}</a>.</li>
                     <li><strong>Functional <code>&lt;svg&gt;</code>:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}</a>.</li>
                     <li><strong><code>&lt;input type="image"&gt;</code>:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}</a>.</li>
                     <li><strong>Informative non-interactive CSS background images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010103"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010103"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
