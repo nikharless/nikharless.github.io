@@ -3,39 +3,57 @@ layout: default
 current: "11010208"
 criterion: "1101"
 checkpoint: "110102"
-last-modified: October 31, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Text alternatives for functional images describe the control's purpose.</div>
+        	<div>The text alternative identifies the control’s purpose, such as the action of a button or the destination of a link.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A functional image has a text alternative, but it does not describe the control's purpose.</div>
+        	<div>Assistive technology users receive a text alternative that does not identify what the control does or where the link goes.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Change the text alternative to describe the control's purpose. The literal description of the image is usually irrelevant.</div>
+        	<div>Replace the image’s text alternative value with a concise text alternative that identifies the control’s purpose.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Search Button</h3>
-                <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="magnifying glass"></p>
-                <pre><code>&lt;input type="image" src="submit.png" <strong>alt="magnifying glass"</strong>&gt;</code></pre>
+                <h3>Search button</h3>
+                <p>The purpose of this button is to perform a search. The literal description of the image is irrelevant.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "magnifying glass button"</li>
+                </ul>
+
+                <div class="example">
+                    <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="magnifying glass"></p>
+                    <pre><code>&lt;input type="image" src="submit.png" <strong>alt="magnifying glass"</strong>&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Search Button</h3>
-                <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="Search"></p>
-                <pre><code>&lt;input type="image" src="submit.png" <strong>alt="Search"</strong>&gt;</code></pre>
+                <h3>Search button</h3>
+                <p>This example has a text alternative that describes the control's purpose.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Search button"</li>
+                </ul>
+
+                <div class="example">
+                    <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="Search"></p>
+                    <pre><code>&lt;input type="image" src="submit.png" <strong>alt="Search"</strong>&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -43,14 +61,10 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Meaningful non-interactive images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Informative non-interactive images:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010105"].name }}</a>.</li>
+                    <li><strong>Link description:</strong><br>
+                        File under <a href="{{ site.data["2404"]["2404"]["24040101"].link | relative_url }}">{{ site.data["2404"]["2404"]["24040101"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -59,8 +73,8 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for functional images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who cannot perceive the image need to know what action the control performs or where the link leads.</li>
+                    <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text description.</li>
                 </ul>
             </div>
         </div>
@@ -70,8 +84,8 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F13">Failure of Success Criterion 1.1.1 and 1.4.1 due to having a text alternative that does not include information that is conveyed by color differences in the image</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F30">Failure of Success Criterion 1.1.1 and 1.2.1 due to using text alternatives that are not alternatives (e.g., filenames or placeholder text)</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G82">G82: Providing a text alternative that identifies the purpose of interactive non-text content</a></li>
                     <li><a href="https://webaim.org/techniques/alttext/">WebAIM: Alternative Text</a></li>
                 </ul>
             </div>
