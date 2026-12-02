@@ -3,26 +3,27 @@ layout: default
 current: "11010204"
 criterion: "1101"
 checkpoint: "110102"
-last-modified: October 31, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>If a control contains only a CSS background image, the control has a text alternative that describes the control's purpose.</div>
+        	<div>Information conveyed by a CSS background image in a control is available in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A control contains only a CSS background image, and the control does not have a text alternative.</div>
+        	<div>When the control receives focus, assistive technology doesn't announce a name that identifies its purpose.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Add a text alternative that describes the purpose of the control using one of the following methods:
+        	<div>Add a text alternative that concisely conveys the control's purpose, such as one of the following:
                 <ul>
-                    <li>Add an <code>aria-label</code> attribute to the control element's tag, <strong>OR</strong></li>
-                    <li>Add an <code>aria-labelledby</code> attribute to the control element's tag and set the value to the <code>id</code> of the text used as a label, <strong>OR</strong></li>
-                    <li>Change the background image to an actual image element (e.g., <code>&lt;img&gt;</code>) and give the image a text alternative that describes the control's purpose.</li>
+                    <li>Change the background image to an actual image element (e.g., <code>&lt;img&gt;</code>) and give the image a text alternative that describes the control's purpose. See the passing example for <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}</a>.</li>
+                    <li>Place visually hidden text inside the control.</li>
+                    <li>Use <code>aria-label</code> on the control.</li>
+                    <li>Use <code>aria-labelledby</code> on the control and point it to existing visible or hidden text.</li>
                 </ul>
             </div>
         </div>
@@ -30,58 +31,82 @@ last-modified: October 31, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Custom Button</h3>
-                <style>
-                    #action {
-                        background-image: url("{{ '/assets/images/11010103-submit.png' | relative_url }}");
-                        width: 113px;
-                        height: 36px;
-                    }
-                </style>
-                <div tabindex="0" role="button" id="action"></div>
-                <pre><code>&lt;style&gt;
-    #action {
-        background-image: url("submit.png");
+                <h3>Custom button</h3>
+                <p>This button has a background image but no actual content or accessible name.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "button"</li>
+                </ul>
+
+                <div class="example">
+                    <style>
+                        .action {
+                            background-image: url("{{ '/assets/images/110101-shopping-cart.png' | relative_url }}");
+                            background-color: transparent; 
+                            border: 0;
+                            width: 44px;
+                            height: 44px;
+                        }
+                    </style>
+                    <button class="action"></button>
+                    <pre><code>&lt;style&gt;
+    .action {
+        background-image: url("shopping-cart.png");
     }
 &lt;/style&gt;
-&lt;div tabindex="0" role="button" id="action"&gt;&lt;/div&gt;</code></pre>
+&lt;button class="action"&gt;&lt;/button&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
-                <h3>Custom Button</h3>
-                <style>
-                    #action {
-                        background-image: url("{{ '/assets/images/11010103-submit.png' | relative_url }}");
-                        width: 113px;
-                        height: 36px;
-                    }
-                </style>
-                <div tabindex="0" role="button" id="action" aria-label="Submit"></div>
-                <pre><code>&lt;style&gt;
-    #action {
-        background-image: url("submit.png");
+                <h3>Custom button with hidden text</h3>
+                <p>This button has hidden text inside it to provide the accessible name.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Add to Cart button"</li>
+                </ul>
+
+                <div class="example">
+                    <button class="action"><span class="visually-hidden">Add to Cart</span></button>
+                    <pre><code>&lt;style&gt;
+    .action {
+        background-image: url("shopping-cart.png");
     }
 &lt;/style&gt;
-&lt;div tabindex="0" role="button" id="action" <strong>aria-label="Submit"</strong>&gt;&lt;/div&gt;</code></pre>
+&lt;button class="action"&gt;&lt;span class="visually-hidden"&gt;Add to Cart&lt;/span&gt;&lt;/button&gt;</code></pre>
+                </div>
 
-                <h3>Font Awesome CSS Pseudo-element</h3>
-                <p>Icon fonts are commonly used in CSS pseudo-elements.</p>
-                <style>
-                    .fb::before {
-                        display: inline-block;
-                        text-rendering: auto;
-                        -webkit-font-smoothing: antialiased;
-                        font: var(--fa-font-brands);
-                        font-size: 48px;
-                        content: "\f09a";
-                        color: #4267B2;
-                    }
-                </style>
-                <p><a href="https://www.facebook.com/niksebastianartist/"><span class="fb fa-brands fa-facebook" aria-label="Nik's Facebook Page"></span></a></p>
-                <pre><code>&lt;style&gt;
+                <h3>Font Awesome CSS Pseudo-element with <code>title</code></h3>
+                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> that automatically add <code>aria-hidden="true"</code> to all instances. Their documentation suggests using <code>title</code> to remedy this. Use <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>title</code>.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Nik's Facebook Page link"</li>
+                </ul>
+
+                <div class="example">
+                    <style>
+                        .fb {
+                            width: 48px;
+                            height: 48px;
+                        }
+                        .fb::before {
+                            display: inline-block;
+                            text-rendering: auto;
+                            -webkit-font-smoothing: antialiased;
+                            font: var(--fa-font-brands);
+                            font-size: 48px;
+                            content: "\f09a";
+                            color: #4267B2;
+                        }
+                    </style>
+                    <p><a href="https://www.facebook.com/niksebastianartist/"><span role="img" class="fb fa-brands fa-facebook" title="Nik's Facebook Page"></span></a></p>
+                    <pre><code>&lt;style&gt;
     .fb::before {
         display: inline-block;
         text-rendering: auto;
@@ -90,7 +115,8 @@ last-modified: October 31, 2026
         content: "\f09a";
     }
 &lt;/style&gt;
-&lt;p&gt;&lt;a href="#"&gt;&lt;span class="fb fa-brands fa-facebook" <strong>aria-label="Nik's Facebook Page"</strong>&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+&lt;p&gt;&lt;a href="#"&gt;&lt;span class="fb fa-brands fa-facebook" <strong>role="img" title="Nik's Facebook Page"</strong>&gt;&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -98,20 +124,14 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Functional <code>&lt;img&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}.</a></li>
-                    <li><strong>Functional <code>&lt;svg&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}.</a></li>
-                    <li><strong><code>&lt;input&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}.</a></li>
-                    <li><strong>Meaningful non-interactive images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Functional <code>&lt;img&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}</a>.</li>
+                    <li><strong>Functional inline <code>&lt;svg&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}</a>.</li>
+                    <li><strong><code>&lt;input type="image"&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}</a>.</li>
+                    <li><strong>Informative non-interactive CSS background image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010103"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -120,8 +140,8 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for functional images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People using assistive technology need to know what action the control performs.</li>
+                    <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text alternative describing the control.</li>
                 </ul>
             </div>
         </div>

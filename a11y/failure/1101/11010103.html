@@ -3,56 +3,138 @@ layout: default
 current: "11010103"
 criterion: "1101"
 checkpoint: "110101"
-last-modified: October 30, 2026
+last-modified: December 1, 2026
+css: background-image
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
             <h2 class="{{ sc.level }}">Expected Result</h2>
-            <div>Meaningful images are not CSS background images.</div>
+            <div>Information conveyed by a CSS background image is available in text.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Actual Result</h2>
-            <div>Meaningful image is a CSS background image.</div>
+            <div>People who can't see the background image can't access the information it conveys.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Solution</h2>
             <div>
-                <ol>
-                    <li>Mark up the image as a regular <code>&lt;img&gt;</code> element.</li>
-                    <li>Add an <code>alt</code> attribute to the <code>&lt;img&gt;</code> tag.</li>
-                    <li>Use CSS to position other elements over the image.</li>
-                </ol>
+                <p>Depending on the context, different solutions may be applicable such as the following:</p>
+
+                <ul>
+                    <li>Provide the information conveyed by the background image as text in the page content.</li>
+                    <li>If the image needs its own text alternative, use a foreground image with appropriate alternative text.</li>
+                    <li>If the image container is for the sole purpose of displaying the image, such as an icon font, add <code>role="img"</code> to the container and an <code>aria-label</code> describing the purpose of the image.</li>
+                </ul>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Example</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
+                <h3>CSS icons</h3>
+                <p>This icon has meaning, but it's displayed as a background image, so that meaning is not conveyed to assistive technology.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: No announcement</li>
+                </ul>
+
+                <div class="example">
+                    <p style="border: solid 1px red; border-radius: 5px;">
+                        <i class="fa-solid fa-circle-exclamation bad" style="margin: 8px;"></i> This information is out of date.
+                    </p>
+
+                    <pre><code>&lt;i class="fa-solid fa-circle-exclamation"&gt;&lt;/i&gt; This information is out of date.</code></pre>
+                </div>
+
                 <h3>Background Image with Text</h3>
                 <p>Assume this background image's text relates to the text content placed on top of it. In this case, the background image is meaningful and needs a text alternative.</p>
-                <p>If the element with the background image did not have other content inside it, you could use <code>role="img"</code> and <code>aria-label</code> to give it a text alternative. However, in that case, there's no reason not to just use the simpler <code>&lt;img alt="..."&gt;</code> markup.</p>
-                <p>Since the element does contain other content, it cannot have a text alternative. The screen reader will not read both. The image needs to be marked up as an image, and the block of text as a separate element positioned with CSS.</p>
-                <div style="width: 649px; height: 427px;">
-                    <img src="{{ 'assets/images/11010203-time-for-change.jpg' | relative_url }}" alt="Time for Change">
-                    <div id="divText">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.</div>
-                </div>
-                <pre><code>&lt;div style="width: 649px; height: 427px;"&gt;
-    &lt;img src="time-for-change.jpg" alt="Time for Change"&gt;
-    &lt;div id="divText">
+                <p>If the element with the background image didn't have other content inside it, you could use <code>role="img"</code> and <code>aria-label</code> to give it a text alternative. However, in that case, there's no reason not to just use the simpler <code>&lt;img alt="..."&gt;</code> markup.</p>
+                <p>Since the element does contain other content, it can't have a text alternative. The screen reader won't read both.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: No announcement</li>
+                </ul>
+
+                <div class="example">
+                    <div id="bg">
+                        <div class="divText">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.</div>
+                    </div>
+                    <pre><code>&lt;div style="background-image: url("time-for-change.jpg"); width: 649px; height: 427px;"&gt;
+    &lt;div class="divText">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.
     &lt;/div&gt;
 &lt;/div&gt;
 
-#divText {
-    width: 249;
+.divText {
+    width: 249px;
     margin-right: 400px;
-    margin-top: -350px;
     padding: 80px 0 20px 20px;
     color: white;
     background-color: rgba(0,0,0,0.5);
 }</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
+            <div>
+                <h3>Font Awesome CSS icon</h3>
+                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> that automatically add <code>aria-hidden="true"</code> to all instances. While they suggest adding a <code>title</code> to remedy this, screen readers still don't identify it consistently. In order to get assistive technology to read the icon, enclose it in <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>aria-label</code>.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, Warning"</li>
+                </ul>
+
+                <div class="example">
+                    <p style="border: solid 1px red; border-radius: 5px;">
+                        <span role="img" aria-label="Warning"><i class="fa-solid fa-circle-exclamation" style="margin: 8px; color: #dc143c;"></i></span> This information is out of date.
+                    </p>
+                    <pre><code>&lt;span <strong>role="img" aria-label="Warning"</strong>&gt;
+    &lt;i class="fa-solid fa-circle-exclamation"&gt;&lt;/i&gt;
+&lt;/span&gt; This information is out of date.</code></pre>
+                </div>
+
+                <h3>Image with overlaid text</h3>
+                <p>This image is marked up as a regular image, and the block of text as a separate element positioned with CSS.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, Time for Change"</li>
+                </ul>
+
+                <div class="example">
+                    <div style="position: relative; width: 649px; height: 427px;">
+                        <img src="{{ '/assets/images/11010203-time-for-change.jpg' | relative_url }}" alt="Time for Change" class="overlap-image">
+                        <div class="divText overlap-image">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.
+                        </div>
+                    </div>
+                    <pre><code>&lt;div style="position: relative; width: 649px; height: 427px;"&gt;
+    &lt;img src="time-for-change.jpg" <strong>alt="Time for Change"</strong> class="overlap-image"&gt;
+    &lt;div class="divText overlap-image"&gt;
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.
+    &lt;/div&gt;
+&lt;/div&gt;
+
+.overlap-image {
+    position: absolute;
+    top: 0;
+}
+
+.divText {
+    width: 249px;
+    margin-right: 400px;
+    padding: 80px 0 20px 20px;
+    color: white;
+    background-color: rgba(0,0,0,0.5);
+}</code></pre>
+                </div>
             </div>
         </div>
 
@@ -60,14 +142,10 @@ last-modified: October 30, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Functional images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Functional CSS background images:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}</a>.</li>
+                    <li><strong>Decorative CSS background images:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010402"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -76,7 +154,8 @@ last-modified: October 30, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for meaningful images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need to have a text alternative so that the image can be interpreted by assistive technology such as screen readers and braille devices.</li>
+                    <li><strong>Visual Impairment</strong>: People who suppress background images, including some users of high contrast settings, can lose information conveyed only through the background.</li>
                     <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
                 </ul>
             </div>
@@ -89,6 +168,7 @@ last-modified: October 30, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F3">Failure of Success Criterion 1.1.1 due to using CSS to include images that convey important information</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
+                    <li><a href="https://docs.fontawesome.com/web/dig-deeper/accessibility">Font Awesome: Accessibility</a></li>
                 </ul>
             </div>
         </div>

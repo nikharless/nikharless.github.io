@@ -1,17 +1,25 @@
 <!doctype html>
 {% assign root = site.data.site.root %}
 
-{% assign criterion_id = page.criterion | append: "" %}
-{% assign checkpoint_data = site.data[criterion_id][criterion_id] %}
+{% if page.criterion %}
+	{% assign criterion_id = page.criterion | append: "" %}
+	{% assign checkpoint_data = site.data[criterion_id][criterion_id] %}
+	{% assign sc = checkpoint_data[criterion_id] %}
+{% endif %}
+
 {% if page.checkpoint %}
 	{% assign checkpoint_id = page.checkpoint | append: "" %}
 	{% assign cp = checkpoint_data[checkpoint_id] %}
 {% endif %}
+
 {% assign current_id = page.current | append: "" %}
 {% assign current_length = current_id | size %}
 
-{% assign currentpg = checkpoint_data[current_id] %}
-{% assign sc = checkpoint_data[criterion_id] %}
+{% if page.criterion %}
+	{% assign currentpg = checkpoint_data[current_id] %}
+{% else %}
+	{% assign currentpg = site.data.site[current_id] %}
+{% endif %}
 
 <html lang="en">
 	<head>
@@ -48,21 +56,23 @@
 					{% assign checkpoint_list = site.data[criterion_id][checkpoint_list_key] %}
 					{% assign current_url = currentpg.link | relative_url %}
 
-					{% if checkpoint_list %}
-					  <nav class="checkpoints {{ sc.level }}" id="checkpoints" aria-label="Checkpoints">
-					    <h2>Checkpoints</h2>
-					    <ul>
-					      {% for item in checkpoint_list %}
-					        {% assign item_url = item.link | relative_url %}
-					        <li>
-					          <a href="{{ item_url }}"
-					             {% if current_url == item_url %}class="current" aria-current="page"{% endif %}>
-					            {{ item.name }}
-					          </a>
-					        </li>
-					      {% endfor %}
-					    </ul>
-					  </nav>
+					{% if current_length == 4 && checkpoint_list %}
+					<div class="block">
+						<nav class="checkpoints {{ sc.level }}" id="checkpoints" aria-label="Checkpoints">
+						    <h2>Checkpoints</h2>
+						    <ul>
+						      	{% for item in checkpoint_list %}
+						        	{% assign item_url = item.link | relative_url %}
+						        	<li>
+						          		<a href="{{ item_url }}"
+						             	{% if current_url == item_url %}class="current" aria-current="page"{% endif %}>
+						            	{{ item.name }}
+						          		</a>
+						        	</li>
+						      	{% endfor %}
+						    </ul>
+						</nav>
+					</div>
 					{% endif %}
 				</div>
 			</div>
@@ -72,16 +82,16 @@
 				var button2 = document.getElementById("accordion2id");
 				var button3 = document.getElementById("accordion3id");
 				var button4 = document.getElementById("accordion4id");
-				{% if page.guideline == "perceivable" %}
+				{% if sc.guideline == "perceivable" %}
 					button1.click();
 				{% endif %}
-				{% if page.guideline == "operable" %}
+				{% if sc.guideline == "operable" %}
 					button2.click();
 				{% endif %}
-				{% if page.guideline == "understandable" %}
+				{% if sc.guideline == "understandable" %}
 					button3.click();
 				{% endif %}
-				{% if page.guideline == "robust" %}
+				{% if sc.guideline == "robust" %}
 					button4.click();
 				{% endif %}
 			</script>

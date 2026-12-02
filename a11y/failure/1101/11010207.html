@@ -3,29 +3,34 @@ layout: default
 current: "11010207"
 criterion: "1101"
 checkpoint: "110102"
-last-modified: October 31, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
         	<div>
-                If a link or button contains only an image, AND the link or button itself doesn't have a text alternative, the image has a text alternative that describes the control's purpose.
+                Along with the control's text, the image's text alternative conveys the control’s purpose and the meaningful information in the image.
             </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
-                A link or button contains only an image, but the image does not have a text alternative, and the link or button does not have an accessible name.
+                Assistive technology users receive a text alternative that omits meaningful information conveyed by the image.
             </div>
         </div>
-        
+
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Add a text alternative that describes the control's purpose using one of the following methods:
+        	<div>
+                <p>Revise the image’s text alternative to convey the omitted information while ensuring that it, along with the control's text, identifies the action the control performs or the destination of the link.</p>
+
+                <p>If the image has no text alternative, add one using one of the following methods:</p>
                 <ul>
-                    <li>Add an <code>aria-label</code> attribute to the image element's tag, <strong>OR</strong></li>
-                    <li>Add an <code>aria-labelledby</code> attribute to the image element's tag, set to the <code>id</code> value of the text element to use as a label.</li>
+                    <li>Use <code>alt</code> for an <code>&lt;img&gt;</code>.</li>
+                    <li>Use <code>&lt;title&gt;</code> as the first child of an <code>&lt;svg&gt;</code>, and use <code>aria-labelledby</code> on the <code>&lt;svg&gt;</code>, pointing to the <code>&lt;title&gt;</code>.</li>
+                    <li>Use <code>aria-labelledby</code> to point to visible or hidden text.</li>
+                    <li>Use <code>aria-label</code> to provide the text alternative.</li>
                 </ul>
             </div>
         </div>
@@ -33,14 +38,44 @@ last-modified: October 31, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                    
+                <h3>Informational <code>&lt;img&gt;</code> within a link</h3>
+                <p>This image conveys the file type, which is meaningful information. Without a text alternative, assistive technology doesn't convey the type of file the link points to.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Download the User Guide link"</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/docs/test-page.pdf' | relative_url }}">Download the User Guide <img src="{{ '/assets/images/110101-pdf-icon_60.png' | relative_url }}" width="24" height="24"></a></p>
+                    <pre><code>&lt;a href="test-page.pdf"&gt;
+    Download the User Guide 
+    &lt;img src="pdf-icon.png"&gt;
+&lt;/a&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                    
+                <h3>Informational <code>&lt;img&gt;</code> within Link</h3>
+                <p>Since the link already contains text describing its target, the image's text alternative only needs to identify the target as a PDF.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Download the User Guide PDF link"</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/docs/test-page.pdf' | relative_url }}">Download the User Guide <img src="{{ '/assets/images/110101-pdf-icon_60.png' | relative_url }}" width="24" height="24" alt="PDF"></a></p>
+                    <pre><code>&lt;a href="test-page.pdf"&gt;
+    Download the User Guide 
+    &lt;img 
+    src="pdf-icon.png" 
+    <strong>alt="PDF"</strong>&gt;
+&lt;/a&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -48,22 +83,12 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Functional <code>&lt;img&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}.</a></li>
-                    <li><strong>Functional <code>&lt;svg&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}.</a></li>
-                    <li><strong><code>&lt;input&gt;</code> images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010203"].name }}.</a></li>
-                    <li><strong>Functional CSS background images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010204"].name }}.</a></li>
-                    <li><strong>Meaningful non-interactive images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Redundant image within a control:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}</a>.</li>
+                    <li><strong>Image-only control with <code>&lt;img&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}</a>.</li>
+                    <li><strong>Image-only control with <code>&lt;svg&gt;</code>:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010202"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -72,8 +97,8 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for functional images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need its meaningful information to understand the content and use the control.</li>
+                    <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text description that conveys the purpose of the image.</li>
                 </ul>
             </div>
         </div>
@@ -83,8 +108,13 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F65">F65: Failure of Success Criterion 1.1.1 due to omitting the alt attribute or text alternative on img elements, area elements, and input elements of type "image"</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G82">G82: Providing a text alternative that identifies the purpose of interactive non-text content</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G94">G94: Providing short text alternative for non-text content that serves the same purpose and presents the same information as the non-text content</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H37">H37: Using alt attributes on img elements</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA10">ARIA10: Using aria-labelledby to provide a text alternative for non-text content</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H65">H65: Using the title attribute to identify form controls when the label element cannot be used</a></li>
                 </ul>
             </div>
         </div>

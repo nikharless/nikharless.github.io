@@ -3,59 +3,39 @@ layout: default
 current: "11010108"
 criterion: "1101"
 checkpoint: "110101"
-last-modified: October 30, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>When a meaningful image changes dynamically, the text alternative updates to match.</div>
+        	<div>An informative image has a text alternative that conveys the same information as the image.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>When a meaningful image changes dynamically, the text alternative does not update to match.</div>
+        	<div>Assistive technology users can't access the information conveyed by the image.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Code the page to update the text alternative whenever the image changes.</div>
+        	<div>Add Alternate Text to the image either in the source document or directly in the PDF.
+                <h3>Adobe Acrobat Pro</h3>
+                <ol>
+                    <li>Select <strong>Prepare for accessibility > Add alternate text</strong>.</li>
+                    <li>You will receive a dialog with the message "Acrobat will detect all figures in this document and display associated alternate text." Select <strong>OK</strong>.</li>
+                    <li>In the "Set Alternate Text" dialog, enter text that describes the function or destination of the control.</li>
+                </ol>
+
+                <p>Note: Different versions of Adobe Acrobat may not exactly match these instructions.</p>
+            </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Example</h2>
             <div>
-                <h3>Button Changes Image</h3>
-                <p>This button uses JavaScript to change the <code>alt</code> value along with the displayed image.</p>
-
-                <img src="{{ '/assets/images/11010207-fish.png' | relative_url }}" id="myImage" alt="Blue fish" width="320px"><br>
-                <input type="button" onclick="changeImage()" value="Change Image">
-                <script>
-                      function changeImage() {
-                        var image=document.getElementById('myImage');
-                        if (image.src.match("{{ '/assets/images/11010207-trout.png' | relative_url }}")) {
-                          image.src="{{ '/assets/images/11010207-fish.png' | relative_url }}";
-                          image.alt="Blue fish";
-                        } else {
-                          image.src="{{ '/assets/images/11010207-trout.png' | relative_url }}";
-                          image.alt="Trout";
-                        }
-                      }
-                </script>
-
-                <pre><code>&lt;img src="fish.png" id="myImage" alt="Blue fish"&gt;
-&lt;input type="button" onclick="changeImage()" value="Change Image"&gt;
-&lt;script&gt;
-    function changeImage() {
-        var image=document.getElementById('myImage');
-        if (image.src.match("trout.png")) {
-            image.src="fish.png";
-            <strong>image.alt="Blue fish";</strong>
-        } else {
-            image.src="trout.png";
-            <strong>image.alt="Trout";</strong>
-        }
-    }
-&lt;/script&gt;</code></pre>
+                <h3>Image with caption</h3>
+                <img src="{{ '/assets/images/11010208-clock.png' | relative_url }}" width="400" alt="Screenshot of Alternate Text dialog for an image of a clock">
+                <p>This image has a &lt;Caption&gt; nested within the &lt;Figure&gt; tag. While this is the recommended structure, screen readers may not read both the Alternate Text and the Caption. However, the PDF fails the accessibility check if there is no Alternate Text. A workaround is to include the Caption text in the Alternate Text.</p>
             </div>
         </div>
 
@@ -63,14 +43,10 @@ last-modified: October 30, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Functional images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Interactive image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010212"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010212"].name }}</a>.</li>
+                    <li><strong>Decorative image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010406"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010406"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -79,8 +55,8 @@ last-modified: October 30, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for meaningful images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need to have a text alternative so that the image can be interpreted by assistive technology such as screen readers and braille devices.</li>
+                    <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text description.</li>
                 </ul>
             </div>
         </div>
@@ -90,11 +66,9 @@ last-modified: October 30, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F20">Failure of Success Criterion 1.1.1 and 4.1.2 due to not updating text alternatives when changes to non-text content occur</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G82">G82: Providing a text alternative that identifies the purpose of the non-text content</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H37">H37: Using alt attributes on img elements</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA16">ARIA16: Using aria-labelledby to provide a name for user interface controls</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF1">PDF1: Applying text alternatives to images with the Alt entry in PDF documents</a></li>
+                    <li><a href="https://helpx.adobe.com/acrobat/using/editing-document-structure-content-tags.html#add_alternate_text_and_supplementary_information_to_tags">Adobe: Add alternate text and supplementary information to tags</a></li>
+                    <li><a href="https://elearning.adobe.com/2024/02/how-to-add-alt-text-in-adobe-acrobat-a-step-by-step-guide/">Adobe: How to Add Alt Text in Adobe Acrobat: A Step-by-Step Guide</a></li>
                 </ul>
             </div>
         </div>

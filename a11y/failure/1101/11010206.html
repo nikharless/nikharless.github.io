@@ -3,52 +3,57 @@ layout: default
 current: "11010206"
 criterion: "1101"
 checkpoint: "110102"
-last-modified: October 31, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Server-side image maps have an alternative list of accessible links.</div>
+        	<div>The text alternative identifies the control’s purpose, such as the action of a button or the destination of a link.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A server-side image map is used, but there is no text alternative for the links.</div>
+        	<div>Assistive technology users receive a text alternative that doesn't identify what the control does or where the link goes.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>
-                Add an alternative list of text links covering all the links in the image map.</li>
-            </div>
+        	<div>Replace the image’s text alternative value with a concise text alternative that identifies the control’s purpose.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Server-Side Image Map</h3>
-                <a href="#"><img ismap src="{{ '/assets/images/11010106-map_640.png' | relative_url }}" alt="World Map"></a>
+                <h3>Search button</h3>
+                <p>The purpose of this button is to perform a search. The literal description of the image is irrelevant.</p>
 
-                <pre><code>&lt;a href="ismap.map"&gt;&lt;img ismap src="map.jpg" alt="World Map"&gt;&lt;/a&gt;</code></pre>
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "magnifying glass button"</li>
+                </ul>
+
+                <div class="example">
+                    <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="magnifying glass"></p>
+                    <pre><code>&lt;input type="image" src="submit.png" <strong>alt="magnifying glass"</strong>&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Server-Side Image Map</h3>
-                <a href="#"><img ismap src="{{ '/assets/images/11010106-map_640.png' | relative_url }}" alt="World Map"></a>
+                <h3>Search button</h3>
+                <p>This example has a text alternative that describes the control's purpose.</p>
+
+                <p>How a screen reader reads it:</p>
                 <ul>
-                    <li><a href="#">North America</a></li>
-                    <li><a href="#">South America</a></li>
-                    <li>etc.</li>
+                    <li>NVDA 2026 / Chrome 158: "Search button"</li>
                 </ul>
-                <pre><code>&lt;a href="ismap.map"&gt;&lt;img ismap src="map.jpg" alt="World Map"&gt;&lt;/a&gt;
-&lt;ul&gt;
-    &lt;li&gt;<strong>&lt;a href="north-america.html"&gt;North America&lt;/a&gt;</strong>&lt;/li&gt;
-    &lt;li&gt;<strong>&lt;a href="south-america.html"&gt;South America&lt;/a&gt;</strong>&lt;/li&gt;
-    ...
-&lt;/ul&gt;</code></pre>
+
+                <div class="example">
+                    <p><input type="image" name="submit" src="{{ '/assets/images/11010107-search.png' | relative_url }}" alt="Search"></p>
+                    <pre><code>&lt;input type="image" src="submit.png" <strong>alt="Search"</strong>&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -56,18 +61,10 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Server-side image map <code>&lt;img&gt;</code> element doesn't have an alt attribute</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010201"].name }}.</a></li>
-                    <li><strong>Client-side image maps:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010205"].name }}.</a></li>
-                    <li><strong>Meaningful non-interactive images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Informative non-interactive image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010105"].name }}</a>.</li>
+                    <li><strong>Link description:</strong><br>
+                        File under <a href="{{ site.data["2404"]["2404"]["24040101"].link | relative_url }}">{{ site.data["2404"]["2404"]["24040101"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -75,10 +72,9 @@ last-modified: October 31, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
-                <p>Server-side image maps send the coordinates of mouse clicks to be calculated server-side, after which a link is returned. There is nothing for keyboard users to focus on, and no way to add a text alternative to the areas of the image map.</p>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative for functional images so that the images can be interpreted by assistive technology such as screen readers and braille devices.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need to know what action the control performs or where the link leads.</li>
+                    <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text description.</li>
                 </ul>
             </div>
         </div>
@@ -88,7 +84,9 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://osec.doc.gov/webresources/accessibility/ruleef.htm">Server-Side and Client-Side Image Maps</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F30">Failure of Success Criterion 1.1.1 and 1.2.1 due to using text alternatives that are not alternatives (e.g., filenames or placeholder text)</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G82">G82: Providing a text alternative that identifies the purpose of interactive non-text content</a></li>
+                    <li><a href="https://webaim.org/techniques/alttext/">WebAIM: Alternative Text</a></li>
                 </ul>
             </div>
         </div>
