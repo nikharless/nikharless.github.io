@@ -2,7 +2,7 @@
 layout: default
 current: "110103"
 criterion: "1101"
-last-modified: October 24, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
 
@@ -12,14 +12,19 @@ last-modified: October 24, 2026
                 <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
                 <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> Complex images that cannot be sufficiently described with a short text alternative must also have a long description that fully conveys all the information provided by the image.</li>
-                <li><span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> Complex images must have a short descriptive text alternative that summarizes the information provided by the image.</li>
-                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> The short text alternative should reference the location of the long description.</li>
-                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> Short text alternatives for complex images should not include words such as "image" or "graphic". Words like "graph" or "chart" may be used.</li>
-                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> Short text alternatives should be as succinct as possible.</li>
-            </ul>
 
-            <p>Text alternatives for complex images may be provided in context or on a separate page, such as by:</p>
+                <li><span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> A complex image that cannot be sufficiently described with a short text alternative must also have a long description that conveys the information provided by the image.</li>
+                <li><span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> A complex image must have a short text alternative that identifies it and briefly summarizes its content.</li>
+                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> The short text alternative should reference the location of the long description.</li>
+                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> The short text alternative for a complex image should not include words such as "image" or "graphic." Words like "graph" or "chart" may be used.</li>
+                <li><span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> The short text alternative should be concise, preferably a short phrase or sentence.</li>
+            </ul>
+        </div>
+
+        <div class="block">
+            <h2>Overview</h2>
+
+            <p>Long text alternatives for complex images may be provided in context or on a separate page, such as by:</p>
             <ul>
                 <li>Providing a long description in the form of adjacent text, preferably with a reference in the short text alternative</li>
                 <li>Providing graph information in table format in addition to the complex image</li>
@@ -31,46 +36,34 @@ last-modified: October 24, 2026
         </div>
 
         <div class="block">
-            <h2>Overview</h2>
-            <h3>Example</h3>
-
-            <p>This is a complex image with a short alt text and a link to the long description below it. Note: this is a sample link and is non-functional.</p>
-
-            <figure>
-                <img src="{{ '/assets/images/110103-constellations_640.png' | relative_url }}" height="300" width="300" alt="Historical chart of constellations.">
-                <figcaption><a href="#">Follow this link for a description of the chart.</a></figcaption>
-            </figure>
-        </div>
-
-        <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Are there complex images on the page that cannot be sufficiently described with a short text alternative?</h3>
+            <h3 id="test1">Is there a complex image on the page that cannot be sufficiently described with a short text alternative?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does each complex image have a standard short text alternative?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the complex image have a standard short text alternative?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the short text alternative sufficiently summarize the purpose of the complex image?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the short text alternative identify and briefly summarize the purpose of the complex image?</span>
                             <ul role="group">
-                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does each complex image also have a long text alternative?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the complex image also have a long text alternative?</span>
                                     <ul role="group">
                                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the long text alternative provided in context or via an adjacent link to a separate page?</span>
                                             <ul role="group">
-                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the long text alternative sufficiently describe all visual complexities and relationships conveyed visually?</span>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the long text alternative sufficiently conveys the information provided by the image?</span>
                                                     <ul role="group">
                                                         <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010304"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010304"].name }}.</a></span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010304"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010304"].name }}</a>.</span></li>
                                                     </ul>
                                                 </li>
                                                 <li role="treeitem" class="fail"><span><strong>No</strong>; Place the long text description in context or via an adjacent link.</span></li>
                                             </ul>
                                         </li>
-                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010303"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010303"].name }}.</a></span></li>
+                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010303"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010303"].name }}</a>.</span></li>
                                     </ul>
                                 </li>
-                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010302"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010302"].name }}.</a></span></li>
+                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010302"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010302"].name }}</a>.</span></li>
                             </ul>
                         </li>
-                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010301"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010301"].name }}.</a></span></li>
+                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010301"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010301"].name }}</a>.</span></li>
                     </ul>
                 </li>
                 <li role="treeitem" class="na"><span><strong>No</strong>; This checkpoint is not applicable.</span></li>
