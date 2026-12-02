@@ -31,30 +31,25 @@ last-modified: December 1, 2026
                 <li>Providing a link to a long description, placed immediately adjacent to the complex image</li>
                 <li>Providing a long description that is hidden within a collapsible region</li>
                 <li>Providing a long description in a dialog that is opened by user choice</li>
-                <li>Providing a link to a long description on another page via the <code>longdesc</code> attribute in addition to a visible link to the same</li>
+                <li>Providing a link to a long description on another page via the <code>longdesc</code> attribute in addition to a visible link to the same: This is valid in HTML only as an obsolete feature. Confirm that it's actually exposed in the testing environment before passing.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Is there a complex image on the page that cannot be sufficiently described with a short text alternative?</h3>
+            <h3 id="test1">Is there a complex image on the page that can't be sufficiently described with a short text alternative?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the complex image have a standard short text alternative?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the complex image have a short text alternative?</span>
                     <ul role="group">
                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the short text alternative identify and briefly summarize the purpose of the complex image?</span>
                             <ul role="group">
                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the complex image also have a long text alternative?</span>
                                     <ul role="group">
-                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the long text alternative provided in context or via an adjacent link to a separate page?</span>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the long text alternative sufficiently convey the information provided by the image?</span>
                                             <ul role="group">
-                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the long text alternative sufficiently conveys the information provided by the image?</span>
-                                                    <ul role="group">
-                                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010304"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010304"].name }}</a>.</span></li>
-                                                    </ul>
-                                                </li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; Place the long text description in context or via an adjacent link.</span></li>
+                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010304"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010304"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
                                         <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010303"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010303"].name }}</a>.</span></li>
