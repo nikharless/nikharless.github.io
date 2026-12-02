@@ -42,89 +42,47 @@ last-modified: November 29, 2026
             <h3>Examples</h3>
             
             <h4>Image as the only content within a link</h4>
-            <p>This link's function on the site is to view the home page, so this is what the text alternative should describe. The fact that it is a logo is not relevant and should not be included in the text alternative.</p>
             <p><a href="#"><img src="{{ '/assets/images/110101-github-mark.png' | relative_url }}" width="60" height="60" alt="GitHub home"></a></p>
-            <pre><code>&lt;a href="http://github.com"&gt;
-    &lt;img 
-        src="github-mark.png" 
-        <strong>alt="GitHub home"</strong>&gt;
-&lt;/a&gt;</code></pre>
 
             <h4>Informational image within a link</h4>
-            <p>This link's function is to open a PDF file. The image's function within the link is to convey the file type. Since the link already contains text describing its target, the image's text alternative only needs to identify the target as a PDF.</p>
             <p><a href="#">Download the User Guide <img src="{{ '/assets/images/110101-pdf-icon_60.png' | relative_url }}" width="24" height="24" alt="PDF"></a></p>
-            <pre><code>&lt;a href="user-guide.pdf"&gt;
-    Download the User Guide 
-    &lt;img 
-        src="pdf-icon.png" 
-        <strong>alt="PDF"</strong>&gt;
-&lt;/a&gt;</code></pre>
 
             <h4>Image as the only content within a button</h4>
-            <p>This button's function is to add an item to the cart, so this is what the text alternative should convey. Using "Shopping Cart" would be inappropriate, as that does not describe the actual function, and the user may assume that they are going to a page displaying their cart contents.</p>
-            <p>Because the image is within a <code>&lt;button&gt;</code>, it's best to attach the text alternative to the button rather than the image. This prevents the screen reader from unnecessarily saying "graphic." In this case, the <code>&lt;img&gt;</code> should have <code>alt=""</code>.</p>
             <p><button aria-label="Add to Cart" style="background-color: transparent; border: 0;"><img src="{{ '/assets/images/110101-shopping-cart.png' | relative_url }}" alt=""></button></p>
-            <pre><code>&lt;button <strong>aria-label="Add to Cart"</strong>&gt;
-    &lt;img 
-        src="shopping-cart.png" 
-        <strong>alt=""</strong>&gt;
-&lt;/button&gt;</code></pre>
 
             <h4>Input image</h4>
-            <p>This button's function is to submit a form and continue to the next step in a process, so this is what the text alternative should convey.</p>
             <p><input type="image" src="{{ '/assets/images/110101-next-arrow_60.png' | relative_url }}" alt="Submit and continue"></p>
-            <pre><code>&lt;input type="image" 
-    src="next-button.png" 
-    <strong>alt="Submit and continue"</strong>&gt;</code></pre>
 
            <h4>Client-side image map</h4>
-            <p>Each circle on this example image is an <code>&lt;area&gt;</code> with a link. The alt text for each area must describe the target of the link.</p>
-            <img src="{{ '/assets/images/110101-infographic.png' | relative_url }}"
-             alt="Steps of the Process"
-             usemap="#csimap">
-            <map id="csimap" name="Sample Image Map">
-                <area shape="rect"
-                    coords="0,0,168,334"
-                    href="#"
-                    onclick="alert('Step 1')"
-                    alt="Step 1 Details">
-                <area shape="rect"
-                    coords="168,0,319,334"
-                    href="#"
-                    onclick="alert('Step 2')"
-                    alt="Step 2 Details">
-                <area shape="rect"
-                    coords="319,0,471,334"
-                    href="#"
-                    onclick="alert('Step 3')"
-                    alt="Step 3 Details">
-                <area shape="rect"
-                    coords="471,0,640,334"
-                    href="#"
-                    onclick="alert('Step 4')"
-                    alt="Step 4 Details">
-            </map>
-            <pre><code>&lt;img src="infographic.png"
-    alt="Steps of the Process"
-    usemap="#csimap"&gt;
-&lt;map id="csimap" name="Sample Image Map"&gt; 
-    &lt;area shape="rect"
-        coords="0,0,168,334"
-        href="#"
-        <strong>alt="Step 1 Details"</strong>&gt;
-    &lt;area shape="rect"
-        coords="168,0,319,334"
-        href="#"
-        <strong>alt="Step 2 Details"</strong>&gt;
-    &lt;area shape="rect"
-        coords="319,0,471,334"
-        href="#"
-        <strong>alt="Step 3 Details"</strong>&gt;
-    &lt;area shape="rect"
-        coords="471,0,640,334"
-        href="#"
-        <strong>alt="Step 4 Details"</strong>&gt;
-&lt;/map&gt;</code></pre>
+           <p>Each circle on this example image is an <area> with a link. The alt text for each area must describe the target of the link.</p>
+
+           <div class="example">
+                <img src="{{ '/assets/images/110101-infographic.png' | relative_url }}"
+                    alt="Steps of the Process"
+                    usemap="#csimap">
+                <map id="csimap" name="Sample Image Map">
+                    <area shape="rect"
+                        coords="0,0,168,334"
+                        href="#"
+                        onclick="alert('Step 1')"
+                        alt="Step 1 Details">
+                    <area shape="rect"
+                        coords="168,0,319,334"
+                        href="#"
+                        onclick="alert('Step 2')"
+                        alt="Step 2 Details">
+                    <area shape="rect"
+                        coords="319,0,471,334"
+                        href="#"
+                        onclick="alert('Step 3')"
+                        alt="Step 3 Details">
+                    <area shape="rect"
+                        coords="471,0,640,334"
+                        href="#"
+                        onclick="alert('Step 4')"
+                        alt="Step 4 Details">
+                </map>
+            </div>
         </div>
 
         <div class="block">
