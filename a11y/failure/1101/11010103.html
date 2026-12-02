@@ -3,7 +3,7 @@ layout: default
 current: "11010103"
 criterion: "1101"
 checkpoint: "110101"
-last-modified: November 29, 2026
+last-modified: December 1, 2026
 css: background-image
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
@@ -14,13 +14,13 @@ css: background-image
 
         <div class="block">
             <h2 class="{{ sc.level }}">Actual Result</h2>
-            <div>People who cannot see the background image cannot access the information it conveys.</div>
+            <div>People who can't see the background image can't access the information it conveys.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Solution</h2>
             <div>
-                Depending on the context, different solutions may be applicable such as the following:
+                <p>Depending on the context, different solutions may be applicable such as the following:</p>
 
                 <ul>
                     <li>Provide the information conveyed by the background image as text in the page content.</li>
@@ -34,11 +34,13 @@ css: background-image
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>CSS icons</h3>
-                <p>This icon has meaning, but it is displayed as a background image, so that meaning is not conveyed to assistive technology.</p>
+                <p>This icon has meaning, but it's displayed as a background image, so that meaning is not conveyed to assistive technology.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: No announcement</li>
                 </ul>
+
                 <div class="example">
                     <p style="border: solid 1px red; border-radius: 5px;">
                         <i class="fa-solid fa-circle-exclamation bad" style="margin: 8px;"></i> This information is out of date.
@@ -49,12 +51,14 @@ css: background-image
 
                 <h3>Background Image with Text</h3>
                 <p>Assume this background image's text relates to the text content placed on top of it. In this case, the background image is meaningful and needs a text alternative.</p>
-                <p>If the element with the background image did not have other content inside it, you could use <code>role="img"</code> and <code>aria-label</code> to give it a text alternative. However, in that case, there's no reason not to just use the simpler <code>&lt;img alt="..."&gt;</code> markup.</p>
-                <p>Since the element does contain other content, it cannot have a text alternative. The screen reader will not read both.</p>
+                <p>If the element with the background image didn't have other content inside it, you could use <code>role="img"</code> and <code>aria-label</code> to give it a text alternative. However, in that case, there's no reason not to just use the simpler <code>&lt;img alt="..."&gt;</code> markup.</p>
+                <p>Since the element does contain other content, it can't have a text alternative. The screen reader won't read both.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: No announcement</li>
                 </ul>
+
                 <div class="example">
                     <div id="bg">
                         <div class="divText">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus aenean vel elit scelerisque mauris.</div>
@@ -80,11 +84,13 @@ css: background-image
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>Font Awesome CSS icon</h3>
-                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> which automatically add <code>aria-hidden="true"</code> to all instances. While they say to add a <code>title</code> to remedy this, screen readers still do not identify it consistently. In order to get assistive technology to read the icon, enclose it in <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>aria-label</code>.</p>
+                <p><a href="https://docs-v6.fontawesome.com/web/dig-deeper/accessibility#icons-used-as-semantic-elements">Font Awesome uses auto-accessibility features</a> that automatically add <code>aria-hidden="true"</code> to all instances. While they suggest adding a <code>title</code> to remedy this, screen readers still don't identify it consistently. In order to get assistive technology to read the icon, enclose it in <code>&lt;span&gt;</code> tags with <code>role="img"</code> and <code>aria-label</code>.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, Warning"</li>
                 </ul>
+
                 <div class="example">
                     <p style="border: solid 1px red; border-radius: 5px;">
                         <span role="img" aria-label="Warning"><i class="fa-solid fa-circle-exclamation" style="margin: 8px; color: #dc143c;"></i></span> This information is out of date.
@@ -94,12 +100,14 @@ css: background-image
 &lt;/span&gt; This information is out of date.</code></pre>
                 </div>
 
-                <h3>Image with Overlaid Text</h3>
-                <p>The image is marked up as a regular image, and the block of text as a separate element positioned with CSS.</p>
+                <h3>Image with overlaid text</h3>
+                <p>This image is marked up as a regular image, and the block of text as a separate element positioned with CSS.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, Time for Change"</li>
                 </ul>
+
                 <div class="example">
                     <div style="position: relative; width: 649px; height: 427px;">
                         <img src="{{ '/assets/images/11010203-time-for-change.jpg' | relative_url }}" alt="Time for Change" class="overlap-image">
@@ -146,7 +154,7 @@ css: background-image
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> People who cannot perceive the image need to have a text alternative so that the image can be interpreted by assistive technology such as screen readers and braille devices.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need to have a text alternative so that the image can be interpreted by assistive technology such as screen readers and braille devices.</li>
                     <li><strong>Visual Impairment</strong>: People who suppress background images, including some users of high contrast settings, can lose information conveyed only through the background.</li>
                     <li><strong>Cognitive Impairment:</strong> Users who have difficulty understanding images may benefit from having a text description.</li>
                 </ul>
