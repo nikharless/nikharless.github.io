@@ -3,7 +3,7 @@ layout: default
 current: "11010105"
 criterion: "1101"
 checkpoint: "110101"
-last-modified: November 29, 2026
+last-modified: December 1, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -13,7 +13,7 @@ last-modified: November 29, 2026
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users receive a text alternative that does not convey the information or purpose provided by the image.</div>
+        	<div>Assistive technology users receive a text alternative that doesn't convey the information or purpose provided by the image.</div>
         </div>
 
         <div class="block">
@@ -25,22 +25,26 @@ last-modified: November 29, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>Literal description</h3>
-                <p>Often images are used to mean something abstract, so a literal description, such as "exclamation mark in a circle" for the image below, does not provide useful information.</p>
+                <p>Often images are used to mean something abstract, so a literal description such as "exclamation mark in a circle" doesn't provide useful information.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, exclamation mark in a circle"</li>
                 </ul>
+
                 <div class="example">
                     <p style="display:flex; justify-content: center; align-items: center; border: 1px solid red; border-radius: 5px;"><img src="{{ '/assets/images/alert.png' | relative_url }}" alt="exclamation mark in a circle" style="width: 24px; height: 24px; margin: 8px;"> This information is out of date.</p>
                     <pre><code>&lt;img src="alert.png" <strong>alt="exclamation mark in a circle"&gt;</strong></code></pre>
                 </div>
 
                 <h3>Context matters</h3>
-                <p>The image in the following example might literally be described as "an old photograph of a mustached man in a cap driving an old car with no roof or windows". However, that may not convey the information intended by its context.</p>
+                <p>The image in the following example might literally be described as "an old photograph of a mustached man in a cap driving an old car with no roof or windows." However, that may not convey the information intended by its context.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, an old photograph of a mustached man in a cap driving an old car with no roof or windows"</li>
                 </ul>
+
                 <div class="example">
                     <img src="{{ '/assets/images/11010205-itala.jpg' | relative_url }}" alt="an old photograph of a mustached man in a cap driving an old car with no roof or windows">
                     <pre><code>&lt;img src="itala.jpg" <strong>alt="an old photograph of a mustached man in a cap driving an old car with no roof or windows"</strong>&gt;</code></pre>
@@ -54,22 +58,26 @@ last-modified: November 29, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>Meaningful description</h3>
-                <p>The image below indicates a warning, so the alt text should convey this information.</p>
+                <p>The image below indicates a warning, so the text alternative should convey this information.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, Warning"</li>
                 </ul>
+
                 <div class="example">
                     <p style="display:flex; justify-content: center; align-items: center; border: 1px solid red; border-radius: 5px;"><img src="{{ '/assets/images/alert.png' | relative_url }}" alt="Warning" style="width: 24px; height: 24px; margin: 8px;"> This information is out of date.</p>
                     <pre><code>&lt;img src="alert.png" <strong>alt="Warning"&gt;</strong></code></pre>
                 </div>
 
                 <h3>In an article about old cars</h3>
-                <p>If the context of the page is old cars, alt text should probably describe the type of car, such as "1907 Itala motor car."</p>
+                <p>If the context of the page is old cars, the text alternative should probably describe the type of car, such as "1907 Itala motor car."</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, 1907 Itala motor car"</li>
                 </ul>
+
                 <div class="example">
                     <img src="{{ '/assets/images/11010205-itala.jpg' | relative_url }}" alt="1907 Itala motor car">
                     <pre><code>&lt;img src="itala.jpg" <strong>alt="1907 Itala motor car"</strong>&gt;</code></pre>
@@ -77,10 +85,12 @@ last-modified: November 29, 2026
 
                 <h3>In an article about Prince Scipione Borghese</h3>
                 <p>If the context is Prince Scipione Borghese, the type of car is likely irrelevant. Something like "Borghese's chauffeur, Ettore Guizzardi" would be more appropriate.</p>
+
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 158: "graphic, Borghese's chauffeur, Ettore Guizzardi"</li>
                 </ul>
+
                 <div class="example">
                     <img src="{{ '/assets/images/11010205-itala.jpg' | relative_url }}" alt="Borghese's chauffeur, Ettore Guizzardi">
                     <pre><code>&lt;img src="itala.jpg" <strong>alt="Borghese's chauffeur, Ettore Guizzardi"</strong>&gt;</code></pre>
@@ -92,10 +102,10 @@ last-modified: November 29, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Meaningful <code>&lt;img&gt;</code> missing text alternative:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010101"].name }}.</a></li>
-                    <li><strong>Meaningful SVG missing text alternative:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010102"].name }}.</a></li>
+                    <li><strong>Informative <code>&lt;img&gt;</code> missing a text alternative:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010101"].name }}</a>.</li>
+                    <li><strong>Informative inline SVG missing a text alternative:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["11010102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010102"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -104,7 +114,7 @@ last-modified: November 29, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> People who cannot perceive the image need its relevant information or purpose conveyed in text.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who can't perceive the image need its relevant information or purpose conveyed in text.</li>
                     <li><strong>Cognitive Impairment:</strong> People who have difficulty understanding images may benefit from having a text description that conveys the intended meaning.</li>
                 </ul>
             </div>
