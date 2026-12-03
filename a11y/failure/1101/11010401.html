@@ -3,49 +3,67 @@ layout: default
 current: "11010401"
 criterion: "1101"
 checkpoint: "110104"
-last-modified: October 31, 2026
+last-modified: December 2, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Decorative images using the <code>&lt;img&gt;</code> tag have a null <code>alt</code> attribute.</div>
+        	<div>Decorative images are ignored by assistive technology.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A decorative <code>&lt;img&gt;</code> does not have a null <code>alt</code> attribute.</div>
+        	<div>Assistive technology conveys the decorative image as content, interrupting the reading flow without providing meaningful information.</div>
     	</div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                Add <code>alt=""</code> to the <code>&lt;img&gt;</code> element.</li>
+                Set <code>alt=""</code> on the <code>&lt;img&gt;</code> and ensure it has no non-empty <code>title</code> or other text alternative.</li>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>JPG Image</h3>
-                <div style="border: 1px solid black; padding: 5px; overflow: hidden;">
-                    <p><img src="{{ '/assets/images/11010401-smiling-child.jpg' | relative_url }}" style="float: left; padding-right: 20px;"></p>
-                    <p>If your children need health coverage, they may be eligible for the Children's Health Insurance Program (CHIP).</p>
-                    <p>CHIP provides low-cost health coverage to children in families that earn too much money to qualify for Medicaid. In some states, CHIP covers pregnant women. Each state offers CHIP coverage, and works closely with its state Medicaid program.</p>
+                <h3>JPG image</h3>
+                <p>This image does not add any meaningful information to the content, so it should be considered decorative.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic"</li>
+                </ul>
+
+                <div class="example">
+                    <div style="border: 1px solid black; padding: 5px; overflow: hidden;">
+                        <p><img src="{{ '/assets/images/11010401-smiling-child.jpg' | relative_url }}" style="float: left; padding-right: 20px;"></p>
+                        <p>If your children need health coverage, they may be eligible for the Children's Health Insurance Program (CHIP).</p>
+                        <p>CHIP provides low-cost health coverage to children in families that earn too much money to qualify for Medicaid. In some states, CHIP covers pregnant women. Each state offers CHIP coverage, and works closely with its state Medicaid program.</p>
+                    </div>
+                    <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg"&gt;</code></pre>
                 </div>
-                <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg"&gt;</code></pre>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>JPG Image</h3>
-                <div style="border: 1px solid black; padding: 5px; overflow: hidden;">
-                    <p><img src="{{ '/assets/images/11010401-smiling-child.jpg' | relative_url }}" alt="" style="float: left; padding-right: 20px;"></p>
-                    <p>If your children need health coverage, they may be eligible for the Children's Health Insurance Program (CHIP).</p>
-                    <p>CHIP provides low-cost health coverage to children in families that earn too much money to qualify for Medicaid. In some states, CHIP covers pregnant women. Each state offers CHIP coverage, and works closely with its state Medicaid program.</p>
+                <h3>JPG image</h3>
+                <p>This example has <code>alt=""</code> on the <code>&lt;img&gt;</code>.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: Not announced</li>
+                </ul>
+
+                <div class="example">
+                    <div style="border: 1px solid black; padding: 5px; overflow: hidden;">
+                        <p><img src="{{ '/assets/images/11010401-smiling-child.jpg' | relative_url }}" alt="" style="float: left; padding-right: 20px;"></p>
+                        <p>If your children need health coverage, they may be eligible for the Children's Health Insurance Program (CHIP).</p>
+                        <p>CHIP provides low-cost health coverage to children in families that earn too much money to qualify for Medicaid. In some states, CHIP covers pregnant women. Each state offers CHIP coverage, and works closely with its state Medicaid program.</p>
+                    </div>
+                    <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg" <strong>alt=""</strong>&gt;</code></pre>
                 </div>
-                <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg" <strong>alt=""</strong>&gt;</code></pre>
             </div>
         </div>
 
@@ -53,14 +71,12 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Not Applicable</h2>
             <div>
                 <ul>
-                    <li><strong>Meaningful non-interactive images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Functional images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                    <li><strong>Informative non-interactive image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}</a>.</li>
+                    <li><strong>Functional image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}</a>.</li>
+                    <li><strong>Complex image:</strong><br>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -69,7 +85,7 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users want decorative images hidden so that the images can be ignored by assistive technology such as screen readers and braille devices.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Hiding decorative images prevents non-informative content from interrupting people using assistive technology.</li>
                 </ul>
             </div>
         </div>
@@ -80,7 +96,7 @@ last-modified: October 31, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F38">Failure of Success Criterion 1.1.1 due to not marking up decorative images in HTML in a way that allows assistive technology to ignore them</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H67">Using null alt text and no title attribute on img elements for images that assistive technology should ignore</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H67">H67: Using null alt text and no title attribute on img elements for images that assistive technology should ignore</a></li>
                     <li><a href="https://www.w3.org/WAI/tutorials/images/decorative/">W3: Decorative Images</a></li>
                 </ul>
             </div>

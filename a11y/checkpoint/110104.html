@@ -2,7 +2,7 @@
 layout: default
 current: "110104"
 criterion: "1101"
-last-modified: October 24, 2026
+last-modified: December 2, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
 
@@ -12,11 +12,17 @@ last-modified: October 24, 2026
                 <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
                 <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Decorative or redundant images must not have text alternatives.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Decorative or redundant images must be hidden from screen readers.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives for linked images should not duplicate adjacent link text for the same destination. Combine the image and text into a single link.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Text alternatives for images inside of links or buttons should not duplicate the text content of the link or button. The alt text should be null.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A decorative or redundant image must not have a text alternative.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A decorative or redundant image must be hidden from assistive technology.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A decorative or redundant <code>&lt;img&gt;</code> should have <code>alt=""</code>.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative for a linked image should not duplicate adjacent link text for the same destination. Combine the image and text into a single link.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text alternative for an image inside of a link or button should not duplicate the text content of the link or button.</li>
             </ul>
+        </div>
+
+        <div class="block">
+            <h2>Overview</h2>
+            <p>Decorative images don't add information to the page. They may be images used for aesthetic purposes only or they may simply duplicate information that is already on the page in text. If you can remove the image without losing any information, it's likely considered decorative. However, it ultimately depends on the author's purpose for including the image.</p>
 
             <p>Some ways to code images to be ignored by assistive technologies include:</p>
             <ul>
@@ -25,11 +31,6 @@ last-modified: October 24, 2026
                 <li>Using <code>aria-hidden="true"</code> on an <code>&lt;svg&gt;</code> element</li>
                 <li>Using CSS background images</li>
             </ul>
-        </div>
-
-        <div class="block">
-            <h2>Overview</h2>
-            <p>Decorative images serve only an aesthetic purpose, provide no information, and have no functionality.</p>
 
             <h3>Decorative Example</h3>
             <img src="{{ '/assets/images/110104-fake-website.png' | relative_url }}" alt="Website with a decorative graphic of 3-D shapes">
@@ -44,20 +45,20 @@ last-modified: October 24, 2026
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Are there images on the page which are purely decorative?</h3>
+            <h3 id="test1">Is there an image on the page that is purely decorative?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the image an <code>&lt;img&gt;</code> element?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the image an <code>&lt;img&gt;</code>?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>&lt;img&gt;</code> element have an <code>alt=""</code> attribute?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>&lt;img&gt;</code> have <code>alt=""</code>?</span>
                             <ul role="group">
-                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>&lt;img src&gt;</code> point to a .svg file?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>&lt;img src&gt;</code> point to a <code>.svg</code> file?</span>
                                     <ul role="group">
-                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the .svg file have a <code>&lt;title&gt;</code> tag inside it?</span>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>.svg</code> file have a <code>&lt;title&gt;</code> tag inside it?</span>
                                             <ul role="group">
                                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the <code>&lt;img&gt;</code> element have an <code>aria-hidden="true"</code> property?</span>
                                                     <ul role="group">
                                                         <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010402"].name }}</a></span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010402"].name }}</a>.</span></li>
                                                     </ul>
                                                 </li>
                                                 <li role="treeitem" class="pass"><span><strong>No</strong>; PASS</span></li>
@@ -69,16 +70,16 @@ last-modified: October 24, 2026
                                 <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010401"].name }}</a>.</span></li>
                             </ul>
                         </li>
-                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image hidden from assistive technologies?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the image hidden from assistive technology?</span>
                             <ul role="group">
                                 <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
                                 <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the image have a text alternative?</span>
                                     <ul role="group">
-                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010403"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010403"].name }}</a></span></li>
+                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010403"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010403"].name }}</a>.</span></li>
                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the image have a <code>title</code> attribute?</span>
                                             <ul role="group">
-                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010405"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010405"].name }}</a></span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010402"].name }}</a></span></li>
+                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010405"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010405"].name }}</a>.</span></li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010402"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
                                     </ul>
@@ -90,17 +91,17 @@ last-modified: October 24, 2026
                 <li role="treeitem" class="na"><span><strong>No</strong>; This checkpoint is not applicable.</span></li>
             </ul>
 
-            <h3 id="test2">Are there images on the page which convey information?</h3>
+            <h3 id="test2">Is there an image on the page that conveys information?</h3>
             <ul role="tree" aria-labelledby="test2">
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the image have visible adjacent text which conveys the same information?</span>
                     <ul role="group">
                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the image have a text alternative?</span>
                             <ul role="group">
-                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010404"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010404"].name }}</a></span></li>
+                                <li role="treeitem" class="fail"><span><strong>Yes</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["11010404"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["11010404"].name }}</a>.</span></li>
                                 <li role="treeitem" class="pass"><span><strong>No</strong>; PASS</span></li>
                             </ul>
                         </li>
-                        <li role="treeitem" class="fail"><span><strong>No</strong>; Test under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}</a></span></li>
+                        <li role="treeitem" class="fail"><span><strong>No</strong>; Test under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}</a>.</span></li>
                     </ul>
                 </li>
                 <li role="treeitem" class="na"><span><strong>No</strong>; This test is not applicable.</span></li>
@@ -189,7 +190,6 @@ last-modified: October 24, 2026
                     <ul>
                         <li>HTML:
                             <ul>
-                                <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H37">H37: Using alt attributes on img elements</a></li>
                                 <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H67">H67: Using null alt text and no title attribute on img elements for images that assistive technology should ignore</a></li>
                             </ul>
                         </li>
@@ -211,6 +211,7 @@ last-modified: October 24, 2026
             <ul>
                 <li><a href="https://ictbaseline.access-board.gov/web-baselines/06Images/">Section 508 ICT Testing Baseline Portfolio: Images (Web)</a></li>
                 <li><a href="https://www.w3.org/WAI/tutorials/images/decorative/">W3: Decorative Images</a></li>
+                <li><a href="https://www.w3schools.com/accessibility/accessibility_meaningful_images.php">W3Schools: Accessibility Meaningful & Decorative Images</a></li>
                 <li><a href="https://webaim.org/techniques/alttext/#decorative">WebAIM: Alternative Text</a></li>
                 <li><a href="https://fontawesome.com/v4/accessibility/">Font Awesome & Accessibility</a></li>
                 <li><a href="https://learn.levelaccess.com/l/487581/2018-04-18/28w4fc">Level Access: Accessibility Basics Webinar Series #3 - Non-text Elements</a> (0:00 - 13:30)</li>
