@@ -31,14 +31,14 @@ last-modified: December 5, 2026
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>Decorative <code>&lt;img&gt;</code></h3>
                 <p>You might be tempted to give this image a text alternative like "smiling girl with blonde hair and blue eyes," but this information isn't relevant to the content. The image has only been added for visual interest.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 158: "graphic, smiling girl with blonde hair and blue eyes"</li>
+                    <li>NVDA 2026 / Chrome 158: "graphic, smiling girl with blonde hair and blue eyes, If your children need health coverage..."</li>
                 </ul>
 
                 <div class="example">
@@ -48,18 +48,55 @@ last-modified: December 5, 2026
 
                     <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg" <strong>alt="smiling girl with blonde hair and blue eyes"</strong>&gt;</code></pre>
                 </div>
+
+                <h3>Image with caption text</h3>
+                <p>This image has adjacent text describing its content. Repeating this in the text alternative is redundant.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, Alan Bates and Joanna Pettet on Broadway in Poor Richard, Alan Bates and Joanna Pettet on Broadway in Poor Richard"</li>
+                </ul>
+
+                <div class="example">
+                    <div style="border: 1px solid black; padding: 5px; max-width: 286px; text-align: center;">
+                        <img src="{{ '/assets/images/110104-bates-pettet.jpg' | relative_url }}" alt="Alan Bates and Joanna Pettet on Broadway in Poor Richard">
+                        <p style="font-weight: bold;">Alan Bates and Joanna Pettet on Broadway in "Poor Richard"</p>
+                    </div>
+
+                    <pre><code>&lt;img src="bates-pettet.jpg" <strong>alt="Alan Bates and Joanna Pettet on Broadway in Poor Richard"&gt;</strong></code></pre>
+                </div>
+
+                <h3>Image and text links to the same destination</h3>
+                <p>Flag images are used in a list of country links simply to illustrate each one. Since the name of the country is already provided in text, the image is redundant.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "link graphic, Norway flag, link Norway"</li>
+                </ul>
+
+                <div class="example">
+                    <a href="test-page.html">
+                        <img src="{{ '/assets/images/11010404-norway-flag.png' | relative_url }}" alt="Norway flag">
+                    </a><br>
+                    <a href="test-page.html">Norway</a>
+
+                    <pre><code>&lt;a href="test-page.html"&gt;
+    &lt;img src="norway-flag.png" <strong>alt="Norway flag"</strong>&gt;
+&lt;/a&gt;
+&lt;a href="test-page.html"&gt;Norway&lt;/a&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>Decorative <code>&lt;img&gt;</code></h3>
                 <p>This example has a null <code>alt</code> attribute, hiding it from assistive technology.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 158: No announcement</li>
+                    <li>NVDA 2026 / Chrome 158: "If your children need health coverage..."</li>
                 </ul>
 
                 <div class="example">
@@ -68,6 +105,43 @@ last-modified: December 5, 2026
                     <p>CHIP provides low-cost health coverage to children in families that earn too much money to qualify for Medicaid. In some states, CHIP covers pregnant women. Each state offers CHIP coverage, and works closely with its state Medicaid program.</p>
 
                     <pre style="clear: both;"><code>&lt;img src="smiling-child.jpg" <strong>alt=""</strong>&gt;</code></pre>
+                </div>
+
+                <h3>Image with caption text</h3>
+                <p>Use <code>alt=""</code> to avoid repetitive readings of the same information by assistive technology.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "Alan Bates and Joanna Pettet on Broadway in Poor Richard"</li>
+                </ul>
+
+                <div class="example">
+                    <div style="border: 1px solid black; padding: 5px; max-width: 286px; text-align: center;">
+                        <img src="{{ '/assets/images/110104-bates-pettet.jpg' | relative_url }}" alt="">
+                        <p style="font-weight: bold;">Alan Bates and Joanna Pettet on Broadway in "Poor Richard"</p>
+                    </div>
+
+                    <pre><code>&lt;img src="bates-pettet.jpg" <strong>alt=""&gt;</strong></code></pre>
+                </div>           
+
+                <h3>Combined image and text link</h3>
+                <p>Here, the link and image are combined within a single link and the image is hidden from assistive technology.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "link, Norway"</li>
+                </ul>
+
+                <div class="example">
+                    <a href="test-page.html">
+                        <img src="{{ '/assets/images/11010404-norway-flag.png' | relative_url }}" alt=""><br>
+                        Norway
+                    </a>
+
+                    <pre><code>&lt;a href="test-page.html"&gt;
+    &lt;img src="norway-flag.png" <strong>alt=""</strong>&gt;&lt;br&gt;
+    Norway
+&lt;/a&gt;</code></pre>
                 </div>
             </div>
         </div>
