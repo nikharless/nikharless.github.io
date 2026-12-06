@@ -3,25 +3,27 @@ layout: default
 current: "11010601"
 criterion: "1101"
 checkpoint: "110106"
-last-modified: October 31, 2026
+last-modified: December 6, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Each audio element has a text alternative that summarizes its purpose.</div>
+        	<div>An audio recording has a concise text alternative that identifies what it is or contains.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>An audio element does not have a text alternative.</div>
+        	<div>Assistive technology users receive a text alternative too vague to identify the recording’s subject or content.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Add a text alternative that summarizes the content of the audio:
+        	<div>
+                <p>Revise the text alternative to identify the recording and its subject or content. Consider one of the following:</p>
+
                 <ul>
-                    <li>Add an <code>aria-label</code> attribute to the element, <strong>OR</strong></li>
-                    <li>Add an <code>aria-labelledby</code> attribute to the element, set to the <code>id</code> value of the text to use as a label</li>
+                    <li>Add an <code>aria-label</code> to the element.</li>
+                    <li>Add an <code>aria-labelledby</code> to the element and point it to existing text that identifies the recording.</li>
                 </ul>
             </div>
         </div>
@@ -30,16 +32,25 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>HTML <code>&lt;audio&gt;</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: ""</li>
+                </ul>
+
+                <div class="example">
                 <p>What a horse says:</p>
-                <audio controls>
-                    <source src="{{ '/assets/media/11010601-horse.mp3' | relative_url }}" type="audio/mpeg">
-                        Your browser does not support the audio element.
-                </audio>
-                <pre><code>What a horse says:
+                    <audio controls>
+                        <source src="{{ '/assets/media/11010601-horse.mp3' | relative_url }}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                    </audio>
+                    <pre><code>What a horse says:
     &lt;audio controls&gt;
         &lt;source src="horse.mp3" type="audio/mpeg"&gt;
         Your browser does not support the audio element.
     &lt;/audio&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -47,16 +58,25 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>HTML <code>&lt;audio&gt;</code></h3>
-                <p>What a horse says:</p>
-                <audio controls aria-label="horse neighing">
-                    <source src="{{ '/assets/media/11010601-horse.mp3' | relative_url }}" type="audio/mpeg">
-                        Your browser does not support the audio element.
-                </audio>
-                <pre><code>What a horse says:
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: ""</li>
+                </ul>
+
+                <div class="example">
+                    <p>What a horse says:</p>
+                    <audio controls aria-label="horse neighing">
+                        <source src="{{ '/assets/media/11010601-horse.mp3' | relative_url }}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                    </audio>
+                    <pre><code>What a horse says:
     &lt;audio controls <strong>aria-label="horse neighing"</strong>&gt;
         &lt;source src="horse.mp3" type="audio/mpeg"&gt;
         Your browser does not support the audio element.
     &lt;/audio&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -65,16 +85,16 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><strong>Missing transcript:</strong><br>
-                        File under <a href="{{ site.data["1201"]["1201"]["120101"].link | relative_url }}">{{ site.data["1201"]["1201"]["120101"].name }}.</a></li>
+                        File under <a href="{{ site.data["1201"]["1201"]["12010101"].link | relative_url }}">{{ site.data["1201"]["1201"]["12010101"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
-            <div>Blind and visually impaired users 
+            <div> 
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative to embedded audio so they know what it is without having to play it.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> A descriptive identification helps people who cannot hear the recording know what it contains. It does not replace a transcript when one is required.</li>
                 </ul>
             </div>
         </div>
