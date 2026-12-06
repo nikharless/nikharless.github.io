@@ -3,26 +3,23 @@ layout: default
 current: "11010602"
 criterion: "1101"
 checkpoint: "110106"
-last-modified: October 31, 2026
+last-modified: December 6, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Each video element has a text alternative that summarizes its purpose.</div>
+        	<div>A video has a concise text alternative that identifies what it is or contains.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A video element does not have a text alternative.</div>
+        	<div>People using assistive technology can't identify what the video contains from text without playing it.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Add a text alternative that summarizes the content of the video:
-                <ul>
-                    <li>Add an <code>aria-label</code> attribute to the element, <strong>OR</strong></li>
-                    <li>Add an <code>aria-labelledby</code> attribute to the element, set to the <code>id</code> value of the text to use as a label</li>
-                </ul>
+        	<div>
+                Provide a concise text alternative identifying the video’s content, such as visible text near the video or an accessible name on the video element. Avoid relying on an ARIA label on a generic wrapper unless that wrapper is exposed and named accessibly.
             </div>
         </div>
 
@@ -30,31 +27,47 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>HTML <code>&lt;video&gt;</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: ""</li>
+                </ul>
                     
-                <video width="320" height="240" controls>
-                    <source src="{{ '/assets/media/11010602-blue-tit.mp4' | relative_url }}" type="video/mp4">
-                        Your browser does not support the video tag.
-                </video>
-                <pre><code>&lt;video width="320" height="240" controls&gt;
+                <div class="example">
+                    <video width="320" height="240" controls>
+                        <source src="{{ '/assets/media/11010602-blue-tit.mp4' | relative_url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                    </video>
+                    <pre><code>&lt;video width="320" height="240" controls&gt;
     &lt;source src="blue-tit.mp4" type="video/mp4"&gt;
     Your browser does not support the video tag.
 &lt;/video&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>HTML <code>&lt;video&gt;</code></h3>
+                <h3>HTML <code>&lt;video&gt; with <code>aria-label</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: ""</li>
+                </ul>
                         
-                <video width="320" height="240" controls aria-label="blue tit chirping">
-                    <source src="{{ '/assets/media/11010602-blue-tit.mp4' | relative_url }}" type="video/mp4">
-                        Your browser does not support the video tag.
-                </video>
-                <pre><code>&lt;video width="320" height="240" controls <strong>aria-label="blue tit chirping"</strong>&gt;
+                <div class="example">
+                    <video width="320" height="240" controls aria-label="blue tit chirping">
+                        <source src="{{ '/assets/media/11010602-blue-tit.mp4' | relative_url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                    </video>
+                    <pre><code>&lt;video width="320" height="240" controls <strong>aria-label="blue tit chirping"</strong>&gt;
     &lt;source src="blue-tit.mp4" type="video/mp4"&gt;
     Your browser does not support the video tag.
 &lt;/video&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -63,9 +76,9 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><strong>Missing audio description or text transcript:</strong><br>
-                        File under <a href="{{ site.data["1201"]["1201"]["12010201"].link | relative_url }}">{{ site.data["1201"]["1201"]["12010201"].name }}.</a></li>
+                        File under <a href="{{ site.data["1201"]["1201"]["12010201"].link | relative_url }}">{{ site.data["1201"]["1201"]["12010201"].name }}</a>.</li>
                     <li><strong>Missing captions:</strong><br>
-                        File under <a href="{{ site.data["1202"]["1202"]["12020101"].link | relative_url }}">{{ site.data["1202"]["1202"]["12020101"].name }}.</a></li>
+                        File under <a href="{{ site.data["1202"]["1202"]["12020101"].link | relative_url }}">{{ site.data["1202"]["1202"]["12020101"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -74,7 +87,7 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative to embedded video so they know what it is without having to play it.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> People who cannot perceive the video need to identify it and know what it contains.</li>
                 </ul>
             </div>
         </div>
