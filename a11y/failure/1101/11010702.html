@@ -3,59 +3,152 @@ layout: default
 current: "11010702"
 criterion: "1101"
 checkpoint: "110107"
-last-modified: October 31, 2026
+last-modified: December 6, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Text characters used to represent images have a text alternative describing their meaning.</div>
+        	<div>Character-based non-text content has a text alternative that conveys its intended meaning.</div>
         </div>
 
         <div class="block">
         	<h2>Actual Result</h2>
-        	<div>Text characters used to represent images do not have a text alternative describing their meaning.</div>
+        	<div>Assistive technology users receive an announcement that does not convey the intended meaning of the character-based content.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
+                Provide a text alternative that conveys the content’s meaning. Depending on the context, consider one of the following:
+
                 <ol>
-                    <li>Enclose the text image in a <code>&lt;span&gt;</code> element and give it <code>role="img"</code>.</li>
-                    <li>Add an <code>aria-label</code> attribute to the <code>&lt;span&gt;</code> element and set it to a text alternative that describes its meaning.</li>
+                    <li>Provide explanatory text nearby.</li>
+                    <li>Enclose the character-based non-text content in an element such as a <code>&lt;span&gt;</code>, give it <code>role="img"</code>, and add an <code>aria-label</code> to provide the text alternative.</li>
                 </ol>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>Emoticons</h3>
-                <p>:)</p>
-                <p>&gt;_&gt;</p>
-                <pre><code>:)
+                <p>Emoticons are text characters used to represent facial expressions or emotions. Assistive technology may sometimes recognize a particular emoticon, but usually it reads them as the literal characters.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "slash, greater greater"</li>
+                </ul>
+
+                <div class="example">
+                    <p>:/</p>
+                    <p>&gt;_&gt;</p>
+                    <pre><code>:/
 &gt;_&gt;</code></pre>
-            </div>
-        </div>
+                </div>
 
-        <div class="block">
-            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
-            <div>
-                <h3>Emoticons</h3>
-                <p><span role="img" aria-label="smile">:)</span></p>
-                <p><span role="img" aria-label="sideways glance">&gt;_&gt;</span></p>
-                <pre><code><strong>&lt;span role="img" aria-label="smile"&gt;</strong> :) <strong>&lt;/span&gt;</strong>
-<strong>&lt;span role="img" aria-label="sideways glance"&gt;</strong> &gt;_&gt; <strong>&lt;/span&gt;</strong></code></pre>
+                <h3>ASCII art</h3>
+                <p>ASCII art uses text characters to create an image. Assistive technology can't interpret the image and reads a long string of literal characters.</p>
 
-                <h3>ASCII Art</h3>
-                <pre aria-label="cat" role="img">      \    /\
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "slash, slash"</li>
+                </ul>
+
+                <div class="example">
+                    <pre>      \    /\
        )  ( ')
       (  /  )
        \(__)|</pre>
-                <pre><code>&lt;pre <strong>aria-label="cat" role="img"&gt;</strong>
+                    <pre><code>&lt;pre&gt;</strong>
       \    /\
        )  ( ')
       (  /  )
        \(__)|&lt;/pre&gt;</code></pre>
+                </div>
+
+                <h3>Text look-alikes</h3>
+                <p>This is when non-standard characters are used in place of standard ones, so assistive technology can't read the text correctly. For example, the characters <code>U+0033</code> (or <code>&amp;#x0033;</code>) and <code>U+04E0</code> (or <code>&amp;#x04E0;</code>) both look like the number "3", but the latter is a letter from the Cyrillic alphabet and will not be read as a "3".</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "omicron k"</li>
+                </ul>
+
+                <div class="example">
+                    &#x03F2;&#x043E;&#x03BF;&#x006B;
+                    <pre><code>&amp;#x03F2;&amp;#x043E;&amp;#x03BF;&amp;#x006B;</code></pre>
+                </div>
+
+                <h3>Leetspeak</h3>
+                <p>Leetspeak, also known as 1337, substitutes numbers and special characters for letters, often to avoid text filters and censorship. Assistive technology can't interpret the meaning and reads it as the literal characters.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "slash 4R slash less 15 slash n zero zero b"</li>
+                </ul>
+
+                <div class="example">
+                    |\/|4R|&lt; 15 /\ n00b
+                    <pre><code>|\/|4R|&amp;lt; 15 /\ n00b</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
+            <div>
+                <h3>Emoticon with <code>&lt;abbr&gt;</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "annoyed"</li>
+                </ul>
+
+                <div class="example">
+                    <abbr title="annoyed">:/</abbr>
+                </div>
+
+                <h3>Emoticon with <code>aria-label</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, sideways glance"</li>
+                </ul>
+
+                <div class="example">
+                    <p><span role="img" aria-label="sideways glance">&gt;_&gt;</span></p>
+                    <pre><code><strong>&lt;span role="img" aria-label="sideways glance"&gt;</strong> &gt;_&gt; <strong>&lt;/span&gt;</strong></code></pre>
+                </div>
+
+                <h3>ASCII art with <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 158: "graphic, cat"</li>
+                </ul>
+
+                <div class="example">
+                    <figure>
+                        <figcaption>
+                            <p>ASCII art picture of a cat
+                            <a href="#skipcat">Skip ASCII cat image</a>
+                            </p>
+                        </figcaption>
+
+                        <pre aria-label="cat" role="img">      \    /\
+       )  ( ')
+      (  /  )
+       \(__)|</pre>
+                    </figure>
+                    <pre><code>&lt;pre <strong>aria-label="cat" role="img"&gt;</strong>
+      \    /\
+       )  ( ')
+      (  /  )
+       \(__)|&lt;/pre&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -64,15 +157,7 @@ last-modified: October 31, 2026
             <div>
                 <ul>
                     <li><strong>Meaningful images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}.</a></li>
-                    <li><strong>Functional images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110102"].name }}.</a></li>
-                    <li><strong>Complex images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110103"].name }}.</a></li>
-                    <li><strong>Decorative images:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110104"].name }}.</a></li>
-                    <li><strong>CAPTCHA:</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["110105"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110105"].name }}.</a></li>
+                        File under <a href="{{ site.data[page.criterion][page.criterion]["110101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["110101"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -81,7 +166,7 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Users need to have a text alternative to understand the intended meaning, not just the literal text characters.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Without an equivalent text alternative, assistive technology users may not understand the meaning the content is intended to convey.</li>
                 </ul>
             </div>
         </div>
@@ -90,10 +175,8 @@ last-modified: October 31, 2026
             <h2 class="{{ sc.level }}">References</h2>
             <div>
                 <ul>
-                    <li><a href="{{ sc.w3url }}">Understanding Success Criterion 1.1.1: Non-text Content</a></li>
+                    <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F72">F72: Failure of Success Criterion 1.1.1 due to using ASCII art without providing a text alternative</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G100">G100: Providing a short text alternative which is the accepted name or a descriptive name of the non-text content</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H86">H86: Providing text alternatives for emojis, emoticons, ASCII art, and leetspeak</a></li>
                 </ul>
             </div>
