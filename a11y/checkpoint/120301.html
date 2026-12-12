@@ -2,18 +2,17 @@
 layout: default
 current: "120301"
 criterion: "1203"
-last-modified: October 31, 2026
+last-modified: December 12, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
 
         <div class="block">
             <h2>Basic Requirements and Best Practices</h2>
             <p aria-hidden="true">
-                <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
+                <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br>
                 <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Prerecorded synchronized media must have a text (transcript) or audio (audio descriptions) alternative that includes all of the information presented in the visual content.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> If the prerecorded synchronized media is used as a media alternative to text, it must be clearly labeled as such.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Prerecorded synchronized media must have either an audio description of important visual information not conveyed in the main audio or a full text alternative that presents all important auditory and visual information.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A text transcript should be provided for the benefit of deafblind users.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The text or audio description should be presented next to the video and be easy to find.</li>
             </ul>
@@ -29,36 +28,61 @@ last-modified: October 31, 2026
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Does the page contain synchronized media (e.g., video with dialogue)?</h3>
+            <h3 id="test1">Does the page contain prerecorded synchronized media (e.g., a video with dialogue)?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the synchronized media itself a media alternative for text?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the synchronized media itself a media alternative for text?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is it clearly labeled as such?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is it clearly labeled as such?</span>
                             <ul role="group">
-                                <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["12030104"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030104"].name }}.</a></span></li>
-                            </ul>
-                        </li>
-                        <li role="treeitem" aria-expanded="false"><span><strong>No;</strong> Is all of the information in the video track already provided in the audio track?</span>
-                            <ul role="group">
-                                <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the video content in the synchronized media have an audio description?</span>
+                                <li role="treeitem" class="na"><span><strong>Yes</strong>. This checkpoint is not applicable.</span></li>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is all of the information in the video track already provided in the audio track?</span>
                                     <ul role="group">
-                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the audio description include all the important actions, visuals, and text in the video?</span>
+                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the video content in the synchronized media have an audio description?</span>
                                             <ul role="group">
-                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["12030102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030102"].name }}.</a></span></li>
-                                            </ul>
-                                        </li>
-                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Is the video accompanied by a text transcript?</span>
-                                            <ul role="group">
-                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Does the transcript include all the important actions, visuals, and text in the video?</span>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the audio description include all important actions, visuals, and text in the video?</span>
                                                     <ul role="group">
-                                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>; PASS</span></li>
-                                                        <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["12030103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030103"].name }}.</a></span></li>
+                                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030102"].name }}</a>.</span></li>
                                                     </ul>
                                                 </li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>; See <a href="{{ site.data[page.criterion][page.criterion]["12030101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030101"].name }}.</a></span></li>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the video accompanied by a text transcript?</span>
+                                                    <ul role="group">
+                                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the transcript include all important actions, visuals, and text in the video?</span>
+                                                            <ul role="group">
+                                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030103"].name }}</a>.</span></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030101"].name }}</a>.</span></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is all of the information in the video track already provided in the audio track?</span>
+                            <ul role="group">
+                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the video content in the synchronized media have an audio description?</span>
+                                    <ul role="group">
+                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the audio description include all important actions, visuals, and text in the video?</span>
+                                            <ul role="group">
+                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030102"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030102"].name }}</a>.</span></li>
+                                            </ul>
+                                        </li>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the video accompanied by a text transcript?</span>
+                                            <ul role="group">
+                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the transcript include all important actions, visuals, and text in the video?</span>
+                                                    <ul role="group">
+                                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>. This checkpoint passes.</span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030103"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030103"].name }}</a>.</span></li>
+                                                    </ul>
+                                                </li>
+                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["12030101"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["12030101"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
                                     </ul>
@@ -67,7 +91,7 @@ last-modified: October 31, 2026
                         </li>
                     </ul>
                 </li>
-                <li role="treeitem" class="na"><span><strong>No</strong>; This checkpoint is not applicable.</span></li>
+                <li role="treeitem" class="na"><span><strong>No</strong>. This checkpoint is not applicable.</span></li>
             </ul>
         </div>
 
