@@ -23,7 +23,7 @@
     }
 
     /* Header Styles */
-    header {
+    .header {
       background-color: #ffffff;
       border-bottom: 3px solid #0b192c;
       padding: 1rem 2rem;
@@ -40,7 +40,7 @@
     }
 
     .logo-link img {
-      height: 55px;
+      height: 80px;
       width: auto;
       display: block;
     }
@@ -102,15 +102,26 @@
       border-color: #1d63dc;
     }
 
-    /* Main Content Area */
-    main {
+    /* Page Layout Wrapper (Main + Sidebar) */
+    .page-layout {
       flex: 1;
       max-width: 1200px;
       width: 100%;
       margin: 0 auto;
-      padding: 4rem 2rem;
+      padding: 3.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: start;
     }
 
+    @media (max-width: 850px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Main Content Area */
     .hero-placeholder {
       background-color: #ffffff;
       padding: 3rem;
@@ -127,11 +138,55 @@
 
     .hero-placeholder p {
       color: #475569;
-      max-width: 650px;
+    }
+
+    /* Complementary Sidebar (Aside) */
+    .sidebar {
+      background-color: #ffffff;
+      padding: 1.75rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #1d63dc;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .sidebar h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0b192c;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .sidebar p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .sidebar-links a {
+      text-decoration: none;
+      color: #1d63dc;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .sidebar-links a:hover {
+      text-decoration: underline;
+      color: #0b192c;
     }
 
     /* Footer Styles */
-    footer {
+    .footer {
       background-color: #0b192c;
       color: #cbd5e1;
       padding: 2.5rem 2rem;
@@ -174,47 +229,63 @@
 <body>
 
   <!-- Header -->
-  <header>
+  <div class="header">
     <div class="header-container">
       <a href="/" class="logo-link" aria-label="Yoyodyne Propulsion Systems Home">
         <img src="/a11y/assets/images/yoyodyne-logo-sm.jpg" alt="Yoyodyne Propulsion Systems Logo">
       </a>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="main-nav" aria-label="Primary Navigation">
         <ul>
           <li><a href="#propulsion">Propulsion</a></li>
           <li><a href="#defense">Defense Systems</a></li>
           <li><a href="#overthruster">Oscillation Overthruster</a></li>
           <li><a href="#about">About Us</a></li>
         </ul>
-      </nav>
+      </div>
 
-      <form class="search-form" action="/search" method="get" role="search">
-        <label for="site-search" class="visually-hidden" style="display:none;">Search</label>
+      <form class="search-form" action="/search" method="get">
+        <label for="site-search" style="display:none;">Search</label>
         <input type="search" id="site-search" name="q" placeholder="Search systems...">
         <button type="submit">Search</button>
       </form>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Content -->
-  <main>
-    <section class="hero-placeholder">
-      <h1>Where the Future Begins Tomorrow</h1>
+  <!-- Content Wrapper -->
+  <div class="page-layout">
+    <!-- Main Content -->
+    <div>
+      <section class="hero-placeholder">
+        <h1>Where the Future Begins Tomorrow</h1>
+        <p>
+          Advancing aerospace engineering, orbital mechanics, and eighth-dimensional transit solutions from our Grover's Mill facility.
+        </p>
+      </section>
+    </div>
+
+    <!-- Complementary Sidebar -->
+    <div class="sidebar" aria-label="Related Updates and Resources">
+      <h2>Mission Bulletins</h2>
       <p>
-        Placeholder content for Yoyodyne Propulsion Systems. Advancing aerospace engineering, orbital mechanics, and eighth-dimensional transit solutions from our Grover's Mill facility.
+        Facility status: Grover's Mill testing bay operating at nominal capacity.
       </p>
-    </section>
-  </main>
+      <ul class="sidebar-links">
+        <li><a href="#specs">Overthruster Technical Specs</a></li>
+        <li><a href="#contracts">Federal Defense Contracts</a></li>
+        <li><a href="#safety">8th-Dimension Safety Protocol</a></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- Footer -->
-  <footer>
+  <div class="footer">
     <div class="footer-container">
       <div class="footer-meta">
         <p>&copy; 2026 Yoyodyne Propulsion Systems. All rights reserved. | Grover's Mill, NJ</p>
       </div>
 
-      <nav class="footer-nav" aria-label="Footer Navigation">
+      <div class="footer-nav" aria-label="Footer Navigation">
         <ul>
           <li><a href="#careers">Careers</a></li>
           <li><a href="#investors">Investor Relations</a></li>
@@ -222,9 +293,9 @@
           <li><a href="#terms">Terms of Use</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-      </nav>
+      </div>
     </div>
-  </footer>
+  </div>
 
 </body>
 </html>
