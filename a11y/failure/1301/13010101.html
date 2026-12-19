@@ -24,6 +24,43 @@ last-modified: December 17, 2026
         </div>
 
         <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Visible header region without semantic markup</h3>
+                <p>This example has a visible header region, with a logo, navigation, and search, that repeats across pages.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <pre><code>&lt;html&gt;
+    <strong>&lt;div&gt;
+        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
+        &lt;div aria-label="main&gt;
+            ...
+        &lt;/div&gt;
+        &lt;form aria-label="site search"&gt; ... &lt;/form&gt;
+    &lt;/div&gt;</strong>
+    &lt;div&gt;
+        ...
+        &lt;div aria-labelledby="recent"&gt;
+            &lt;h2 id="recent"&gt;Recent Articles&lt;/h2&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+        &copy; 2024 Yoyodyne Propulsion Systems
+        &lt;div aria-label="footer"&gt;
+            ...
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Header landmark</h3>
