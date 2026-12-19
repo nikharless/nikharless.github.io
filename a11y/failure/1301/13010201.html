@@ -4,33 +4,53 @@ current: "13010201"
 criterion: "1301"
 checkpoint: "130102"
 css: table
-last-modified: November 1, 2026
+last-modified: December 19, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Data tables are identified programmatically as tables.</div>
+        	<div>Data tables expose their row, column, cell, and header relationships programmatically.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A data table is not identified programmatically as a table.</div>
+        	<div>Data is visually arranged in rows and columns. A screen reader user can't navigate the data by row or column or determine which headers apply to a cell through table navigation.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Mark up data tables as programmatic tables.
+        	<div>
+                <p>Use native HTML table markup where possible.</p>
                 <ul>
-                    <li>Use native HTML tables, preferred (e.g., <code>&lt;table&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>), <strong>OR</strong></li>
-                    <li>Use ARIA to assign table roles (e.g., <code>role="table"</code>, <code>role="columnheader"</code>, <code>role="rowheader"</code>, and <code>role="cell"</code>).</li>
+                    <li>Use <code>&lt;table&gt;</code> for the table.</li>
+                    <li>Use <code>&lt;tr&gt;</code> for rows.</li>
+                    <li>Use <code>&lt;th&gt;</code> for headers.</li>
+                    <li>Use <code>&lt;td&gt;</code> for data cells.</li>
                 </ul>
+
+                <p>If using ARIA:</p>
+                <ul>
+                    <li>Apply <code>role="table"</code> to the container.</li>
+                    <li>Apply <code>role="row"</code> to each row.</li>
+                    <li>Apply <code>role="columnheader"</code> to a column header.</li>
+                    <li>Apply <code>role="rowheader"</code> to a row header.</li>
+                    <li>Apply <code>role="cell"</code> to each data cell.</li>
+                </ul>
+                <p>Verify that header associations match the visual structure.</p>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Data Table without Table Markup</h3>
+                <h3>Data table without table markup</h3>
+                <p>This data is visually formatted as a table, but the structure is not communicated to assistive technology users. The data is read linearly, and the relationships between the data and headers is missing.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: "Park, Top Feature, Denali National Park, Denali - North America's highest peak, Great Smoky Mountains National Park, Clingmans Dome"</li>
+                </ul>
+
                 <div class="example">
                     <div class="divTable">
                         <div class="divTableRow">
@@ -47,6 +67,7 @@ last-modified: November 1, 2026
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;div class="divTable"&gt;
     &lt;div class="divTableRow"&gt;
         &lt;div class="divTableHead"&gt;Park&lt;/div&gt;
@@ -69,8 +90,25 @@ last-modified: November 1, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Native HTML (preferred)</h3>
+                <p>This is the same table properly marked up as a data table.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Top Feature"</li>
+                            <li>"row 2 Park column 1 Denali National Park"</li>
+                            <li>"Top Feature column 2 Denali - North America's highest peak"</li>
+                            <li>"row 3 Park column 1 Great Smoky Mountains National Park"</li>
+                            <li>"Top Feature column 2 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table>
+                        <caption>National Parks</caption>
                         <tr>
                             <th>Park</th>
                             <th>Top Feature</th>
@@ -85,7 +123,9 @@ last-modified: November 1, 2026
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;table&gt;
+    &lt;caption&gt;National Parks&lt;/caption&gt;
     &lt;tr&gt;
         &lt;th&gt;Park&lt;/th&gt;
         &lt;th&gt;Top Feature&lt;/th&gt;
@@ -100,7 +140,24 @@ last-modified: November 1, 2026
     &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
+
                 <h3>ARIA</h3>
+                <p>This table uses ARIA roles instead of native HTML.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"table with 3 rows and 2 columns National Parks, row 1 column 1 Park"</li>
+                            <li>"column 2 Top Feature"</li>
+                            <li>"row 2 Park column 1 Denali National Park"</li>
+                            <li>"Top Feature column 2 Denali - North America's highest peak"</li>
+                            <li>"row 3 Park column 1 Great Smoky Mountains National Park"</li>
+                            <li>"Top Feature column 2 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <div role="table" aria-label="National Parks" class="divTable">
                         <div role="row" class="divTableRow">
@@ -117,6 +174,7 @@ last-modified: November 1, 2026
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;div role="table" aria-label="National Parks"&gt;
     &lt;div role="row"&gt;
         &lt;span role="columnheader"&gt;Park&lt;/span&gt;
@@ -148,7 +206,7 @@ last-modified: November 1, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on programmatic markup to understand how content is arranged. Table relationships are visible at a glance for sighted users. Assistive technology users need to get this relationship information from the programmatic structure and to be able to easily navigate the data.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Programmatic table structure helps assistive technology users navigate the data and understand each value in context.</li>
                 </ul>
             </div>
         </div>
@@ -159,6 +217,8 @@ last-modified: November 1, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H51">H51: Using table markup to present tabular information</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F34">F34: Failure of Success Criteria 1.3.1 and 1.3.2 due to using white space characters to format tables in plain text content</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F48">F48: Failure of Success Criterion 1.3.1 due to using the pre element to markup tabular information</a></li>
                     <li><a href="https://www.w3schools.com/html/html_tables.asp">W3 Schools: HTML tables</a></li>
                     <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3: ARIA Table Pattern</a></li>
                 </ul>
