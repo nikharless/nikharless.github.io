@@ -8,7 +8,7 @@ last-modified: December 20, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The page’s main content region is programmatically identifiable or conveyed in text.</div>
+        	<div>The page’s main content region is programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
@@ -19,7 +19,7 @@ last-modified: December 20, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Wrap the page’s primary content in a <code>&lt;main&gt;</code> element. If native markup is unsuitable, apply <code>role="main"</code> to the container that holds the primary content.</p>
+                <p>Wrap the page's primary content in a single <code>&lt;main&gt;</code> element. Place it at the top level of the page, not inside another landmark such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>, or <code>&lt;footer&gt;</code>. If native markup is unsuitable, apply <code>role="main"</code> to the container that holds the primary content, with the same top-level placement.</p>
             </div>
         </div>
 
@@ -69,7 +69,7 @@ last-modified: December 20, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Main landmark</h3>
-                <p>This example uses the native HTML <code>&lt;main&gt;</code> to mark up the main content region, making it programmatically visible to and navigable by screen readers.</p>
+                <p>This example uses the native HTML <code>&lt;main&gt;</code> to mark up the main content region, making it programmatically identifiable to screen readers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -81,7 +81,7 @@ last-modified: December 20, 2026
                     <p><img src="{{ '/assets/images/nvda-landmarks-list.png' | relative_url }}" alt="NVDA Landmarks list including the main landmark" width="400" height="342"></p>
                     <p><a href="{{ '/assets/examples/landmarks-pass.html' | relative_url }}">View live example</a></p>
 
-                    <pre><code>&lt;html&gt;
+                    <pre><code>&lt;body&gt;
     &lt;header&gt;
         ...
     &lt;/header&gt;
@@ -104,7 +104,7 @@ last-modified: December 20, 2026
     &lt;footer&gt;
         ...
     &lt;/footer&gt;
-&lt;/html&gt;</code></pre>
+&lt;/body&gt;</code></pre>
                 </div>
             </div>
         </div>
@@ -112,7 +112,7 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Identify what the layout presents as the primary content and check whether that same region is identifiable through the accessibility tree or available text.</p>
+                <p>Confirm which area the layout presents as the page's primary content: the content unique to this page, as opposed to repeated content such as the header, navigation, and footer. Check whether that region is identifiable in the accessibility tree or available in text. File the finding when it is neither.</p>
 
                 <p>If the observed problem is that users can't bypass blocks repeated across pages, evaluate that separately under <a href="{{ site.data["2401"]["2401"]["24010101"].link | relative_url }}">{{ site.data["2401"]["2401"]["24010101"].name }}</a>.</p>
             </div>
