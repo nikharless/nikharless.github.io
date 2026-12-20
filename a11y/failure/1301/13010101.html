@@ -19,7 +19,7 @@ last-modified: December 19, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Wrap the site-wide header content in a page-level <code>&lt;header&gt;</code> that exposes a banner landmark. If native markup is unsuitable, apply <code>role="banner"</code> to the container.</p>
+                <p>Wrap the site-wide header content in a <code>&lt;header&gt;</code> that is not a descendant of <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;section&gt;</code>. A <code>&lt;header&gt;</code> inside one of those exposes a generic role, not banner. If native markup is unsuitable, apply <code>role="banner"</code> to a container that is a top-level landmark (not nested in another landmark).</p>
             </div>
         </div>
 
@@ -43,25 +43,25 @@ last-modified: December 19, 2026
                 &lt;img src="yoyodyne-logo.jpg" alt="Yoyodyne Propulsion Systems Logo"&gt;
             &lt;/a&gt;
         &lt;/div&gt;
-        &lt;div class="main-nav" aria-label="Primary Navigation"&gt;
+        &lt;div class="main-nav"&gt;
             ...
         &lt;/div&gt;
         &lt;form class="search-form" action="/search" method="get"&gt; ... &lt;/form&gt;
     &lt;/div&gt;</strong>
 
     &lt;div class="page-layout"&gt;
-        &lt;div&gt;
-        ...
-        &lt;/div&gt;
-
-        &lt;div class="sidebar" aria-label="Related Updates and Resources"&gt;
+        &lt;main&gt;
             ...
-        &lt;/div&gt;
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/aside&gt;
     &lt;/div&gt;
 
-    &lt;div class="footer"&gt;
+    &lt;footer&gt;
         ...
-    &lt;/div&gt;
+    &lt;/footer&gt;
 &lt;/body&gt;</code></pre>
                 </div>
             </div>
@@ -117,7 +117,7 @@ last-modified: December 19, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>A banner landmark identifies site-oriented content such as branding and site-wide tools. A section header or a page-specific title area can look like a header without serving that role. The failure hinges on whether the visually conveyed header structure is programmatically determinable or available in text.</p>
+                <p>A banner landmark identifies site-oriented content such as branding and site-wide tools. A section header or a page-specific title area can look like a header without serving that role.</p>
 
                 <p>Confirm that the area functions as the site-wide header and that its grouping and purpose are neither programmatically determinable nor available in text. Check the accessibility tree for the whole region. A navigation landmark may identify the menu within the header while leaving the broader header grouping unrepresented.</p>
             </div>
@@ -139,8 +139,9 @@ last-modified: December 19, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
-                    <li><a href="https://dequeuniversity.com/rules/axe/4.7/landmark-banner-is-top-level">Deque: Banner landmark should not be contained in another landmark</a></li>
-                    <li><a href="https://dequeuniversity.com/rules/axe/4.7/landmark-no-duplicate-banner">Deque: Document should not have more than one banner landmark</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-banner-is-top-level">Deque: Banner landmark should not be contained in another landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-banner">Deque: Document should not have more than one banner landmark</a></li>
                 </ul>
             </div>
         </div>
