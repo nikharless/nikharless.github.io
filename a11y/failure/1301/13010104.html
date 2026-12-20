@@ -3,23 +3,77 @@ layout: default
 current: "13010104"
 criterion: "1301"
 checkpoint: "130101"
-last-modified: December 18, 2026
+last-modified: December 20, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Significant navigation regions are programmatically identified as navigation landmarks.</div>
+        	<div>The grouping and navigation purpose of the links are programmatically determinable or conveyed in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't locate this region through navigation landmark commands.</div>
+        	<div>The layout presents the links as a distinct navigation area. Screen reader users can access the individual links but can't tell where the group begins or which links belong to it.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                Mark up the navigation region with a <code>&lt;nav&gt;</code> element or give its container <code>role="navigation"</code>.
+                Enclose the navigation links in a <code>&lt;nav&gt;</code> element. If native markup is unsuitable, apply <code>role="navigation"</code> to the group’s container. If the page has navigation regions with different purposes, give them descriptive labels indicating their respective purposes.
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Navigation regions without semantic markup</h3>
+                <p>This example has two significant navigation regions, one in the header and one in the footer. Neither is identified as a navigation region, and neither has an accessible name.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/examples/landmarks-nav-fail.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
+        <strong>&lt;div class="main-nav"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#propulsion"&gt;Propulsion&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#defense"&gt;Defense Systems&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#overthruster"&gt;Oscillation Overthruster&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&lt;
+        &lt;/div&gt;</strong>
+    &lt;/header&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
+            ...
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/aside&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        &copy; 2024 Yoyodyne Propulsion Systems
+        <strong>&lt;div class="footer-nav"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#careers"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#investors"&gt;Investor Relations&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#terms"&gt;Terms of Use&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&lt;
+        &lt;/div&gt;</strong>
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -27,37 +81,75 @@ last-modified: December 18, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Header and footer navigation regions</h3>
+                <p>This example uses the native HTML <code>&lt;nav&gt;</code> to mark up both navigation regions, making them programmatically identifiable to screen readers. <code>aria-label</code> has been added to <code>&lt;nav&gt;</code> so assistive technology users can differentiate between them.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>Primary navigation: "Primary navigation landmark, list with 4 items, same page link PROPULSION<br>
+                            same page link DEFENSE SYSTEMS<br>
+                            same page link OSCILLATION OVERTHRUSTER<br>
+                            same page link ABOUT US"</li>
+                            <li>Footer navigation: "Footer navigation landmark, list with 5 items, same page  link Careers<br>
+                            same page link Investor Relations<br>
+                            same page link Privacy Policy<br>
+                            same page link Terms of Use<br>
+                            same page link Contact"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
-                    <pre><code>&lt;html&gt;
+                    <p>Pressing <kbd>Insert</kbd>+<kbd>F7</kbd> in NVDA opens the elements list, where you can select to view and navigate by Landmarks.</p>
+                    <p><img src="{{ '/assets/images/nvda-landmarks-list.png' | relative_url }}" alt="NVDA Landmarks list including the primary and footer navigation landmarks" width="400" height="342"></p>
+                    
+                    <p><a href="{{ '/assets/examples/landmarks-pass.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
     &lt;header&gt;
         &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
-        <strong>&lt;nav aria-label="main&gt;
-            ...
+        <strong>&lt;nav aria-label="Primary&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#propulsion"&gt;Propulsion&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#defense"&gt;Defense Systems&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#overthruster"&gt;Oscillation Overthruster&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&lt;
         &lt;/nav&gt;</strong>
     &lt;/header&gt;
-    &lt;main&gt;
-        ...
-        &lt;aside aria-labelledby="recent"&gt;
-            &lt;h2 id="recent"&gt;Recent Articles&lt;/h2&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
+            ...
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
         &lt;/aside&gt;
-    &lt;/main&gt;
+    &lt;/div&gt;
+
     &lt;footer&gt;
         &copy; 2024 Yoyodyne Propulsion Systems
-        <strong>&lt;nav aria-label="footer"&gt;
-            ...
+        <strong>&lt;nav aria-label="Footer"&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#careers"&gt;Careers&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#investors"&gt;Investor Relations&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#terms"&gt;Terms of Use&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&lt;
         &lt;/nav&gt;</strong>
     &lt;/footer&gt;
-&lt;/html&gt;</code></pre>
+&lt;/body&gt;</code></pre>
                 </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    
-                </ul>
+                <p>Identify what the layout communicates about the group and check whether the existing markup or text conveys the same information. A missing landmark alone is insufficient evidence for a failure. This failure applies when a significant navigation region is visually identifiable but isn't programmatically identified as a navigation landmark. The scope should be a group of links intended for page or site navigation; not every group of related links needs a &lt;nav&gt; landmark.</p>
             </div>
         </div>
 
@@ -65,7 +157,7 @@ last-modified: December 18, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Navigation landmarks help assistive technology users locate and move directly to significant navigation regions.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying navigation groups helps screen reader users find the relevant set of links and move through the page more efficiently.</li>
                 </ul>
             </div>
         </div>
@@ -78,6 +170,8 @@ last-modified: December 18, 2026
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H97">H97: Grouping related links using the nav element</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-unique">Deque: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</a></li>
                 </ul>
             </div>
         </div>
