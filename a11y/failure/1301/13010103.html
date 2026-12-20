@@ -3,23 +3,23 @@ layout: default
 current: "13010103"
 criterion: "1301"
 checkpoint: "130101"
-last-modified: December 19, 2026
+last-modified: December 20, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The page’s primary content region is programmatically identified as the <code>main</code> landmark.</div>
+        	<div>The page’s main content region is programmatically identifiable or conveyed in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't identify or navigate directly to the primary content using the <code>main</code> landmark.</div>
+        	<div>The layout distinguishes the primary content from surrounding content. Screen reader users encounter the content without an indication of where the main region begins or which content belongs to it.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Mark up the primary content region with a <code>&lt;main&gt;</code> element, or use <code>role="main"</code> if the HTML element is not appropriate. A page should generally have one <code>main</code> landmark.</p>
+                <p>Wrap the page’s primary content in a <code>&lt;main&gt;</code> element. If native markup is unsuitable, apply <code>role="main"</code> to the container that holds the primary content.</p>
             </div>
         </div>
 
@@ -38,9 +38,9 @@ last-modified: December 19, 2026
                     <p><a href="{{ '/assets/examples/landmarks-fail.html' | relative_url }}">View live example</a></p>
 
                     <pre><code>&lt;body&gt;
-    &lt;div class="header"&gt;
+    &lt;header&gt;
         ...
-    &lt;/div&gt;
+    &lt;/header&gt;
 
     &lt;div class="page-layout"&gt;
         <strong>&lt;div&gt;
@@ -52,14 +52,14 @@ last-modified: December 19, 2026
             &lt;/section&gt;
         &lt;/div&gt;</strong>
 
-        &lt;div class="sidebar" aria-label="Related Updates and Resources"&gt;
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
             ...
-        &lt;/div&gt;
+        &lt;/aside&gt;
     &lt;/div&gt;
 
-    &lt;div class="footer"&gt;
+    &lt;footer&gt;
         ...
-    &lt;/div&gt;
+    &lt;/footer&gt;
 &lt;/body&gt;</code></pre>
                 </div>
             </div>
@@ -110,11 +110,9 @@ last-modified: December 19, 2026
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    
-                </ul>
+                <p>Identify what the layout presents as the primary content and check whether that same region is identifiable through the accessibility tree or available text.</p>
             </div>
         </div>
 
@@ -122,7 +120,7 @@ last-modified: December 19, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> The <code>main</code> landmark lets assistive technology users navigate directly to the page’s primary content, bypassing repeated content.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying the main region helps screen reader users orient themselves and navigate directly to the page’s primary content.</li>
                 </ul>
             </div>
         </div>
@@ -134,6 +132,10 @@ last-modified: December 19, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level">Deque: Main landmark should not be contained in another landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main">Deque: Document should not have more than one main landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-one-main">Deque: Document should have one main landmark</a></li>
                 </ul>
             </div>
         </div>
