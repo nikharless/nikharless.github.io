@@ -18,8 +18,7 @@ last-modified: December 20, 2026
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>
-                Use <code>&lt;aside&gt;</code> to group content that supports the main content and makes sense on its own. If native markup is unsuitable, apply <code>role="complementary"</code> to the container.</div>
+        	<div>Use <code>&lt;aside&gt;</code> to group content that supports the main content and still makes sense on its own. Place it at the top level of the page, not inside another landmark. If native markup is unsuitable, apply <code>role="complementary"</code> to the container. If the page has more than one complementary landmark, give each a unique label.</div>
         </div>
 
         <div class="block">
@@ -94,15 +93,15 @@ last-modified: December 20, 2026
         &lt;/main&gt;
 
         &lt;!-- start complementary region --&gt;
-        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
-            &lt;h2&gt;Mission Bulletins&lt;/h2&gt;
+        <strong>&lt;aside class="sidebar" aria-labelledby="mission-bulletins"&gt;
+            &lt;h2 id="mission-bulletins"&gt;Mission Bulletins&lt;/h2&gt;
             &lt;p&gt;Facility status: Grover's Mill testing bay operating at nominal capacity.&lt;/p&gt;
             &lt;ul class="sidebar-links"&gt;
                 &lt;li&gt;&lt;a href="#specs"&gt;Overthruster Technical Specs&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#contracts"&gt;Federal Defense Contracts&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#safety"&gt;8th-Dimension Safety Protocol&lt;/a&gt;&lt;/li&gt;
             &lt;/ul&gt;
-        &lt;/aside&gt;
+        &lt;/aside&gt;</strong>
         &lt;!-- end complementary region --&gt;
     &lt;/div&gt;
 
@@ -119,9 +118,7 @@ last-modified: December 20, 2026
             <div>
                 <p>Verify what the sidebar does and whether existing markup or text communicates the same grouping and supporting relationship that the layout conveys. File this failure when that information is unavailable through either means.</p>
 
-                <p>This failure applies when a visually distinct region contains supplementary content that supports the main content and is meaningful on its own. Not every sidebar-shaped region qualifies as complementary.</p>
-
-                <p>If there are multiple complementary landmarks, give them distinct accessible names.</p>
+                <p>This failure applies when a visually distinct region contains supplementary content that supports the main content and is meaningful on its own. Not every sidebar-shaped region qualifies as complementary. If the content isn't related to the main content, a more general landmark such as region fits better, so it isn't this failure.</p>
             </div>
         </div>
 
@@ -142,9 +139,11 @@ last-modified: December 20, 2026
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA 13: Using aria-labelledby to name regions and landmarks</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA13: Using aria-labelledby to name regions and landmarks</a></li>
                     <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
                     <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/complementary.html">W3C ARIA Landmarks Example: Complementary Landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-complementary-is-top-level">Deque: Aside should not be contained in another landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-unique">Deque: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</a></li>
                 </ul>
             </div>
         </div>
