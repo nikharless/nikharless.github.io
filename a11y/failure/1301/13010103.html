@@ -3,7 +3,7 @@ layout: default
 current: "13010103"
 criterion: "1301"
 checkpoint: "130101"
-last-modified: December 18, 2026
+last-modified: December 19, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -24,28 +24,85 @@ last-modified: December 18, 2026
         </div>
 
         <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Main content region without semantic markup</h3>
+                <p>This example divides the page into visible header, footer, main, and complementary regions, and the main content region is not marked up.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/examples/landmarks-fail.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
+    &lt;div class="header"&gt;
+        ...
+    &lt;/div&gt;
+
+    &lt;div class="page-layout"&gt;
+        <strong>&lt;div&gt;
+            &lt;section class="hero-placeholder"&gt;
+                &lt;h1&gt;Where the Future Begins Tomorrow&lt;/h1&gt;
+                &lt;p&gt;
+                    Advancing aerospace engineering, orbital mechanics, and eighth-dimensional transit solutions from our Grover's Mill facility.
+                &lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/div&gt;</strong>
+
+        &lt;div class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="footer"&gt;
+        ...
+    &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Main landmark</h3>
+                <p>This example uses the native HTML <code>&lt;main&gt;</code> to mark up the main content region, making it programmatically visible to and navigable by screen readers.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
+                    <p>Pressing <kbd>Insert</kbd>+<kbd>F7</kbd> in NVDA opens the elements list, where you can select to view and navigate by Landmarks.</p>
+                    <p><img src="{{ '/assets/images/nvda-landmarks-list.png' | relative_url }}" alt="NVDA Landmarks list showing the main landmark" width="400" height="342"></p>
+                    <p><a href="{{ '/assets/examples/landmarks-pass.html' | relative_url }}">View live example</a></p>
+
                     <pre><code>&lt;html&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
-        &lt;nav aria-label="main&gt;
-            ...
-        &lt;/nav&gt;
-    &lt;/header&gt;
-    <strong>&lt;main&gt;
         ...
-        &lt;aside aria-labelledby="recent"&gt;
-            &lt;h2 id="recent"&gt;Recent Articles&lt;/h2&gt;
-        &lt;/aside&gt;
-    &lt;/main&gt;</strong>
-    &lt;footer&gt;
-        &copy; 2024 Yoyodyne Propulsion Systems
-        &lt;nav aria-label="footer"&gt;
+    &lt;/header&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
+            &lt;section class="hero-placeholder"&gt;
+                &lt;h1&gt;Where the Future Begins Tomorrow&lt;/h1&gt;
+                &lt;p&gt;
+                    Advancing aerospace engineering, orbital mechanics, and eighth-dimensional transit solutions from our Grover's Mill facility.
+                &lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
             ...
-        &lt;/nav&gt;
+        &lt;/aside&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        ...
     &lt;/footer&gt;
 &lt;/html&gt;</code></pre>
                 </div>
