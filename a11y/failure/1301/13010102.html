@@ -8,18 +8,18 @@ last-modified: December 19, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The page-level footer containing site or document information is programmatically identified as a <code>contentinfo</code> landmark.</div>
+        	<div>The page footer and the grouping of its contents are programmatically identifiable or conveyed in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't identify or navigate to the page-level footer as a <code>contentinfo</code> landmark.</div>
+        	<div>The page visually groups footer content separately from the main content. Screen reader users encounter the footer links and text without an indication that they belong to the page footer.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Identify the page-level footer as a <code>contentinfo</code> landmark, such as with a toplevel <code>&lt;footer&gt;</code> element or <code>role="contentinfo"</code> on its container.</p>
+                <p>Group the footer content in a page-level <code>&lt;footer&gt;</code> that exposes a contentinfo landmark. If native markup is unsuitable, use <code>role="contentinfo"</code> on the footer container.</p>
             </div>
         </div>
 
@@ -38,18 +38,18 @@ last-modified: December 19, 2026
                     <p><a href="{{ '/assets/examples/landmarks-fail.html' | relative_url }}">View live example</a></p>
 
                     <pre><code>&lt;body&gt;
-    &lt;div class="header"&gt;
+    &lt;header&gt;
         ...
-    &lt;/div&gt;
+    &lt;/header&gt;
 
     &lt;div class="page-layout"&gt;
-        &lt;div&gt;
-        ...
-        &lt;/div&gt;
-
-        &lt;div class="sidebar" aria-label="Related Updates and Resources"&gt;
+        &lt;main&gt;
             ...
-        &lt;/div&gt;
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/aside&gt;
     &lt;/div&gt;
 
     <strong>&lt;div class="footer"&gt;
@@ -128,7 +128,7 @@ last-modified: December 19, 2026
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
                 <ul>
                     
@@ -140,7 +140,7 @@ last-modified: December 19, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> A <code>contentinfo</code> landmark helps assistive technology users locate shared site or document information.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying the footer helps screen reader users orient themselves and find information such as contact details and policy links.</li>
                 </ul>
             </div>
         </div>
@@ -152,6 +152,9 @@ last-modified: December 19, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li> 
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-contentinfo-is-top-level">Deque: Contentinfo landmark should not be contained in another landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo">Deque: Document should not have more than one contentinfo landmark</a></li>
                 </ul>
             </div>
         </div>
