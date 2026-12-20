@@ -8,7 +8,7 @@ last-modified: December 19, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The page footer and the grouping of its contents are programmatically identifiable or conveyed in text.</div>
+        	<div>The page footer and the grouping of its contents are programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
@@ -19,7 +19,7 @@ last-modified: December 19, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Group the footer content in a page-level <code>&lt;footer&gt;</code> that exposes a contentinfo landmark. If native markup is unsuitable, use <code>role="contentinfo"</code> on the footer container.</p>
+                <p>Group the footer content in a <code>&lt;footer&gt;</code> that is not a descendant of <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;section&gt;</code>. A <code>&lt;footer&gt;</code> inside one of those exposes a generic role, not contentinfo. If native markup is unsuitable, use <code>role="contentinfo"</code> on a container that is a top-level landmark.</p>
             </div>
         </div>
 
@@ -31,7 +31,12 @@ last-modified: December 19, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "© 2026 Yoyodyne Propulsion Systems. All rights reserved. | Grover's Mill, NJ"</li>
+                    <li>NVDA 2026 / Chrome 159: "© 2026 Yoyodyne Propulsion Systems. All rights reserved. | Grover's Mill, NJ<br>
+                    Footer Navigation navigation landmark, list with 5 items, same page link, Careers<br>
+                    same page link Investor Relations<br>
+                    same page link Privacy Policy<br>
+                    same page link, Terms of Use<br>
+                    same page  link, Contact"</li>
                 </ul>
 
                 <div class="example">
@@ -82,7 +87,12 @@ last-modified: December 19, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "content info landmark, © 2026 Yoyodyne Propulsion Systems. All rights reserved. | Grover's Mill, NJ"</li>
+                    <li>NVDA 2026 / Chrome 159: "content info landmark, © 2026 Yoyodyne Propulsion Systems. All rights reserved. | Grover's Mill, NJ<br>
+                    Footer Navigation navigation landmark, list with 5 items, same page link, Careers<br>
+                    same page link Investor Relations<br>
+                    same page link Privacy Policy<br>
+                    same page link, Terms of Use<br>
+                    same page  link, Contact"</li>
                 </ul>
 
                 <div class="example">
@@ -130,7 +140,9 @@ last-modified: December 19, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the area functions as the page footer and inspect how the entire group is represented in the accessibility tree. A <code>&lt;footer&gt;</code> nested inside <code>&lt;main&gt;</code> can be present in the DOM without exposing contentinfo. File the finding when the visually conveyed grouping and purpose are neither programmatically determinable nor available in text.</p>
+                <p>Confirm that the area functions as the page footer: common information at the bottom of every page, such as copyright and links to privacy or accessibility statements. Inspect how the entire page footer group is represented in the accessibility tree. File the finding when the visually conveyed grouping and purpose are neither programmatically determinable nor available in text.</p>
+
+                <p>A <code>&lt;footer&gt;</code> inside an <code>&lt;article&gt;</code> or <code>&lt;section&gt;</code> that holds content specific to that section, like a byline or post metadata, is not a page footer, so it not appearing in the landmarks list isn't this failure.</p>
             </div>
         </div>
 
