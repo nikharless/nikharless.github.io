@@ -13,7 +13,7 @@ last-modified: December 20, 2026
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>The layout groups the search controls in a distinct area. Screen reader users encounter the controls individually without an indication of which controls make up the search area.</div>
+        	<div>The layout groups the search controls in a distinct area. Screen reader users aren't told that the group is a search area.</div>
         </div>
 
         <div class="block">
@@ -24,7 +24,7 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Group of search controls without semantic markup for the region</h3>
+                <h3>Search controls not identified as a search landmark</h3>
                 <p>This example has a visible search region with a text input and a button.</p>
 
                 <p>How a screen reader reads it:</p>
@@ -69,7 +69,7 @@ last-modified: December 20, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Search landmark</h3>
-                <p>This example uses <code>&lt;search&gt;</code> instead of <code>&lt;form&gt;</code> to identify the group of controls as a search region.</p>
+                <p>This example wraps the search form in <code>&lt;search&gt;</code> to identify the group of controls as a search region.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -88,8 +88,10 @@ last-modified: December 20, 2026
         ...
         &lt;!-- start search --&gt;
         <strong>&lt;search class="search-form"&gt; 
-            &lt;input type="search" id="site-search" name="q" placeholder="Search systems..." aria-labelledby="search-btn"&gt;
-            &lt;button type="submit" id="search-btn"&gt;Search&lt;/button&gt;
+            &lt;form class="search-form" action="/search" method="get"&gt;
+                &lt;input type="search" id="site-search" name="q" placeholder="Search systems..." aria-labelledby="search-btn"&gt;
+                &lt;button type="submit" id="search-btn"&gt;Search&lt;/button&gt;
+            &lt;/form&gt;
         &lt;/search&gt;</strong>
         &lt;!-- end search --&gt;
     &lt;/header&gt;
@@ -115,7 +117,7 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled "Search" identifies that field, not the group. Confirm the group is search functionality for the page or site, and not a filter or other kind of form. File the finding when the surrounding markup and text don't convey the group and its purpose.</p>
+                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled "Search" identifies that field, not the group. A <code>&lt;form&gt;</code> that is exposed only as a form landmark doesn't identify the group as search. Use the search landmark for search functionality. Confirm the group is search functionality for the page or site, and not a filter or other kind of form. File the finding when the surrounding markup and text don't convey the group and its purpose.</p>
             </div>
         </div>
 
