@@ -8,18 +8,18 @@ last-modified: December 19, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The site-wide page header is programmatically identified as a <code>banner</code> landmark.</div>
+        	<div>The site-wide header and the grouping of its contents are programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't identify or navigate to the site-wide page header as a <code>banner</code> landmark.</div>
+        	<div>The page visually groups site-wide content in a header. Screen reader users encounter its contents without an indication that they belong to the site-wide header.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Identify the site-wide page header as a <code>banner</code> landmark, such as with a toplevel <code>&lt;header&gt;</code> element or <code>role="banner"</code> on its container.</p>
+                <p>Wrap the site-wide header content in a page-level <code>&lt;header&gt;</code> that exposes a banner landmark. If native markup is unsuitable, apply <code>role="banner"</code> to the container.</p>
             </div>
         </div>
 
@@ -115,11 +115,11 @@ last-modified: December 19, 2026
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    
-                </ul>
+                <p>A banner landmark identifies site-oriented content such as branding and site-wide tools. A section header or a page-specific title area can look like a header without serving that role. The failure hinges on whether the visually conveyed header structure is programmatically determinable or available in text.</p>
+
+                <p>Confirm that the area functions as the site-wide header and that its grouping and purpose are neither programmatically determinable nor available in text. Check the accessibility tree for the whole region. A navigation landmark may identify the menu within the header while leaving the broader header grouping unrepresented.</p>
             </div>
         </div>
 
@@ -127,7 +127,7 @@ last-modified: December 19, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> A <code>banner</code> landmark helps assistive technology users identify and navigate to the site-wide header.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying the header helps screen reader users understand the page structure and locate site-wide features.</li>
                 </ul>
             </div>
         </div>
@@ -139,7 +139,8 @@ last-modified: December 19, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
-
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.7/landmark-banner-is-top-level">Deque: Banner landmark should not be contained in another landmark</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.7/landmark-no-duplicate-banner">Deque: Document should not have more than one banner landmark</a></li>
                 </ul>
             </div>
         </div>
