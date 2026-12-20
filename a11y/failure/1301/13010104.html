@@ -8,18 +8,18 @@ last-modified: December 20, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The grouping and navigation purpose of the links are programmatically determinable or conveyed in text.</div>
+        	<div>The grouping and navigation purpose of the links are programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>The layout presents the links as a distinct navigation area. Screen reader users can access the individual links but can't tell where the group begins or which links belong to it.</div>
+        	<div>The layout presents the links as a distinct navigation area. Screen reader users can access the individual links, but aren't told that they form a navigation region.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                Enclose the navigation links in a <code>&lt;nav&gt;</code> element. If native markup is unsuitable, apply <code>role="navigation"</code> to the group’s container. If the page has navigation regions with different purposes, give them descriptive labels indicating their respective purposes.
+                Enclose the navigation links in a <code>&lt;nav&gt;</code> element. If native markup is unsuitable, apply <code>role="navigation"</code> to the group’s container. If a page has more than one navigation region, give each a unique label that describes its purpose, and leave the word "navigation" out of the label since screen readers already announce the role.
             </div>
         </div>
 
@@ -37,7 +37,7 @@ last-modified: December 20, 2026
                             same page link DEFENSE SYSTEMS<br>
                             same page link OSCILLATION OVERTHRUSTER<br>
                             same page link ABOUT US"</li>
-                            <li>Footer navigation: "list with 5 items, same page  link Careers<br>
+                            <li>Footer navigation: "list with 5 items, same page link Careers<br>
                             same page link Investor Relations<br>
                             same page link Privacy Policy<br>
                             same page link Terms of Use<br>
@@ -51,7 +51,7 @@ last-modified: December 20, 2026
 
                     <pre><code>&lt;body&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
+        ...
         &lt;!-- start navigation --&gt;
         <strong>&lt;div class="main-nav"&gt;
             &lt;ul&gt;
@@ -59,9 +59,10 @@ last-modified: December 20, 2026
                 &lt;li&gt;&lt;a href="#defense"&gt;Defense Systems&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#overthruster"&gt;Oscillation Overthruster&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
-            &lt;/ul&lt;
+            &lt;/ul&gt;
         &lt;/div&gt;</strong>
         &lt;!-- end navigation --&gt;
+        ...
     &lt;/header&gt;
 
     &lt;div class="page-layout"&gt;
@@ -75,7 +76,7 @@ last-modified: December 20, 2026
     &lt;/div&gt;
 
     &lt;footer&gt;
-        &copy; 2024 Yoyodyne Propulsion Systems
+        ...
         &lt;!-- start navigation --&gt;
         <strong>&lt;div class="footer-nav"&gt;
             &lt;ul&gt;
@@ -84,8 +85,7 @@ last-modified: December 20, 2026
                 &lt;li&gt;&lt;a href="#privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#terms"&gt;Terms of Use&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-            &lt;/ul&lt;
-            &lt;form class="search-form" action="/search" method="get"&gt; ... &lt;/form&gt;
+            &lt;/ul&gt;
         &lt;/div&gt;</strong>
         &lt;!-- end navigation --&gt;
     &lt;/footer&gt;
@@ -108,7 +108,7 @@ last-modified: December 20, 2026
                             same page link DEFENSE SYSTEMS<br>
                             same page link OSCILLATION OVERTHRUSTER<br>
                             same page link ABOUT US"</li>
-                            <li>Footer navigation: "Footer navigation landmark, list with 5 items, same page  link Careers<br>
+                            <li>Footer navigation: "Footer navigation landmark, list with 5 items, same page link Careers<br>
                             same page link Investor Relations<br>
                             same page link Privacy Policy<br>
                             same page link Terms of Use<br>
@@ -125,17 +125,18 @@ last-modified: December 20, 2026
 
                     <pre><code>&lt;body&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
+        ...
         &lt;!-- start navigation --&gt;
-        <strong>&lt;nav aria-label="Primary&gt;
+        <strong>&lt;nav aria-label="Primary"&gt;
             &lt;ul&gt;
                 &lt;li&gt;&lt;a href="#propulsion"&gt;Propulsion&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#defense"&gt;Defense Systems&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#overthruster"&gt;Oscillation Overthruster&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
-            &lt;/ul&lt;
+            &lt;/ul&gt;
         &lt;/nav&gt;</strong>
         &lt;!-- end navigation --&gt;
+        ...
     &lt;/header&gt;
 
     &lt;div class="page-layout"&gt;
@@ -149,7 +150,7 @@ last-modified: December 20, 2026
     &lt;/div&gt;
 
     &lt;footer&gt;
-        &copy; 2024 Yoyodyne Propulsion Systems
+        ...
         &lt;!-- start navigation --&gt;
         <strong>&lt;nav aria-label="Footer"&gt;
             &lt;ul&gt;
@@ -158,7 +159,7 @@ last-modified: December 20, 2026
                 &lt;li&gt;&lt;a href="#privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#terms"&gt;Terms of Use&lt;/a&gt;&lt;/li&gt;
                 &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-            &lt;/ul&lt;
+            &lt;/ul&gt;
         &lt;/nav&gt;</strong>
         &lt;!-- end navigation --&gt;
     &lt;/footer&gt;
@@ -170,7 +171,7 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Identify what the layout communicates about the group and check whether the existing markup or text conveys the same information. A missing landmark alone is insufficient evidence for a failure. This failure applies when a significant navigation region is visually identifiable but isn't programmatically identified as a navigation landmark. The scope should be a group of links intended for page or site navigation; not every group of related links needs a <code>&lt;nav&gt;</code> landmark.</p>
+                <p>Identify the links the layout presents as a navigation group (for example, a site menu or footer links) and check whether the existing markup or text conveys the same information. A missing landmark alone is insufficient evidence for a failure. This failure applies when a significant navigation region is visually identifiable but isn't programmatically identified as a navigation landmark. The scope should be a group of links intended for page or site navigation; not every group of related links needs a <code>&lt;nav&gt;</code> landmark.</p>
 
                 <p>If the observed problem is that users can't bypass blocks repeated across pages, evaluate that separately under <a href="{{ site.data["2401"]["2401"]["24010101"].link | relative_url }}">{{ site.data["2401"]["2401"]["24010101"].name }}</a>.</p>
             </div>
@@ -193,7 +194,8 @@ last-modified: December 20, 2026
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H97">H97: Grouping related links using the nav element</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA 13: Using aria-labelledby to name regions and landmarks</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA13: Using aria-labelledby to name regions and landmarks</a></li>
                     <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
                     <li><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-unique">Deque: Landmarks should have a unique role or role/label/title (i.e. accessible name) combination</a></li>
                 </ul>
