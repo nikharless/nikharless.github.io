@@ -25,12 +25,12 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Group of search controls without semantic markup for the region</h3>
-                <p>This example has a visible search region with a text input and a button.</p>
+                <h3>Complementary region without semantic markup</h3>
+                <p>This example has a visible distinct region with standalone content that supports the main content.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: ""</li>
+                    <li>NVDA 2026 / Chrome 159: "heading level 2 MISSION BULLETINS..."</li>
                 </ul>
 
                 <div class="example">
@@ -70,9 +70,20 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h2>Aside landmark</h2>
+                <h3>Aside landmark</h3>
+                <p>This example uses <code>&lt;aside&gt;</code> to identify the region as a complementary section of standalone content.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: "Related Updates and Resources complementary landmark, heading level 2 MISSION BULLETINS..."</li>
+                </ul>
+
                 <div class="example">
-                    <pre><code>&lt;html&gt;
+                    <p>Pressing <kbd>Insert</kbd>+<kbd>F7</kbd> in NVDA opens the elements list, where you can select to view and navigate by Landmarks.</p>
+                    <p><img src="{{ '/assets/images/nvda-landmarks-list.png' | relative_url }}" alt="NVDA Landmarks list including the complementary landmark" width="400" height="342"></p>
+                    
+                    <p><a href="{{ '/assets/examples/landmarks-pass.html' | relative_url }}">View live example</a></p>
+                    <pre><code>&lt;body&gt;
     &lt;header&gt;
         ...
     &lt;/header&gt;
@@ -104,11 +115,13 @@ last-modified: December 20, 2026
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    
-                </ul>
+                <p>Verify what the sidebar does and whether existing markup or text communicates the same grouping and supporting relationship that the layout conveys. File this failure when that information is unavailable through either means.</p>
+
+                <p>This failure applies when a visually distinct region contains supplementary content that supports the main content and is meaningful on its own. Not every sidebar-shaped region qualifies as complementary.</p>
+
+                <p>If there are multiple complementary landmarks, give them distinct accessible names.</p>
             </div>
         </div>
 
@@ -116,7 +129,7 @@ last-modified: December 20, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Complementary landmarks help assistive technology users find supplementary content and decide whether to navigate to it.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying supplementary content helps screen reader users understand the page structure and decide whether to explore it or continue with the main content.</li>
                 </ul>
             </div>
         </div>
@@ -128,6 +141,10 @@ last-modified: December 20, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA6">ARIA6: Using aria-label to provide labels for objects</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA 13: Using aria-labelledby to name regions and landmarks</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/complementary.html">W3C ARIA Landmarks Example: Complementary Landmark</a></li>
                 </ul>
             </div>
         </div>
