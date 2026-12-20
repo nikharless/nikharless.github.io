@@ -8,64 +8,117 @@ last-modified: December 18, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Search regions are programmatically identified as <code>search</code> landmarks.</div>
+        	<div>The search area and the grouping of its controls are programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't locate the search functionality through search landmark navigation.</div>
+        	<div>The layout groups the search controls in a distinct area. Screen reader users encounter the controls individually without an indication of which controls make up the search area.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>
-                Identify the search region with an HTML <code>&lt;search&gt;</code> element or <code>role="search"</code> on an appropriate container.
+        	<div>Group the search controls in a native <code>&lt;search&gt;</code> element or apply <code>role="search"</code> to the form or container that holds them. If the page has multiple search landmarks, give each a descriptive name that identifies its scope.</div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Group of search controls without semantic markup for the region</h3>
+                <p>This example has a visible search region with a text input and a button.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/examples/landmarks-search-fail.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
+        &lt;div class="main-nav"&gt;
+            ...
+        &lt;/div&gt;
+
+        <strong>&lt;form class="search-form" action="/search" method="get"&gt; 
+            &lt;label for="site-search" style="display:none;"&gt;Search&lt;/label&gt;
+            &lt;input type="search" id="site-search" name="q" placeholder="Search systems..."&gt;
+            &lt;button type="submit">Search&lt;/button&gt;
+        &lt;/form&gt;</strong>
+    &lt;/header&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
+            ...
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/aside&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        ...
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Search region</h3>
+                <h3>Search region with search role</h3>
+                <p>This example uses <code>role="search"</code> on the <code>&lt;form&gt;</code> element to group the controls and identify them as a search region.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <form role="search"> 
-                        <input type="search" aria-labelledby="search-btn" size="20"> 
-                        <input id="search-btn" type="submit" value="Search""> 
-                    </form>
-                    <pre><code>&lt;html&gt;
+                    <p>Pressing <kbd>Insert</kbd>+<kbd>F7</kbd> in NVDA opens the elements list, where you can select to view and navigate by Landmarks.</p>
+                    <p><img src="{{ '/assets/images/nvda-landmarks-list.png' | relative_url }}" alt="NVDA Landmarks list including the search landmark" width="400" height="342"></p>
+                    
+                    <p><a href="{{ '/assets/examples/landmarks-pass.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
     &lt;header&gt;
         &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
         &lt;nav aria-label="main&gt;
             ...
         &lt;/nav&gt;
-        <strong>&lt;form role="search"&gt;
-            &lt;input type="search" aria-labelledby="search-btn"&gt;
-            &lt;input id="search-btn" type="submit" value="Search"&gt;
-        &lt;/form&gt;</strong>
+        <strong>&lt;form class="search-form" action="/search" method="get" role="search&gt; 
+                &lt;label for="site-search" style="display:none;"&gt;Search&lt;/label&gt;
+                &lt;input type="search" id="site-search" name="q" placeholder="Search systems..."&gt;
+                &lt;button type="submit">Search&lt;/button&gt;
+            &lt;/form&gt;</strong>
     &lt;/header&gt;
-    &lt;main&gt;
-        ...
-        &lt;aside aria-labelledby="recent"&gt;
-            &lt;h2 id="recent"&gt;Recent Articles&lt;/h2&gt;
-        &lt;/aside&gt;
-    &lt;/main&gt;
-    &lt;footer&gt;
-        &copy; 2024 Yoyodyne Propulsion Systems
-        &lt;nav aria-label="footer"&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
             ...
-        &lt;/nav&gt;
+        &lt;/main&gt;
+
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            ...
+        &lt;/aside&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        ...
     &lt;/footer&gt;
-&lt;/html&gt;</code></pre>
+&lt;/body&gt;</code></pre>
                 </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    
-                </ul>
+                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled “Search” identifies that field. Check whether the surrounding markup or text also conveys the group and its purpose.</p>
             </div>
         </div>
 
@@ -73,7 +126,7 @@ last-modified: December 18, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Search landmarks help assistive technology users locate search functionality without having to scan the page.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Identifying the search region helps screen reader users find the search function and understand which controls belong to it.</li>
                 </ul>
             </div>
         </div>
@@ -85,6 +138,9 @@ last-modified: December 18, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA11">ARIA11: Using ARIA landmarks to identify regions of a page</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H101">H101: Using semantic HTML elements to identify regions of a page</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA13">ARIA 13: Using aria-labelledby to name regions and landmarks</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/">W3C APG: Landmark Regions</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html">W3C ARIA Landmarks Example: Search Landmark</a></li>
                 </ul>
             </div>
         </div>
