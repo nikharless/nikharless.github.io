@@ -3,7 +3,7 @@ layout: default
 current: "13010105"
 criterion: "1301"
 checkpoint: "130101"
-last-modified: December 18, 2026
+last-modified: December 20, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -18,7 +18,7 @@ last-modified: December 18, 2026
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Group the search controls in a native <code>&lt;search&gt;</code> element or apply <code>role="search"</code> to the form or container that holds them. If the page has multiple search landmarks, give each a descriptive name that identifies its scope.</div>
+        	<div>Identify the search controls as a search landmark. Wrap them in the native <code>&lt;search&gt;</code> element or apply <code>role="search"</code> to the <code>&lt;form&gt;</code> or container that holds them. If the page has more than one search landmark, give each a label that describes its scope, and leave the word "search" out of the label.</div>
         </div>
 
         <div class="block">
@@ -38,11 +38,7 @@ last-modified: December 18, 2026
 
                     <pre><code>&lt;body&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
-        &lt;div class="main-nav"&gt;
             ...
-        &lt;/div&gt;
-
         &lt;!-- start search --&gt;
         <strong>&lt;form class="search-form" action="/search" method="get"&gt; 
             &lt;label for="site-search" style="display:none;"&gt;Search&lt;/label&gt;
@@ -90,17 +86,13 @@ last-modified: December 18, 2026
 
                     <pre><code>&lt;body&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
-        &lt;nav aria-label="main&gt;
-            ...
-        &lt;/nav&gt;
-
+        ...
         &lt;!-- start search --&gt;
-        <strong>&lt;form class="search-form" action="/search" method="get" role="search&gt; 
+        <strong>&lt;search class="search-form" action="/search" method="get"&gt; 
             &lt;label for="site-search" style="display:none;"&gt;Search&lt;/label&gt;
             &lt;input type="search" id="site-search" name="q" placeholder="Search systems..."&gt;
             &lt;button type="submit">Search&lt;/button&gt;
-        &lt;/form&gt;</strong>
+        &lt;/search&gt;</strong>
         &lt;!-- end search --&gt;
     &lt;/header&gt;
 
@@ -125,7 +117,7 @@ last-modified: December 18, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled “Search” identifies that field. Check whether the surrounding markup or text also conveys the group and its purpose.</p>
+                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled "Search" identifies that field, not the group. Confirm the group is search functionality for the page or site, and not a filter or other kind of form. File the finding when the surrounding markup and text don't convey the group and its purpose.</p>
             </div>
         </div>
 
