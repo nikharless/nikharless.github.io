@@ -8,18 +8,62 @@ last-modified: December 20, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Supplementary regions that support the main content and are meaningful on their own are programmatically identified as <code>complementary</code> landmarks.</div>
+        	<div>The supplementary section’s grouping and relationship to the main content are programmatically identifiable or available in text.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Assistive technology users can't identify or navigate directly to the supplementary region as a <code>complementary</code> landmark.</div>
+        	<div>The layout presents supporting content separately from the main content. Screen reader users encounter that content without an indication of where the supplementary section begins or which content belongs to it.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                Mark up the region with an <code>&lt;aside&gt;</code> element or assign <code>role="complementary"</code> to its container.
+                Use <code>&lt;aside&gt;</code> to group content that supports the main content and makes sense on its own. If native markup is unsuitable, apply <code>role="complementary"</code> to the container.</div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Group of search controls without semantic markup for the region</h3>
+                <p>This example has a visible search region with a text input and a button.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <p><a href="{{ '/assets/examples/landmarks-complementary-fail.html' | relative_url }}">View live example</a></p>
+
+                    <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        ...
+    &lt;/header&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
+            ...
+        &lt;/main&gt;
+
+        &lt;!-- start complementary region --&gt;
+        <strong>&lt;div class="sidebar"&gt;
+            &lt;h2&gt;Mission Bulletins&lt;/h2&gt;
+            &lt;p&gt;Facility status: Grover's Mill testing bay operating at nominal capacity.&lt;/p&gt;
+            &lt;ul class="sidebar-links"&gt;
+                &lt;li&gt;&lt;a href="#specs"&gt;Overthruster Technical Specs&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contracts"&gt;Federal Defense Contracts&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#safety"&gt;8th-Dimension Safety Protocol&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;</strong>
+        &lt;!-- end complementary region --&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        ...
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+                </div>
             </div>
         </div>
 
@@ -30,24 +74,31 @@ last-modified: December 20, 2026
                 <div class="example">
                     <pre><code>&lt;html&gt;
     &lt;header&gt;
-        &lt;img src="logo.png" alt="Yoyodyne Home"&gt;
-        &lt;nav aria-label="main&gt;
-            ...
-        &lt;/nav&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
         ...
-        <strong>&lt;aside aria-labelledby="recent"&gt;
-            &lt;h2 id="recent"&gt;Recent Articles&lt;/h2&gt;
-        &lt;/aside&gt;</strong>
-    &lt;/main&gt;
-    &lt;footer&gt;
-        &copy; 2024 Yoyodyne Propulsion Systems
-        &lt;nav aria-label="footer"&gt;
+    &lt;/header&gt;
+
+    &lt;div class="page-layout"&gt;
+        &lt;main&gt;
             ...
-        &lt;/nav&gt;
+        &lt;/main&gt;
+
+        &lt;!-- start complementary region --&gt;
+        &lt;aside class="sidebar" aria-label="Related Updates and Resources"&gt;
+            &lt;h2&gt;Mission Bulletins&lt;/h2&gt;
+            &lt;p&gt;Facility status: Grover's Mill testing bay operating at nominal capacity.&lt;/p&gt;
+            &lt;ul class="sidebar-links"&gt;
+                &lt;li&gt;&lt;a href="#specs"&gt;Overthruster Technical Specs&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contracts"&gt;Federal Defense Contracts&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#safety"&gt;8th-Dimension Safety Protocol&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+        &lt;!-- end complementary region --&gt;
+    &lt;/div&gt;
+
+    &lt;footer&gt;
+        ...
     &lt;/footer&gt;
-&lt;/html&gt;</code></pre>
+&lt;/body&gt;</code></pre>
                 </div>
             </div>
         </div>
