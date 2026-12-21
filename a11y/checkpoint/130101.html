@@ -10,38 +10,32 @@ last-modified: December 20, 2026
             <p aria-hidden="true"><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> = Requirement<br>
                 <span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> = Best Practice</p>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct site-wide page header must be exposed as a <code>banner</code> landmark.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct site-wide header must be exposed as a <code>banner</code> landmark.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct page-level footer must be exposed as a <code>contentinfo</code> landmark.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> The page's visually distinct primary content region must be exposed as the <code>main</code> landmark.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct navigation region must be exposed as a navigation landmark.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> The page's visually distinct primary content must be exposed as the <code>main</code> landmark.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct, significant group of navigation links must be exposed as a navigation landmark.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct search region must be exposed as a search landmark.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visually distinct regions of supplementary content must be exposed as a complementary landmark.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Landmark regions should be marked up with native HTML elements if possible. Adding the ARIA role in addition to these is no longer necessary.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> All page content should be included in landmarks.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Banner landmarks should be at the top level.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Complementary landmarks should be at the top level.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Contentinfo landmarks should be at the top level.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Main landmarks should be at the top level.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A page should have only one banner landmark.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A page should have only one contentinfo landmark.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A page should have only one main landmark.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A page should have a main landmark.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Landmarks should have unique names.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Visually distinct supplementary content that supports the main content and makes sense on its own must be exposed as a complementary landmark.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A page-level <code>&lt;header&gt;</code> or <code>&lt;footer&gt;</code> must not be a descendant of <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;section&gt;</code>. In those contexts it isn't exposed as banner or contentinfo.</li>
+
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Mark up landmarks with native HTML elements where possible.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Banner, contentinfo, main, and complementary landmarks should be top-level landmarks (not nested inside other landmarks).</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> A page should have exactly one main landmark, and no more than one banner and one contentinfo landmark.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> All page content should be contained in landmarks.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When a page has more than one landmark of the same type, each should have a unique name.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Landmark names should not repeat the landmark role. Use "Footer" rather than "Footer navigation".</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Use the search landmark instead of the form landmark for search forms.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
 
-            <p>Every page doesn't need to have every landmark. The intent is to ensure that visually apparent structure is available to assistive technology users. In addition to communicating the page structure, it also allows assistive technology users to quickly navigate between sections.</p>
+            <p>Landmarks expose the visually apparent structure of a page to assistive technology. They tell users what each region is and let them jump between regions instead of moving through everything in between. Not every page needs every landmark. The goal is that each region the layout presents as distinct is also identifiable to assistive technology users.</p>
 
-            <p>A header, or banner landmark, may include various elements such as a logo, search, and navigation. It's only recognized by assistive technology when placed at the top level of the <code>&lt;body&gt;</code>.</p>
+            <p>Native HTML elements map to landmark roles: <code>&lt;header&gt;</code> to banner, <code>&lt;nav&gt;</code> to navigation, <code>&lt;main&gt;</code> to main, <code>&lt;aside&gt;</code> to complementary, <code>&lt;footer&gt;</code> to contentinfo, and <code>&lt;search&gt;</code> to search. Context matters for header and footer. Nested inside <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;section&gt;</code>, they don't create banner or contentinfo landmarks. When native markup isn't suitable, ARIA landmark roles provide the same result.</p>
 
-            <p>A footer, or contentinfo landmark, may include site-wide elements such as copyright info, privacy statements, terms of use, contact info, and navigation. It's only recognized by assistive technology when placed at the top level of the <code>&lt;body&gt;</code>.</p>
-
-            <p>A page may have multiple navigation landmarks, but care should be taken not to overload the page with them. When there are multiple navigation landmarks, each should have a unique accessible name using <code>aria-label</code> or <code>aria-labelledby</code>.</p>
-
-            <p>When there are multiple page regions, a page should have a main region so that assistive technology users can navigate to it.</p>
+            <p>A landmark doesn't need a name when it's the only one of its type. When a page has several of the same type, such as two navigation regions, each needs a unique name from <code>aria-label</code> or <code>aria-labelledby</code>. Screen readers already announce the role, so leave it out of the name.</p>
         </div>
 
         <div class="block">
@@ -119,9 +113,16 @@ last-modified: December 20, 2026
         <div class="block">
             <h2>Testing Tools</h2>
             <ul>
-                <li>Screen reader</li>
+                <li>Screen reader
+                    <ul>
+                        <li>Windows: NVDA, JAWS, Narrator</li>
+                        <li>macOS and iOS: VoiceOver</li>
+                        <li>Android: TalkBack</li>
+                    </ul>
+                </li>
                 <li>Web:
                     <ul>
+                        <li><a href="https://deque.com/axe/devtools/">axe DevTools</a></li>
                         <li><a href="https://www.ssa.gov/accessibility/andi/help/install.html">ANDI</a></li>
                         <li><a href="https://wave.webaim.org/extension/">WAVE</a></li>
                         <li><a href="https://developer.chrome.com/docs/devtools/accessibility/reference/#pane">Chrome Developer Tools</a></li>
