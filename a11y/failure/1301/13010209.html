@@ -3,65 +3,62 @@ layout: default
 current: "13010209"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: November 1, 2026
+last-modified: December 21, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Table captions are marked up as captions.</div>
+        	<div>The visible caption is programmatically associated with the <code>&lt;table&gt;</code> it identifies.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A table caption is marked up as a header cell.</div>
+        	<div>The layout presents text as the table’s caption, but the text is exposed separately from the table. When screen reader users navigate directly to the table, they do not receive its visible title.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <ul>
-                    <li>Use the <code>&lt;caption&gt;</code> tag immediately inside the <code>&lt;table&gt;</code> tag to mark up the caption.</li>
-                    <li>Use CSS to style the caption.</li>
-                </ul>
+                <p>Move the existing caption text into a <code>&lt;caption&gt;</caption> element as the first child of the <code>&lt;table&gt;</code>.</code>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Table with Caption in a Header Cell</h3>
-                <p>When the caption is coded as a header cell, assistive technology reads it with every associated data cell.</p>
+                <h3>Table with unassociated caption</h3>
+                <p>This table has a visible caption, but it's not associated with the table.</p>
                 <div class="example">
+                    <p><b>U.S. National Parks</b></p>
                     <table>
                         <tr>
-                            <th colspan="2">National Parks</th>
-                        </tr>
-                        <tr>
-                            <th>Park</th>
-                            <th>Top Feature</th>
+                            <td><b>Park</b></td>
+                            <td><b>Top Feature</b></td>
                         </tr>
                         <tr>
                             <td>Denali National Park</td>
                             <td>Denali - North America's highest peak</td>
                         </tr>
                         <tr>
-                            <td>Great Smoky Mountains National Park </td>
+                            <td>Great Smoky Mountains National Park</td>
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
-                    <pre><code>&lt;table&gt;
+                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <pre><code>&lt;p&gt;&lt;b&gt;U.S. National Parks&lt;/b&gt;&lt;/p&gt;
+    &lt;table&gt;
     &lt;tr&gt;
-        <strong>&lt;th colspan="2"&gt;National Parks&lt;/th&gt;</strong>
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;th&gt;Park&lt;/th&gt;
-        &lt;th&gt;Top Feature&lt;/th&gt;
+        <strong>&lt;td&gt;&lt;b&gt;Park&lt;/b&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;b&gt;Top Feature&lt;/b&gt;&lt;/td&gt;</strong>
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
-    ...
+    &lt;tr&gt;
+        &lt;td&gt;Great Smoky Mountains National Park&lt;/td&gt;
+        &lt;td&gt;Clingmans Dome&lt;/td&gt;
+    &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
             </div>
@@ -73,7 +70,7 @@ last-modified: November 1, 2026
                 <h3>Table with <code>&lt;caption&gt;</code></h3>
                 <div class="example">
                     <table>
-                        <caption>National Parks</caption>
+                        <caption>U.S. National Parks</caption>
                         <tr>
                             <th>Park</th>
                             <th>Top Feature</th>
@@ -100,15 +97,48 @@ last-modified: November 1, 2026
     ...
 &lt;/table&gt;</code></pre>
                 </div>
+
+                <h3>Table with Associated Label</h3>
+                <div class="example">
+                    <table aria-labelledby="tableLabel">
+                        <tr>
+                            <th>Park</th>
+                            <th>Top Feature</th>
+                        </tr>
+                        <tr>
+                            <td>Denali National Park</td>
+                            <td>Denali - North America's highest peak</td>
+                        </tr>
+                        <tr>
+                            <td>Great Smoky Mountains National Park </td>
+                            <td>Clingmans Dome</td>
+                        </tr>
+                    </table>
+                    <div id="tableLabel" style="font-size: small; font-style: italic; font-weight: 700; width: 100%; margin: auto;">National Parks</div>
+                    <pre><code>&lt;table <strong>aria-labelledby="tableLabel"</strong>&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Park&lt;/th&gt;
+        &lt;th&gt;Top Feature&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Denali National Park&lt;/td&gt;
+        &lt;td&gt;Denali - North America's highest peak&lt;&/td&gt;
+    &lt;/tr&gt;
+    ...
+&lt;/table&gt;
+&lt;div <strong>id="tableLabel"</strong>&gt;National Parks&lt;/div&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <ul>
-                    <li><strong>Layout tables</strong></li>
-                </ul>
+                <p>This failure applies when a visible title identifies a specific data table and that relationship is neither programmatically determinable nor conveyed in text.</p>
+
+                <p>Verify that the text titles the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
+
+                <p>When the title is exposed as a row or column header, see .</p>
             </div>
         </div>
 
@@ -116,7 +146,7 @@ last-modified: November 1, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on programmatic markup to understand how content is arranged. Table relationships are visible at a glance for sighted users. Assistive technology users need to get this relationship information from the programmatic structure and to be able to easily navigate the data.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> An associated caption helps screen reader users identify the table and decide whether its data is relevant.</li>
                 </ul>
             </div>
         </div>
@@ -126,7 +156,6 @@ last-modified: November 1, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F43">F43: Failure of Success Criterion 1.3.1 due to using structural markup in a way that does not represent relationships in the content</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H39">H39: Using caption elements to associate data table captions with data tables</a></li>
                     <li><a href="https://www.w3schools.com/tags/tag_caption.asp">W3: HTML &lt;caption&gt; Tag</a></li>
                 </ul>

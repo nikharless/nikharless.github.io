@@ -1,0 +1,160 @@
+---
+layout: default
+current: "13010216"
+criterion: "1301"
+checkpoint: "130102"
+css: table
+last-modified: December 22, 2026
+---
+{% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Expected Result</h2>
+        	<div>CSS positions the content while assistive technology exposes the actual structure of the page.</div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Actual Result</h2>
+        	<div>CSS table display values on non-table elements cause the browser to expose a data table. Screen reader users encounter rows and cells that reflect visual positioning and have no meaningful data relationships.</div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Solution</h2>
+        	<div>Replace the CSS table display rules with a layout method such as Grid or Flexbox. Verify that the data table exposure is removed and that headings, links, and controls retain their semantics.</div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Layout Table with <code>role="table"</code></h3>
+                <p>Using ARIA table roles causes assistive technology to read the layout as a table.</p>
+                <div class="example">
+                    <div role="table" class="divTable">
+                        <div role="row" class="divTableRow">
+                            <div role="cell" class="divTableCell" style="vertical-align: top; border: 0;">
+                                <p>Alaska National Parks</p>
+                                <ul>
+                                    <li>Denali National Park</li>
+                                    <li>Gates of the Arctic National Park</li>
+                                    <li>Glacier Bay National Park</li>
+                                    <li>Katmai National Park</li>
+                                    <li>Kenai Fjords National Park</li>
+                                    <li>Kobuk Valley National park</li>
+                                    <li>Lake Clark National Park</li>
+                                    <li>Wrangell-St. Elias National Park</li>
+                                </ul>
+                            </div>
+                            <div role="cell" class="divTableCell" style="vertical-align: top; border: 0;">
+                                <p>Arizona National Parks</p>
+                                <ul>
+                                    <li>Grand Canyon National Park</li>
+                                    <li>Petrified Forest National Park</li>
+                                    <li>Saguaro National Park</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <pre><code>&lt;div <strong>role="table"</strong> class="divTable"&gt;
+    &lt;div <strong>role="row"</strong> class="divTableRow"&gt;
+        &lt;div <strong>role="cell"</strong> class="divTableCell"&gt;
+            &lt;p&gt;Alaska National Parks&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Denali National Park&lt;/li&gt;
+                &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/td&gt;                        
+        &lt;td <strong>role="cell"</strong> class="divTableCell"&gt;
+            &lt;p&gt;Arizona National Parks&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
+                &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <div>
+                <h3>Layout Table with <code>role="presentation"</code></h3>
+                <div class="example">
+                    <div role="presentation" class="divTable">
+                        <div class="divTableRow">
+                            <div class="divTableCell" style="vertical-align: top; border: 0;">
+                                <p>Alaska National Parks</p>
+                                <ul>
+                                    <li>Denali National Park</li>
+                                    <li>Gates of the Arctic National Park</li>
+                                    <li>Glacier Bay National Park</li>
+                                    <li>Katmai National Park</li>
+                                    <li>Kenai Fjords National Park</li>
+                                    <li>Kobuk Valley National park</li>
+                                    <li>Lake Clark National Park</li>
+                                    <li>Wrangell-St. Elias National Park</li>
+                                </ul>
+                            </div>
+                            <div class="divTableCell" style="vertical-align: top; border: 0;">
+                                <p>Arizona National Parks</p>
+                                <ul>
+                                    <li>Grand Canyon National Park</li>
+                                    <li>Petrified Forest National Park</li>
+                                    <li>Saguaro National Park</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <pre><code>&lt;div <strong>role="presentation"</strong> class="divTable"&gt;
+    &lt;div class="divTableRow"&gt;
+        &lt;div class="divTableCell"&gt;
+            &lt;p&gt;Alaska National Parks&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Denali National Park&lt;/li&gt;
+                &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/td&gt;                        
+        &lt;td class="divTableCell"&gt;
+            &lt;p&gt;Arizona National Parks&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
+                &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Applicability</h2>
+            <div>
+                <p>Confirm that the content uses rows and columns for positioning alone. Use this when changing the CSS table display rules removes the incorrect table exposure in the tested browser.</p>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Disabilities Affected</h2>
+            <div>
+                <ul>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users can navigate and understand the content more easily when its exposed structure reflects how the content is organized.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">References</h2>
+            <div>
+                <ul>
+                    <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G140">G140: Separating information and structure from presentation to enable different presentations</a></li>
+                </ul>
+            </div>
+        </div>
