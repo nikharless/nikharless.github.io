@@ -4,7 +4,7 @@ current: "13010204"
 criterion: "1301"
 checkpoint: "130102"
 css: table
-last-modified: December 21, 2026
+last-modified: December 24, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -27,8 +27,23 @@ last-modified: December 21, 2026
             <div>
                 <h3>Data table without header markup</h3>
                 <p>The headers in this table are marked up as data cells. This prevents assistive technology from associating the headers with the data.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Top Feature"</li>
+                            <li>"row 2 column 1 Denali National Park"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"row 3 column 1 Great Smoky Mountains National Park"</li>
+                            <li>"column 2 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
-                    <div role="table" aria-label="National Parks" class="divTable">
+                    <div role="table" aria-label="U.S. National Parks" class="divTable">
                         <div role="row" class="divTableRow">
                             <span role="cell" class="divTableHead">Park</span>
                             <span role="cell" class="divTableHead">Top Feature</span>
@@ -44,10 +59,12 @@ last-modified: December 21, 2026
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;div role="table" aria-label="National Parks"&gt;
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks"&gt;
     &lt;div role="row"&gt;
-        &lt;span role="cell"&gt;Park&lt;/span&gt;
-        &lt;span role="cell"&gt;Top Feature&lt;/span&gt;
+    &lt;!-- start unmarked headers --&gt;
+        <strong>&lt;span role="cell"&gt;Park&lt;/span&gt;
+        &lt;span role="cell"&gt;Top Feature&lt;/span&gt;</strong>
+    &lt;!-- end unmarked headers --&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -66,8 +83,24 @@ last-modified: December 21, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>ARIA table with column headers</h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"table with 3 rows and 2 columns U.S. National Parks"</li>
+                            <li>"row 1 column 1 Park"</li>
+                            <li>"column 2 Top Feature"</li>
+                            <li>"row 2  Park  column 1  Denali National Park"</li>
+                            <li>"Top Feature  column 2  Denali - North America's highest peak"</li>
+                            <li>"row 3  Park  column 1  Great Smoky Mountains National Park"</li>
+                            <li>"Top Feature  column 2  Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
-                    <div role="table" aria-label="National Parks" class="divTable">
+                    <div role="table" aria-label="U.S. National Parks" class="divTable">
                         <div role="row" class="divTableRow">
                             <span role="columnheader" class="divTableHead">Park</span>
                             <span role="columnheader" class="divTableHead">Top Feature</span>
@@ -82,10 +115,12 @@ last-modified: December 21, 2026
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;div role="table" aria-label="National Parks"&gt;
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks"&gt;
     &lt;div role="row"&gt;
+        &lt;!-- start headers --&gt;
         <strong>&lt;span role="columnheader"&gt;Park&lt;/span&gt;
         &lt;span role="columnheader"&gt;Top Feature&lt;/span&gt;</strong>
+        &lt;!-- end headers --&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -99,8 +134,23 @@ last-modified: December 21, 2026
                 </div>
 
                 <h3>ARIA table with row headers</h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Denali National Park"</li>
+                            <li>"column 3 Great Smoky Mountains National Park"</li>
+                            <li>"row 2 column 1 Top Feature"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
-                    <div role="table" aria-label="National Parks" class="divTable">
+                    <div role="table" aria-label="U.S. National Parks" class="divTable">
                         <div role="row" class="divTableRow">
                             <span role="rowheader" class="divTableHead">Park</span>
                             <span role="cell" class="divTableCell">Denali National Park</span>
@@ -113,7 +163,8 @@ last-modified: December 21, 2026
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;div role="table" aria-label="National Parks"&gt;
+                    
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks"&gt;
     &lt;div role="row"&gt;
         <strong>&lt;span role="rowheader"&gt;Park&lt;/span&gt;</strong>
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -134,7 +185,7 @@ last-modified: December 21, 2026
             <div>
                 <p>Confirm which data cells the visible header labels and check how the header is exposed in the accessibility tree. Use this failure when the visually conveyed header relationship is neither programmatically determinable nor available in equivalent text.</p>
 
-                <p>If the cell is already exposed as a header but applies to the wrong row or column, see .</p>
+                <p>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</p>
                 <p>
             </div>
         </div>
