@@ -32,13 +32,13 @@ last-modified: December 21, 2026
                 <ul>
                     <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"table with 3 rows and 2 columns National Parks"</li>
+                            <li>"table with 3 rows and 2 columns, caption U.S. National Parks"</li>
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
-                            <li>"row 2 Park column 1 Denali National Park"</li>
-                            <li>"Top Feature column 2 Denali - North America's highest peak"</li>
-                            <li>"row 3 Park column 1 Great Smoky Mountains National Park"</li>
-                            <li>"Top Feature column 2 Clingmans Dome"</li>
+                            <li>"row 2  column 1  Denali National Park"</li>
+                            <li>"column 2  Denali - North America's highest peak"</li>
+                            <li>"row 3  column 1  Great Smoky Mountains National Park"</li>
+                            <li>"column 2  Clingmans Dome"</li>
                         </ul>
                     </li>
                 </ul>
@@ -63,8 +63,10 @@ last-modified: December 21, 2026
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
+        &lt;!-- start unmarked headers --&gt;
         <strong>&lt;td&gt;&lt;b&gt;Park&lt;/b&gt;&lt;/td&gt;
         &lt;td&gt;&lt;b&gt;Top Feature&lt;/b&gt;&lt;/td&gt;</strong>
+        &lt;!-- end unmarked headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
@@ -82,13 +84,13 @@ last-modified: December 21, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
-                <h3>HTML table with column headers</h3>
+                <h3>Data table with column header cells</h3>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"table with 3 rows and 2 columns National Parks"</li>
+                            <li>"table with 3 rows and 2 columns U.S. National Parks"</li>
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
                             <li>"row 2 Park column 1 Denali National Park"</li>
@@ -119,8 +121,10 @@ last-modified: December 21, 2026
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
+        &lt;!-- start column headers --&gt;
         <strong>&lt;th&gt;Park&lt;/th&gt;
         &lt;th&gt;Top Feature&lt;/th&gt;</strong>
+        &lt;!-- end column headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
@@ -133,7 +137,22 @@ last-modified: December 21, 2026
 &lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>HTML table with row headers</h3>
+                <h3>Data table with row headers</h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Denali National Park"</li>
+                            <li>"column 3 Great Smoky Mountains National Park"</li>
+                            <li>"row 2 column 1 Top Feature"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>U.S. National Parks</caption>
@@ -148,16 +167,22 @@ last-modified: December 21, 2026
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
+
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
+        &lt;!-- start row header --&gt;
         <strong>&lt;th&gt;Park&lt;/th&gt;</strong>
+        &lt;!-- end row header --&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
         &lt;td&gt;Great Smoky Mountains National Park&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;!-- start row header --&gt;
         <strong>&lt;th&gt;Top Feature&lt;/th&gt;</strong>
+        &lt;!-- end row header --&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
     &lt;/tr&gt;
@@ -171,7 +196,7 @@ last-modified: December 21, 2026
             <div>
                 <p>Confirm which data cells the visible header labels and check how the header is exposed in the accessibility tree. Use this failure when the visually conveyed header relationship is neither programmatically determinable nor available in equivalent text.</p>
 
-                <p>If the cell is already exposed as a header but applies to the wrong row or column, see .</p>
+                <p>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</p>
                 <p>
             </div>
         </div>
