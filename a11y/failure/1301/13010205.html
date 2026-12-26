@@ -66,18 +66,23 @@ last-modified: December 25, 2026
 
                     <pre><code>&lt;table aria-label="U.S. National Parks - Failing Example&gt;
     &lt;tr&gt;
-        &lt;!-- start incorrect 
+        &lt;!-- start incorrect column headers --&gt;
         &lt;<strong>th scope="row"</strong>&gt;Park&lt;/th&gt;
         &lt;<strong>th scope="row"</strong>&gt;State&lt;/th&gt;
         &lt;<strong>th scope="row"</strong>&gt;Top Feature&lt;/th&gt;
+        &lt;!-- end incorrect column headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;!-- start incorrect row header --&gt;
         &lt;<strong>th scope="col"</strong>&gt;Denali National Park&lt;/th&gt;
+        &lt;!-- end incorrect row header --&gt;
         &lt;td&gt;Alaska&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;!-- start incorrect row header --&gt;
         &lt;<strong>th scope="col"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
+        &lt;!-- end incorrect row header --&gt;
         &lt;td&gt;North Carolina&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
     &lt;/tr&gt;
@@ -89,11 +94,27 @@ last-modified: December 25, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Table with column and row headers using <code>scope</code></h3>
+                <h3>Table with correct column and row headers</h3>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: ""</li>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks - Passing Example table with 3 rows and 4 columns U.S. National Parks - Passing Example"</li>
+                            <li>"row 1 column 1"</li>
+                            <li>"column 2 Park"</li>
+                            <li>"column 3 State"</li>
+                            <li>"column 4 Top Feature"</li>
+                            <li>"Denali National Park row 2 column 1 1."</li>
+                            <li>"Park column 2 Denali National Park"</li>
+                            <li>"State column 3 Alaska"</li>
+                            <li>"Top Feature column 4 Denali - North America's highest peak"</li>
+                            <li>"Great Smoky Mountains National Park row 3 column 1 2."</li>
+                            <li>"Park column 2 Great Smoky Mountains National Park"</li>
+                            <li>"State column 3 North Carolina"</li>
+                            <li>"Top Feature column 4 Clingmans Dome"</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example">
@@ -124,19 +145,25 @@ last-modified: December 25, 2026
     &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
     &lt;tr&gt;
         &lt;td&gt;&lt;/td&gt;
+        &lt;!-- start correct column headers --&gt;
         &lt;th <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;State&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;Top Feature&lt;/th&gt;
+        &lt;!-- end correct column headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;1.&lt;/td&gt;
+        &lt;!-- start correct row header --&gt;
         &lt;th <strong>scope="row"</strong>&gt;Denali National Park&lt;/th&gt;
+        &lt;!-- end correct row header --&gt;
         &lt;td&gt;Alaska&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;2.&lt;/td&gt;
+        &lt;!-- start correct row header --&gt;
         &lt;th <strong>scope="row"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
+        &lt;!-- end correct row header --&gt;
         &lt;td&gt;North Carolina&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
     &lt;/tr&gt;
