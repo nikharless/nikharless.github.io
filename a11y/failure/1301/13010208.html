@@ -3,7 +3,7 @@ layout: default
 current: "13010208"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: December 22, 2026
+last-modified: December 26, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -26,59 +26,70 @@ last-modified: December 22, 2026
             <div>
                 <h3>Nested tables</h3>
                 <p>In this table, the second header row is in a nested table, so even though it has <code>scope="col"</code> it will not associate the data in the parent table with the headers</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
+                        <ul>
+                            
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table style="background-color: #ffe9e4; border: solid red 2px;">
-                        <caption>Do not do this.</caption>
+                        <caption>U.S. National Parks - Failing Example</caption>
                         <tr>
-                            <td></td>
-                            <th colspan="3">Time</th>
-                        </tr>
-                        <tr>
-                            <th colspan="4" style="padding: 0;">
-                                <table>
+                            <td style="width: 25%;">Park</td>
+                            <td colspan="3" style="padding:0;">
+                                <table style="background-color: #e2e2e2; border: solid black 2px; width: 100%;">
                                     <tr>
-                                        <th scope="col">Name</th>
-                                        <th scope="col">Attempt 1</th>
-                                        <th scope="col">Attempt 2</th>
-                                        <th scope="col">Attempt 3</th>
+                                        <th colspan="3">Information</th>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col" style="width: 33%;">Weather</th>
+                                        <th scope="col" style="width: 33%;">Top Feature</th>
+                                        <th scope="col" style="width: 33%;">Top Trail</th>
                                     </tr>
                                 </table>
-                            </th>
+                            </td>
                         </tr>
                         <tr>
-                            <td>John</td>
-                            <td>22 minutes</td>
-                            <td>21 minutes</td>
-                            <td>18 minutes</td>
+                            <td style="width: 25%;">Denali National Park</td>
+                            <td style="width: 25%;">Extremely unpredictable; be prepared for rapid changes</td>
+                            <td style="width: 25%;">Denali - North America's highest peak</td>
+                            <td style="width: 25%;">West Buttress</td>
                         </tr>
                         <tr>
-                            <td>Jane</td>
-                            <td>20 minutes</td>
-                            <td>18 minutes</td>
-                            <td>20 minutes</td>
+                            <td>Kenai Fjords National Park</td>
+                            <td>Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable</td>
+                            <td>Drive Exit Glacier Road</td>
+                            <td>Harding Icefield Trail</td>
                         </tr>
                     </table>
-                    <pre><code>&lt;table&gt;
+
+                    <pre><code>&lt;table style="background-color: #ffe9e4; border: solid red 2px;"&gt;
+    &lt;caption&gt;U.S. National Parks - Failing Example&lt;/caption&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;th colspan="4" style="padding: 0;"&gt;
-            &lt;table&gt;
+        &lt;td style="width: 25%"&gt;Park&lt;/td&gt;
+        &lt;td colspan="3" style="padding: 0;"&gt;
+            &lt;table style="background-color: #e2e2e2; border: solid black 2px; width: 100%;"&gt;
                 &lt;tr&gt;
-                    &lt;th scope="col"&gt;Name&lt;/th&gt;
-                    &lt;th scope="col"&gt;Attempt 1&lt;/th&gt;
-                    &lt;th scope="col"&gt;Attempt 2&lt;/th&gt;
-                    &lt;th scope="col"&gt;Attempt 3&lt;/th&gt;
+                    &lt;th colspan="3"&gt;Information&lt;/th&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;th scope="col" style="width: 33%;"&gt;Weather&lt;/th&gt;
+                    &lt;th scope="col" style="width: 33%;"&gt;Top Feature&lt;/th&gt;
+                    &lt;th scope="col" style="width: 33%;"&gt;Top Trail&lt;/th&gt;
                 &lt;/tr&gt;
             &lt;/table&gt;
         &lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;John&lt;/td&gt;
-        &lt;td&gt;22 minutes&lt;/td&gt;
-        &lt;td&gt;22 minutes&lt;/td&gt;
-        &lt;td&gt;18 minutes&lt;/td&gt;
+        &lt;td style="width: 25%;"&gt;Denali National Park&lt;/td&gt;
+        &lt;td style="width: 25%;"&gt;Extremely unpredictable; be prepared for rapid changes&lt;/td&gt;
+        &lt;td style="width: 25%;"&gt;Denali - North America's highest peak&lt;/td&gt;
+        &lt;td style="width: 25%;"&gt;West Buttress&lt;/td&gt;
     &lt;/tr&gt;
     ...
 &lt;/table&gt;</code></pre>
@@ -89,9 +100,20 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
+                <h3>Table with <code>scope</code> attributes</h3>
+                <p>This table has correct header associations.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
+                        <ul>
+                            
+                        </ul>
+                    </li>
+                </ul>
                 <div class="example">
                     <table>
-                        <caption>This table has correct header associations.</caption>
+                        <caption>U.S. National Parks - Passing Example</caption>
                         <tr>
                             <th rowspan="2" scope="col">Park</th>
                             <th colspan="3" scope="colgroup">Information</th>
@@ -115,6 +137,7 @@ last-modified: December 22, 2026
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
+                    
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
         &lt;th rowspan="2" <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
@@ -168,7 +191,6 @@ last-modified: December 22, 2026
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
                     <li><a href="https://dequeuniversity.com/checklists/web/tables">Deque: Tables checklist</a></li>
                     <li><a href="https://www.w3.org/WAI/tutorials/tables/multi-level/">W3: Tables with Multi-Level Headers</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Advanced#nesting_tables">MDN: Nesting Tables</a></li>
                     <li><a href="https://allabouthtml.com/guide-to-tables-in-html5-creating-structured-data/">All About HTML: A Comprehensive Guide to Tables in HTML5</a></li>
                 </ul>
             </div>
