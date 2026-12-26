@@ -25,80 +25,62 @@ last-modified: December 22, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
                 <h3>Table with column and row headers and no <code>scope</code> attributes</h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Denali National Park"</li>
+                            <li>"column 3 Great Smoky Mountains National Park"</li>
+                            <li>"row 2 column 1 Top Feature"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>U.S. National Parks</caption>
                         <tr>
+                            <td></td>
                             <th>Park</th>
                             <th>State</th>
                             <th>Top Feature</th>
                         </tr>
                         <tr>
+                            <td>1.</td>
                             <th>Denali National Park</th>
                             <td>Alaska</td>
                             <td>Denali - North America's highest peak</td>
                         </tr>
                         <tr>
+                            <td>2.</td>
                             <th>Great Smoky Mountains National Park</th>
                             <td>North Carolina</td>
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
+        &lt;td&gt;&lt;/td&gt;
         &lt;th&gt;Park&lt;/th&gt;
         &lt;th&gt;State&lt;/th&gt;
         &lt;th&gt;Top Feature&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;td&gt;1.&lt;/td&gt;
         &lt;th&gt;Denali National Park&lt;/th&gt;
         &lt;td&gt;Alaska&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;td&gt;1.&lt;/td&gt;
         &lt;th&gt;Great Smoky Mountains National Park&lt;/th&gt;
-        &lt;td&gt;North Carolina&lt;/td&gt;
-        &lt;td&gt;Clingmans Dome&lt;/td&gt;
-    &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
-                </div>
-
-                <h3>Table with incorrect column and row headers</h3>
-                <p>The column headers in this table are incorrectly marked as row headers, and the row headers are incorrectly marked as column headers.</p>
-                <div class="example">
-                    <table>
-                        <tr>
-                            <th scope="row">Park</th>
-                            <th scope="row">State</th>
-                            <th scope="row">Top Feature</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">Denali National Park</th>
-                            <td>Alaska</td>
-                            <td>Denali - North America's highest peak</td>
-                        </tr>
-                        <tr>
-                            <th scope="col">Great Smoky Mountains National Park</th>
-                            <td>North Carolina</td>
-                            <td>Clingmans Dome</td>
-                        </tr>
-                    </table>
-                    <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;table&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="row"</strong>&gt;Park&lt;/th&gt;
-        &lt;<strong>th scope="row"</strong>&gt;State&lt;/th&gt;
-        &lt;<strong>th scope="row"</strong>&gt;Top Feature&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="col"</strong>&gt;Denali National Park&lt;/th&gt;
-        &lt;td&gt;Alaska&lt;/td&gt;
-        &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="col"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
         &lt;td&gt;North Carolina&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
     &lt;/tr&gt;
@@ -111,39 +93,61 @@ last-modified: December 22, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Table with column and row headers using <code>scope</code></h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Denali National Park"</li>
+                            <li>"column 3 Great Smoky Mountains National Park"</li>
+                            <li>"row 2 column 1 Top Feature"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>U.S. National Parks</caption>
                         <tr>
+                            <td></td>
                             <th scope="col">Park</th>
                             <th scope="col">State</th>
                             <th scope="col">Top Feature</th>
                         </tr>
                         <tr>
+                            <td>1.</td>
                             <th scope="row">Denali National Park</th>
                             <td>Alaska</td>
                             <td>Denali - North America's highest peak</td>
                         </tr>
                         <tr>
+                            <td>2.</td>
                             <th scope="row">Great Smoky Mountains National Park</th>
                             <td>North Carolina</td>
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
+        &lt;td&gt;&lt;/td&gt;
         &lt;th <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;State&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;Top Feature&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;td&gt;1.&lt;/td&gt;
         &lt;th <strong>scope="row"</strong>&gt;Denali National Park&lt;/th&gt;
         &lt;td&gt;Alaska&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
+        &lt;td&gt;2.&lt;/td&gt;
         &lt;th <strong>scope="row"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
         &lt;td&gt;North Carolina&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
@@ -152,6 +156,21 @@ last-modified: December 22, 2026
                 </div>
 
                 <h3>Table with column group and column headers</h3>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"column 2 Denali National Park"</li>
+                            <li>"column 3 Great Smoky Mountains National Park"</li>
+                            <li>"row 2 column 1 Top Feature"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>U.S. National Parks</caption>
@@ -178,6 +197,7 @@ last-modified: December 22, 2026
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
+
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
     &lt;tr&gt;
