@@ -25,7 +25,7 @@ last-modified: December 26, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Nested tables</h3>
-                <p>In this table, the second header row is in a nested table, so even though it has <code>scope="col"</code> it will not associate the data in the parent table with the headers</p>
+                <p>In this table, the multi-level header row is in a nested table, so even though it has <code>scope="col"</code> it will not associate the data in the parent table with the headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -83,7 +83,8 @@ last-modified: December 26, 2026
     &lt;tr&gt;
         &lt;td style="width: 25%"&gt;Park&lt;/td&gt;
         &lt;td colspan="3" style="padding: 0;"&gt;
-            &lt;table style="background-color: #e2e2e2; border: solid black 2px; width: 100%;"&gt;
+            &lt;!-- start nested table --&gt;
+            <strong>&lt;table style="background-color: #e2e2e2; border: solid black 2px; width: 100%;"&gt;
                 &lt;tr&gt;
                     &lt;th colspan="3"&gt;Information&lt;/th&gt;
                 &lt;/tr&gt;
@@ -92,7 +93,8 @@ last-modified: December 26, 2026
                     &lt;th scope="col" style="width: 33%;"&gt;Top Feature&lt;/th&gt;
                     &lt;th scope="col" style="width: 33%;"&gt;Top Trail&lt;/th&gt;
                 &lt;/tr&gt;
-            &lt;/table&gt;
+            &lt;/table&gt;</strong>
+            &lt;!-- end nested table --&gt;
         &lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
@@ -159,6 +161,7 @@ last-modified: December 26, 2026
 
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
+        &lt;!-- start scoped headers --&gt;
         &lt;th rowspan="2" <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
         &lt;th colspan="3" <strong>scope="colgroup"</strong>&gt;Information&lt;/th&gt;
     &lt;/tr&gt;
@@ -166,6 +169,7 @@ last-modified: December 26, 2026
         &lt;th <strong>scope="col"</strong>&gt;Weather&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;Top Feature&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;Top Trail&lt;/th&gt;
+        &lt;!-- end scoped headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
