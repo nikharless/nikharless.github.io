@@ -27,12 +27,102 @@ last-modified: December 21, 2026
                 </ul>
             </div>
         </div>
+            <li>NVDA 2026 / Chrome 159: ""</li>
+      ul>
 
         <div class="block">
-            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
+                <h3>Table with multiple levels of headers</h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <table>
+                        <caption>High Temperatures - 2023 - Failing Example</caption>
+                        <tr>
+                            <td></td>
+                            <th>January</th>
+                            <th>June</th>
+                            <th>October</th>
+                        </tr>
+                        <tr>
+                            <th colspan="4">Alaska</th>
+                        </tr>
+                        <tr>
+                            <th>Anchorage</th>
+                            <td>50</td>
+                            <td>85</td>
+                            <td>64</td>
+                        </tr>
+                        <tr>
+                            <th>Fairbanks</th>
+                            <td>52</td>
+                            <td>96</td>
+                            <td>72</td>
+                        </tr>
+                        <tr>
+                            <th>Juneau</th>
+                            <td>60</td>
+                            <td>86</td>
+                            <td>61</td>
+                        </tr>
+                        <tr>
+                            <th colspan="4">Arizona</th>
+                        </tr>
+                        <tr>
+                            <th>Flagstaff</th>
+                            <td>66</td>
+                            <td>96</td>
+                            <td>85</td>
+                        </tr>
+                        <tr>
+                            <th>Phoenix</th>
+                            <td>88</td>
+                            <td>122</td>
+                            <td>107</td>
+                        </tr>
+                        <tr>
+                            <th>Tucson</th>
+                            <td>87</td>
+                            <td>117</td>
+                            <td>102</td>
+                        </tr>
+                    </table>
+
+                    <pre><code>&lt;table&gt;
+    &lt;caption&gt;High Temperatures - 2023&lt;/caption&gt;
+    &lt;tr&gt;
+        &lt;th&gt;&lt;/th&gt;
+        &lt;th&gt;January&lt;/th&gt;
+        &lt;th&gt;June&lt;/th&gt;
+        &lt;th&gt;October&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th colspan="4"&gt;Alaska&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Anchorage&lt;/th&gt;
+        &lt;td&gt;50&lt;/td&gt;
+        &lt;td&gt;85&lt;/td&gt;
+        &lt;td&gt;64&lt;/td&gt;
+    &lt;/tr&gt;
+    ...
+&lt;/table&gt;</code></pre>
+                </div>
+
                 <h3>Table with changing column headers</h3>
-                <p><em>Note: NVDA will always read both column headers (for example, Freddie and Phillip) even when the table is marked up correctly. To avoid this, it's best practice to restructure the data into a simple table.</em></p>
+                <p>This table uses <code>id</code> and <code>headers</code>. However, screen readers may still fail to read the relationships correctly.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>Cats</caption>
@@ -104,9 +194,20 @@ last-modified: December 21, 2026
     ...
 &lt;/table&gt;</code></pre>
                 </div>
+            </div>
+        </div>
 
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
+            <div>
                 <h3>Table with multiple levels of headers</h3>
-                <p><em>Note: NVDA will always read the full span headers (in this case, Alaska and Arizona) even when the table is marked up correctly. To avoid this, it's best practice to break the complex table up into simple tables, such as one for each state.</em></p>
+                <p>NVDA will always read the full span headers (in this case, Alaska and Arizona) even when the table is marked up correctly. To avoid this, break the complex table up into simple tables, such as one for each state.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
                     <table>
                         <caption>High Temperatures - 2023</caption>
@@ -175,6 +276,67 @@ last-modified: December 21, 2026
         &lt;td <strong>headers="jan ak anch"</strong>&gt;50&lt;/td&gt;
         &lt;td <strong>headers="jun ak anch"</strong>&gt;85&lt;/td&gt;
         &lt;td <strong>headers="oct ak anch"</strong>&gt;64&lt;/td&gt;
+    &lt;/tr&gt;
+    ...
+&lt;/table&gt;</code></pre>
+                </div>
+
+                <h3>Table with changing column headers</h3>
+                <p><em>Note: NVDA will always read both column headers (for example, Freddie and Phillip) even when the table is marked up correctly. To avoid this, it's best practice to restructure the data into a simple table.</em></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <table>
+                        <caption>Cats</caption>
+                        <tr>
+                            <td></td>
+                            <th>Freddie</th>
+                            <th>Joaquin</th>
+                            <th>Phillip</th>
+                            <th>Myrtle</th>
+                        </tr>
+                        <tr>
+                            <th>Sex</th>
+                            <td>Female</td>
+                            <td>Male</td>
+                            <td>Male</td>
+                            <td>Female</td>
+                        </tr>
+                        <tr>
+                            <th>Color</th>
+                            <td>Tortoiseshell</td>
+                            <td>White with gray cap and saddle</td>
+                            <td>Black with white spot on belly</td>
+                            <td>Tortoiseshell</td>
+                        </tr>
+                        <tr>
+                            <th>Weight</th>
+                            <td>12 lbs</td>
+                            <td>18 lbs</td>
+                            <td>14 lbs</td>
+                            <td>7 lbs</td>
+                        </tr>
+                    </table>
+
+                    <pre><code>&lt;table&gt;
+    &lt;caption&gt;Cats&lt;/caption&gt;
+    &lt;tr&gt;
+        &lt;td&gt;&lt;/td&gt;
+        &lt;th&gt;Freddie&lt;/th&gt;
+        &lt;th&gt;Joaquin&lt;/th&gt;
+        &lt;th&gt;Phillip&lt;/th&gt;
+        &lt;th&gt;Myrtle&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Sex&lt;/th&gt;
+        &lt;td&gt;Female&lt;/td&gt;
+        &lt;td&gt;Male&lt;/td&gt;
+        &lt;td&gt;Male&lt;/td&gt;
+        &lt;td&gt;Female&lt;/td&gt;
     &lt;/tr&gt;
     ...
 &lt;/table&gt;</code></pre>
