@@ -4,6 +4,7 @@ current: "13010206"
 criterion: "1301"
 checkpoint: "130102"
 last-modified: December 25, 2026
+css: table
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -27,7 +28,7 @@ last-modified: December 25, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Table with incorrect column and row headers</h3>
-                <p>The column headers in this table are incorrectly marked as row headers, and the row headers are incorrectly marked as column headers.</p>
+                <p>The column headers in this table are incorrectly marked as row headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -47,42 +48,36 @@ last-modified: December 25, 2026
                 </ul>
 
                 <div class="example">
-                    <table aria-label="U.S. National Parks - Failing Example">
-                        <tr>
-                            <th scope="row">Park</th>
-                            <th scope="row">State</th>
-                            <th scope="row">Top Feature</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">Denali National Park</th>
-                            <td>Alaska</td>
-                            <td>Denali - North America's highest peak</td>
-                        </tr>
-                        <tr>
-                            <th scope="col">Great Smoky Mountains National Park</th>
-                            <td>North Carolina</td>
-                            <td>Clingmans Dome</td>
-                        </tr>
-                    </table>
+                    <div role="table" aria-label="U.S. National Parks - Failing Column Headers" class="divTable">
+                        <div role="row" class="divTableRow">
+                            <span role="rowheader" class="divTableHead">Park</span>
+                            <span role="rowheader" class="divTableHead">Top Feature</span>
+                        </div>
+                        <div role="row" class="divTableRow">
+                            <span role="cell" class="divTableCell">Denali National Park</span>
+                            <span role="cell" class="divTableCell">Denali - North America's highest peak</span>
+                        </div>
+                        <div role="row" class="divTableRow">
+                            <span role="cell" class="divTableCell">Great Smoky Mountains National Park</span>
+                            <span role="cell" class="divTableCell">Clingmans Dome</span>
+                        </div>
+                    </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;table aria-label="U.S. National Parks - Failing Example&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="row"</strong>&gt;Park&lt;/th&gt;
-        &lt;<strong>th scope="row"</strong>&gt;State&lt;/th&gt;
-        &lt;<strong>th scope="row"</strong>&gt;Top Feature&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="col"</strong>&gt;Denali National Park&lt;/th&gt;
-        &lt;td&gt;Alaska&lt;/td&gt;
-        &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;<strong>th scope="col"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
-        &lt;td&gt;North Carolina&lt;/td&gt;
-        &lt;td&gt;Clingmans Dome&lt;/td&gt;
-    &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks - Passing Column Headers"&gt;
+    &lt;div role="row"&gt;
+        &lt;span role="rowheader"&gt;Park&lt;/span&gt;
+        &lt;span role="rowheader"&gt;Top Feature&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div role="row"&gt;
+        &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
+        &lt;span role="cell"&gt;Denali - North America's highest peak&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div role="row"&gt;
+        &lt;span role="cell"&gt;Great Smoky Mountains National Park&lt;/span&gt;
+        &lt;span role="cell"&gt;Clingmans Dome&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
                 </div>
             </div>
         </div>

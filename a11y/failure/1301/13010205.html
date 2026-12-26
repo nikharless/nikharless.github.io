@@ -24,54 +24,60 @@ last-modified: December 25, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
-                <h3>Table with column and row headers and no <code>scope</code> attributes</h3>
+                <h3>Table with incorrect column and row headers</h3>
+                <p>The column headers in this table are incorrectly marked as row headers, and the row headers are incorrectly marked as column headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: ""</li>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"U.S. National Parks - Failing Example table with 3 rows and 3 columns, State Top Feature row 1 Denali National Park Great Smoky Mountains National Park column 1 Park"</li>
+                            <li>"column 2 State"</li>
+                            <li>"column 3 Top Feature"</li>
+                            <li>"row 2 Great Smoky Mountains National Park column 1 Denali National Park"</li>
+                            <li>"column 2 Alaska"</li>
+                            <li>"column 3 Denali - North America's highest peak"</li>
+                            <li>"row 3 Denali National Park column 1 Great Smoky Mountains National Park"</li>
+                            <li>"column 2 North Carolina"</li>
+                            <li>"column 3 Clingmans Dome"</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example">
-                    <table>
-                        <caption>U.S. National Parks - Failing Example</caption>
+                    <table aria-label="U.S. National Parks - Failing Example">
                         <tr>
-                            <td></td>
-                            <th>Park</th>
-                            <th>State</th>
-                            <th>Top Feature</th>
+                            <th scope="row">Park</th>
+                            <th scope="row">State</th>
+                            <th scope="row">Top Feature</th>
                         </tr>
                         <tr>
-                            <td>1.</td>
-                            <th>Denali National Park</th>
+                            <th scope="col">Denali National Park</th>
                             <td>Alaska</td>
                             <td>Denali - North America's highest peak</td>
                         </tr>
                         <tr>
-                            <td>2.</td>
-                            <th>Great Smoky Mountains National Park</th>
+                            <th scope="col">Great Smoky Mountains National Park</th>
                             <td>North Carolina</td>
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;table&gt;
-    &lt;caption&gt;U.S. National Parks - Failing Example&lt;/caption&gt;
+                    <pre><code>&lt;table aria-label="U.S. National Parks - Failing Example&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;/td&gt;
-        &lt;th&gt;Park&lt;/th&gt;
-        &lt;th&gt;State&lt;/th&gt;
-        &lt;th&gt;Top Feature&lt;/th&gt;
+        &lt;!-- start incorrect 
+        &lt;<strong>th scope="row"</strong>&gt;Park&lt;/th&gt;
+        &lt;<strong>th scope="row"</strong>&gt;State&lt;/th&gt;
+        &lt;<strong>th scope="row"</strong>&gt;Top Feature&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;1.&lt;/td&gt;
-        &lt;th&gt;Denali National Park&lt;/th&gt;
+        &lt;<strong>th scope="col"</strong>&gt;Denali National Park&lt;/th&gt;
         &lt;td&gt;Alaska&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;1.&lt;/td&gt;
-        &lt;th&gt;Great Smoky Mountains National Park&lt;/th&gt;
+        &lt;<strong>th scope="col"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
         &lt;td&gt;North Carolina&lt;/td&gt;
         &lt;td&gt;Clingmans Dome&lt;/td&gt;
     &lt;/tr&gt;
