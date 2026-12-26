@@ -34,15 +34,12 @@ css: table
                 <ul>
                     <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"U.S. National Parks - Failing Example table with 3 rows and 3 columns, State Top Feature row 1 Denali National Park Great Smoky Mountains National Park column 1 Park"</li>
-                            <li>"column 2 State"</li>
-                            <li>"column 3 Top Feature"</li>
-                            <li>"row 2 Great Smoky Mountains National Park column 1 Denali National Park"</li>
-                            <li>"column 2 Alaska"</li>
-                            <li>"column 3 Denali - North America's highest peak"</li>
-                            <li>"row 3 Denali National Park column 1 Great Smoky Mountains National Park"</li>
-                            <li>"column 2 North Carolina"</li>
-                            <li>"column 3 Clingmans Dome"</li>
+                            <li>"U.S. National Parks - Failing Column Headers table with 3 rows and 2 columns Top Feature row 1 column 1 Park"</li>
+                            <li>"column 2 Top Feature"</li>
+                            <li>"row 2 column 1 Denali National Park"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
+                            <li>"row 3 column 1 Great Smoky Mountains National Park"</li>
+                            <li>"column 2 Clingmans Dome"</li>
                         </ul>
                     </li>
                 </ul>
@@ -64,10 +61,12 @@ css: table
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks - Passing Column Headers"&gt;
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks - Failing Column Headers"&gt;
     &lt;div role="row"&gt;
-        &lt;span role="rowheader"&gt;Park&lt;/span&gt;
-        &lt;span role="rowheader"&gt;Top Feature&lt;/span&gt;
+        &lt;!-- start incorrect headers --&gt;
+        &lt;span <strong>role="rowheader"</strong>&gt;Park&lt;/span&gt;
+        &lt;span <strong>role="rowheader"</strong>&gt;Top Feature&lt;/span&gt;
+        &lt;!-- end incorrect headers --&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -85,7 +84,7 @@ css: table
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
-                <h3>Table with column headers</h3>
+                <h3>ARIA table with column headers</h3>
                 <p>The column headers in this table are correctly marked up.</p>
 
                 <p>How a screen reader reads it:</p>
@@ -121,8 +120,10 @@ css: table
 
                     <pre><code>&lt;div role="table" aria-label="U.S. National Parks - Passing Column Headers"&gt;
     &lt;div role="row"&gt;
-        &lt;span role="columnheader"&gt;Park&lt;/span&gt;
-        &lt;span role="columnheader"&gt;Top Feature&lt;/span&gt;
+        &lt;!-- start headers --&gt;
+        &lt;span <strong>role="columnheader"</strong>&gt;Park&lt;/span&gt;
+        &lt;span <strong>role="columnheader"</strong>&gt;Top Feature&lt;/span&gt;
+        &lt;!-- end headers --&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -167,12 +168,16 @@ css: table
                     <p><a href="https://ourparks.org/">Source</a></p>
                     <pre><code>&lt;div role="table" aria-label="U.S. National Parks - Passing Row Headers"&gt;
     &lt;div role="row"&gt;
-        <strong>&lt;span role="rowheader"&gt;Park&lt;/span&gt;</strong>
+        &lt;!-- start row header --&gt;
+        &lt;span <strong>role="rowheader"</strong>&gt;Park&lt;/span&gt;
+        &lt;!-- end row header --&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
         &lt;span role="cell"&gt;Great Smoky Mountains National Park&lt;/span&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
-        <strong>&lt;span role="rowheader"&gt;Top Feature&lt;/span&gt;</strong>
+        &lt;!-- start row header --&gt;
+        &lt;span <strong>role="rowheader"</strong>&gt;Top Feature&lt;/span&gt;
+        &lt;!-- end row header --&gt;
         &lt;span role="cell"&gt;Denali - North America's highest peak&lt;/span&gt;
         &lt;span role="cell"&gt;Clingmans Dome&lt;/span&gt;
     &lt;/div&gt;
