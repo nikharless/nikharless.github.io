@@ -36,7 +36,21 @@ last-modified: December 25, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: ""</li>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"High Temperatures - 2023 - Failing Example table with 9 rows and 4 columns, caption High Temperatures - 2023 - Failing Example"</li>
+                            <li>"out of caption row 1 Alaska Arizona column 1"</li>
+                            <li>"Alaska Arizona column 2 January"</li>
+                            <li>"Alaska Arizona column 3 June"</li>
+                            <li>"Alaska Arizona column 4 October"</li>
+                            <li>"row 2 Arizona column 1 through 4 Alaska"</li>
+                            <li>"row 3 Alaska Arizona column 1 Anchorage"</li>
+                            <li>"January Alaska Arizona column 2 50"</li>
+                            <li>"June Alaska Arizona column 3 85"</li>
+                            <li>"October Alaska Arizona column 4 64"</li>
+                            <li>etc.</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example">
@@ -93,7 +107,7 @@ last-modified: December 25, 2026
                     </table>
 
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;High Temperatures - 2023&lt;/caption&gt;
+    &lt;caption&gt;High Temperatures - 2023 - Failing Example&lt;/caption&gt;
     &lt;tr&gt;
         &lt;th&gt;&lt;/th&gt;
         &lt;th&gt;January&lt;/th&gt;
@@ -118,12 +132,28 @@ last-modified: December 25, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: ""</li>
+                    <li>NVDA 2026 / Chrome 159: 
+                        <ul>
+                            <li>"Cats - Failing Example table with 8 rows and 3 columns caption Cats - Failing Example"</li>
+                            <li>"out of caption row 1 column 1"</li>
+                            <li>"Phillip column 2 Freddie"</li>
+                            <li>"Myrtle column 3 Joaquin"</li>
+                            <li>"row 2 column 1 Sex"</li>
+                            <li>"Freddie Phillip column 2 Female"</li>
+                            <li>"Joaquin Myrtle column 3 Male"</li>
+                            <li>"row 3 column 1 Color"</li>
+                            <li>"Freddie Phillip column 2 Tortoiseshell"</li>
+                            <li>"Joaquin Myrtle column 3 White with gray cap and saddle"</li>
+                            <li>"row 4 column 1 Weight"</li>
+                            <li>"Freddie Phillip column 2 12 lbs"</li>
+                            <li>"Joaquin Myrtle column 3 18 lbs"</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example">
                     <table>
-                        <caption>Cats</caption>
+                        <caption>Cats - Failing Example</caption>
                         <tr>
                             <th id="blank"></th>
                             <th id="fred" headers="blank">Freddie</th>
@@ -167,7 +197,7 @@ last-modified: December 25, 2026
                     </table>
 
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;Cats&lt;/caption&gt;
+    &lt;caption&gt;Cats - Failing Example&lt;/caption&gt;
     &lt;tr&gt;
         &lt;th <strong>id="blank"</strong>&gt;&lt;/th&gt;
         &lt;th <strong>id="fred" headers="blank"</strong>&gt;Freddie&lt;/th&gt;
@@ -199,7 +229,7 @@ last-modified: December 25, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>Table with multiple levels of headers</h3>
-                <p>NVDA will always read the full span headers (in this case, Alaska and Arizona) even when the table is marked up correctly. To avoid this, break the complex table up into simple tables, such as one for each state.</p>
+                <p>This example uses <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code> to break the table into sections and <code>scope</code> to ensure the screen reader reads the correct relationships.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -208,79 +238,105 @@ last-modified: December 25, 2026
 
                 <div class="example">
                     <table>
-                        <caption>High Temperatures - 2023</caption>
-                        <tr>
-                            <th id="blank"></th>
-                            <th id="jan" headers="blank">January</th>
-                            <th id="jun" headers="blank">June</th>
-                            <th id="oct" headers="blank">October</th>
-                        </tr>
-                        <tr>
-                            <th colspan="4" id="ak" headers="blank">Alaska</th>
-                        </tr>
-                        <tr>
-                            <th id="anch" headers="ak">Anchorage</th>
-                            <td headers="jan ak anch">50</td>
-                            <td headers="jun ak anch">85</td>
-                            <td headers="oct ak anch">64</td>
-                        </tr>
-                        <tr>
-                            <th id="fair" headers="ak">Fairbanks</th>
-                            <td headers="jan ak fair">52</td>
-                            <td headers="jun ak fair">96</td>
-                            <td headers="oct ak fair">72</td>
-                        </tr>
-                        <tr>
-                            <th id="june" headers="ak">Juneau</th>
-                            <td headers="jan ak june">60</td>
-                            <td headers="jun ak june">86</td>
-                            <td headers="oct ak june">61</td>
-                        </tr>
-                        <tr>
-                            <th colspan="4" id="az" headers="blank">Arizona</th>
-                        </tr>
-                        <tr>
-                            <th id="flag" headers="az">Flagstaff</th>
-                            <td headers="jan az flag">66</td>
-                            <td headers="jun az flag">96</td>
-                            <td headers="oct az flag">85</td>
-                        </tr>
-                        <tr>
-                            <th id="phoe" headers="az">Phoenix</th>
-                            <td headers="jan az phoe">88</td>
-                            <td headers="jun az phoe">122</td>
-                            <td headers="oct az phoe">107</td>
-                        </tr>
-                        <tr>
-                            <th id="tucs" headers="az">Tucson</th>
-                            <td headers="jan az tucs">87</td>
-                            <td headers="jun az tucs">117</td>
-                            <td headers="oct az tucs">102</td>
-                        </tr>
+                        <caption>High Temperatures — 2023 - Passing Example</caption>
+                        <thead>
+                            <tr>
+                              <th id="location" scope="col">Location</th>
+                              <th id="jan" scope="col">January</th>
+                              <th id="jun" scope="col">June</th>
+                              <th id="oct" scope="col">October</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                              <th id="ak" scope="rowgroup" colspan="4">Alaska</th>
+                            </tr>
+                            <tr>
+                              <th id="anch" scope="row">Anchorage</th>
+                              <td headers="ak anch jan">50</td>
+                              <td headers="ak anch jun">85</td>
+                              <td headers="ak anch oct">64</td>
+                            </tr>
+                            <tr>
+                              <th id="fair" scope="row">Fairbanks</th>
+                              <td headers="ak fair jan">52</td>
+                              <td headers="ak fair jun">96</td>
+                              <td headers="ak fair oct">72</td>
+                            </tr>
+                            <tr>
+                              <th id="june" scope="row">Juneau</th>
+                              <td headers="ak june jan">60</td>
+                              <td headers="ak june jun">86</td>
+                              <td headers="ak june oct">61</td>
+                            </tr>
+                        </tbody>
+
+                        <tbody>
+                            <tr>
+                              <th id="az" scope="rowgroup" colspan="4">Arizona</th>
+                            </tr>
+                            <tr>
+                              <th id="flag" scope="row">Flagstaff</th>
+                              <td headers="az flag jan">66</td>
+                              <td headers="az flag jun">96</td>
+                              <td headers="az flag oct">85</td>
+                            </tr>
+                            <tr>
+                              <th id="phoe" scope="row">Phoenix</th>
+                              <td headers="az phoe jan">88</td>
+                              <td headers="az phoe jun">122</td>
+                              <td headers="az phoe oct">107</td>
+                            </tr>
+                            <tr>
+                              <th id="tucs" scope="row">Tucson</th>
+                              <td headers="az tucs jan">87</td>
+                              <td headers="az tucs jun">117</td>
+                              <td headers="az tucs oct">102</td>
+                            </tr>
+                        </tbody>
                     </table>
+
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;High Temperatures - 2023&lt;/caption&gt;
-    &lt;tr&gt;
-        &lt;th <strong>id="blank"</strong>&gt;&lt;/th&gt;
-        &lt;th <strong>id="jan" headers="blank"</strong>&gt;January&lt;/th&gt;
-        &lt;th <strong>id="jun" headers="blank"</strong>&gt;June&lt;/th&gt;
-        &lt;th <strong>id="oct" headers="blank"</strong>&gt;October&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;th colspan="4" <strong>id="ak" headers="blank"</strong>&gt;Alaska&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;th <strong>id="anch" headers="ak"</strong>&gt;Anchorage&lt;/th&gt;
-        &lt;td <strong>headers="jan ak anch"</strong>&gt;50&lt;/td&gt;
-        &lt;td <strong>headers="jun ak anch"</strong>&gt;85&lt;/td&gt;
-        &lt;td <strong>headers="oct ak anch"</strong>&gt;64&lt;/td&gt;
-    &lt;/tr&gt;
+    &lt;caption&gt;High Temperatures - 2023 - Passing Example&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th <strong> id="location" scope="col"</strong>&gt;&lt;/th&gt;
+            &lt;th <strong>id="jan" headers="blank"</strong>&gt;January&lt;/th&gt;
+            &lt;th <strong>id="jun" headers="blank"</strong>&gt;June&lt;/th&gt;
+            &lt;th <strong>id="oct" headers="blank"</strong>&gt;October&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th colspan="4" <strong>id="ak" headers="blank"</strong>&gt;Alaska&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th <strong>id="anch" headers="ak"</strong>&gt;Anchorage&lt;/th&gt;
+            &lt;td <strong>headers="jan ak anch"</strong>&gt;66&lt;/td&gt;
+            &lt;td <strong>headers="jun ak anch"</strong>&gt;85&lt;/td&gt;
+            &lt;td <strong>headers="oct ak anch"</strong>&gt;64&lt;/td&gt;
+        &lt;/tr&gt;
+        ...
+    &lt;/tbody&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th colspan="4" <strong>id="az" headers="blank"</strong>&gt;Arizona&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th <strong>id="flag" headers="az"</strong>&gt;Flagstaff&lt;/th&gt;
+            &lt;td <strong>headers="jan az flag"</strong>&gt;50&lt;/td&gt;
+            &lt;td <strong>headers="jun az flag"</strong>&gt;96&lt;/td&gt;
+            &lt;td <strong>headers="oct az flag"</strong>&gt;85&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
     ...
 &lt;/table&gt;</code></pre>
                 </div>
 
                 <h3>Table with changing column headers</h3>
-                <p><em>Note: NVDA will always read both column headers (for example, Freddie and Phillip) even when the table is marked up correctly. To avoid this, it's best practice to restructure the data into a simple table.</em></p>
+                <p>This table restructures the data into a simple table.</em></p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
