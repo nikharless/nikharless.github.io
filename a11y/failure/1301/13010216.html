@@ -26,7 +26,13 @@ last-modified: December 22, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Layout Table with <code>display: table</code></h3>
-                <p>Using CSS table roles causes assistive technology to read the layout as a table.</p>
+                <p>Using CSS table roles may cause certain browser/screen reader combinations to read the layout as a table (e.g., Windows 10/Chrome 90 or Edge 91/NVDA 2020).</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: does not expose the content as a table</li>
+                </ul>
+
                 <div class="example">
                     <div style="display:table;">
                         <div style="display:table-row;">
@@ -55,17 +61,17 @@ last-modified: December 22, 2026
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;div <strong>role="table"</strong> class="divTable"&gt;
-    &lt;div <strong>role="row"</strong> class="divTableRow"&gt;
-        &lt;div <strong>role="cell"</strong> class="divTableCell"&gt;
+                    <pre><code>&lt;div <strong>style="display:table;"</strong>&gt;
+    &lt;div <strong>style="display:table-row;"</strong>&gt;
+        &lt;div <strong>style="display: table-cell; vertical-align: top; border: 0;"</strong>&gt;
             &lt;p&gt;Alaska National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Denali National Park&lt;/li&gt;
                 &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
                 ...
             &lt;/ul&gt;
-        &lt;/td&gt;                        
-        &lt;td <strong>role="cell"</strong> class="divTableCell"&gt;
+        &lt;/div&gt;                        
+        &lt;div <strong>style="display: table-cell; vertical-align: top; border: 0;"</strong>&gt;
             &lt;p&gt;Arizona National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
@@ -82,52 +88,89 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Layout Table with <code>role="presentation"</code></h3>
+                <h3>Layout without CSS table display properties</h3>
+                <p>This example uses <code>display: flex;</code> to position the content.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <div role="presentation" class="divTable">
-                        <div class="divTableRow">
-                            <div class="divTableCell" style="vertical-align: top; border: 0;">
-                                <p>Alaska National Parks</p>
-                                <ul>
-                                    <li>Denali National Park</li>
-                                    <li>Gates of the Arctic National Park</li>
-                                    <li>Glacier Bay National Park</li>
-                                    <li>Katmai National Park</li>
-                                    <li>Kenai Fjords National Park</li>
-                                    <li>Kobuk Valley National park</li>
-                                    <li>Lake Clark National Park</li>
-                                    <li>Wrangell-St. Elias National Park</li>
-                                </ul>
-                            </div>
-                            <div class="divTableCell" style="vertical-align: top; border: 0;">
-                                <p>Arizona National Parks</p>
-                                <ul>
-                                    <li>Grand Canyon National Park</li>
-                                    <li>Petrified Forest National Park</li>
-                                    <li>Saguaro National Park</li>
-                                </ul>
-                            </div>
+                    <style>
+                        .container {
+                            display: flex;
+                            gap: 10px;
+                            padding: 20px;
+                        }
+                        .box {
+                            flex: 1;
+                            padding: 15px;
+                            height: 280px;
+                            text-align: left;
+                            box-sizing: border-box;
+                            vertical-align: top;
+                            border: 0;
+                        }
+                    </style>
+                    <div class="container">
+                        <div class="box">
+                            <p>Alaska National Parks</p>
+                            <ul>
+                                <li>Denali National Park</li>
+                                <li>Gates of the Arctic National Park</li>
+                                <li>Glacier Bay National Park</li>
+                                <li>Katmai National Park</li>
+                                <li>Kenai Fjords National Park</li>
+                                <li>Kobuk Valley National park</li>
+                                <li>Lake Clark National Park</li>
+                                <li>Wrangell-St. Elias National Park</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <p>Arizona National Parks</p>
+                            <ul>
+                                <li>Grand Canyon National Park</li>
+                                <li>Petrified Forest National Park</li>
+                                <li>Saguaro National Park</li>
+                            </ul>
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;div <strong>role="presentation"</strong> class="divTable"&gt;
-    &lt;div class="divTableRow"&gt;
-        &lt;div class="divTableCell"&gt;
-            &lt;p&gt;Alaska National Parks&lt;/p&gt;
-            &lt;ul&gt;
-                &lt;li&gt;Denali National Park&lt;/li&gt;
-                &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
-                ...
-            &lt;/ul&gt;
-        &lt;/td&gt;                        
-        &lt;td class="divTableCell"&gt;
-            &lt;p&gt;Arizona National Parks&lt;/p&gt;
-            &lt;ul&gt;
-                &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
-                &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
-                ...
-            &lt;/ul&gt;
-        &lt;/div&gt;
+
+                    <pre><code>&lt;style&gt;
+    .container {
+        display: flex;
+        gap: 10px;
+        padding: 20px;
+    }
+    .box {
+        flex: 1;
+        padding: 15px;
+        height: 280px;
+        text-align: left;
+        box-sizing: border-box;
+        vertical-align: top;
+        border: 0;
+    }
+&lt;/style&gt;
+
+&lt;div class="container"&gt;
+    &lt;div class="box"&gt;
+        &lt;p&gt;Alaska National Parks&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Denali National Park&lt;/li&gt;
+            &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
+            ...
+        &lt;/ul&gt;
+     &lt;/div&gt;                        
+    &lt;div class="box"&gt;
+        &lt;p&gt;Arizona National Parks&lt;/p&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
+            &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
+            ...
+        &lt;/ul&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
@@ -137,7 +180,7 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the content uses rows and columns for positioning alone. Use this when changing the CSS table display rules removes the incorrect table exposure in the tested browser.</p>
+                <p>Confirm that the content uses rows and columns for positioning alone. Use this when changing the CSS table display rules removes the incorrect table exposure in the test environment.</p>
             </div>
         </div>
 
@@ -156,6 +199,7 @@ last-modified: December 22, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G140">G140: Separating information and structure from presentation to enable different presentations</a></li>
+                    <li><a href="https://github.com/nvaccess/nvda/issues/12497">NVDA github: Misleading semantic interpretation of display: table</a></li>
                 </ul>
             </div>
         </div>
