@@ -3,23 +3,24 @@ layout: default
 current: "13010211"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: December 21, 2026
+last-modified: December 26, 2026
+css: table
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>The element with <code>role="table"</code> derives its accessible name from the visible title.</div>
+        	<div>The element with <code>role="table"</code> derives its accessible name from the visible caption.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>The layout presents text as the table’s title, but the element with <code>role="table"</code> doesn't expose that text as its name. When screen reader users navigate directly to the table, they don't receive its visible title.</div>
+        	<div>The layout presents text as the table’s caption, but the element with <code>role="table"</code> doesn't expose that text as its name. When screen reader users navigate directly to the table, they don't receive its visible caption.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Give the visible title a unique <code>id</code> and set <code>aria-labelledby</code> on the element with <code>role="table"</code> to reference that ID. Verify that the table’s computed accessible name matches the visible title.</code>
+                <p>Give the visible caption a unique <code>id</code> and set <code>aria-labelledby</code> on the element with <code>role="table"</code> to reference that ID. Verify that the table’s computed accessible name matches the visible caption.</code>
             </div>
         </div>
 
@@ -28,9 +29,15 @@ last-modified: December 21, 2026
             <div>
                 <h3>Table with unassociated caption</h3>
                 <p>This table has a visible caption, but it's not associated with the table.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <p><b>U.S. National Parks</b></p>
-                    <div role="table" aria-label="National Parks" class="divTable">
+                    <p><b>U.S. National Parks - Failing Example</b></p>
+                    <div role="table" class="divTable">
                         <div role="row" class="divTableRow">
                             <span role="cell" class="divTableHead">Park</span>
                             <span role="cell" class="divTableHead">Top Feature</span>
@@ -46,8 +53,10 @@ last-modified: December 21, 2026
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;p&gt;&lt;b&gt;U.S. National Parks&lt;/b&gt;&lt;/p&gt;
-&lt;div role="table" aria-label="National Parks"&gt;
+                    <pre><code>&lt;!-- begin unassociated caption --&gt;
+<strong>&lt;p&gt;&lt;b&gt;U.S. National Parks - Failing Example&lt;/b&gt;&lt;/p&gt;</strong>
+&lt;!-- end unassociated caption --&gt;
+&lt;div role="table"&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Park&lt;/span&gt;
         &lt;span role="cell"&gt;Top Feature&lt;/span&gt;
@@ -69,9 +78,16 @@ last-modified: December 21, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Table with associated label</h3>
+                <p>This example uses <code>aria-labelledby</code> to associate the visible caption with the ARIA table.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <p id="us-national-parks"><b>U.S. National Parks</b></p>
-                    <div role="table" aria-label="National Parks" class="divTable" aria-labelledby="us-national-parks">
+                    <p id="us-national-parks"><b>U.S. National Parks - Passing Example</b></p>
+                    <div role="table" class="divTable" aria-labelledby="us-national-parks">
                         <div role="row" class="divTableRow">
                             <span role="cell" class="divTableHead">Park</span>
                             <span role="cell" class="divTableHead">Top Feature</span>
@@ -87,8 +103,10 @@ last-modified: December 21, 2026
                     </div>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;p id="us-national-parks"&gt;&lt;b&gt;U.S. National Parks&lt;/b&gt;&lt;/p&gt;
-&lt;div role="table" aria-label="National Parks" aria-labelledby="us-national-parks"&gt;
+                    <pre><code>&lt!-- begin visible caption association --&gt;
+&lt;p <strong>id="us-national-parks"</strong>&gt;&lt;b&gt;U.S. National Parks - Passing Example&lt;/b&gt;&lt;/p&gt;
+&lt;div role="table" <strong>aria-labelledby="us-national-parks"</strong>&gt;
+&lt;!-- end visible caption association --&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Park&lt;/span&gt;
         &lt;span role="cell"&gt;Top Feature&lt;/span&gt;
@@ -109,11 +127,11 @@ last-modified: December 21, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>This failure applies when a visible title identifies a specific data table and that relationship is neither programmatically determinable nor conveyed in text.</p>
+                <p>This failure applies when a visible caption identifies a specific ARIA data table and that relationship is neither programmatically determinable nor conveyed in text.</p>
 
-                <p>Verify that the text titles the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
+                <p>Verify that the text captions the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
 
-                <p>When the title is exposed as a row or column header, see .</p>
+                <p>For native HTML data tables, see <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</p>
             </div>
         </div>
 
