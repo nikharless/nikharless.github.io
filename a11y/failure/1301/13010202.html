@@ -40,41 +40,43 @@ last-modified: December 27, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>ARIA table missing row roles</h3>
-                <p>This table is marked up using ARIA roles, but the row roles are missing.</p>
+                <h3>ARIA table missing table role</h3>
+                <p>This table is marked up using ARIA row and cell roles, but the table role is missing.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): "Park, Top Feature, Denali National Park, Denali - North America's highest peak, Great Smoky Mountains National Park, Clingmans Dome"</li>
                 </ul>
 
+
+
                 <div class="example">
-                    <div role="table" class="divTable">
-                        <div class="divTableRow">
+                    <div class="divTable">
+                        <div role="row" class="divTableRow">
                             <div role="columnheader" class="divTableHead">Park</div>
                             <div role="columnheader" class="divTableHead">Top Feature</div>
                         </div>
-                        <div class="divTableRow">
+                        <div role="row" class="divTableRow">
                             <div role="cell" class="divTableCell">Denali National Park</div>
                             <div role="cell" class="divTableCell">Denali - North America's highest peak</div>
                         </div>
-                        <div class="divTableRow">
+                        <div role="row" class="divTableRow">
                             <div role="cell" class="divTableCell">Great Smoky Mountains National Park</div>
                             <div role="cell" class="divTableCell">Clingmans Dome</div>
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
-                    <pre><code>&lt;div role="table" class="divTable"&gt;
-    &lt;div class="divTableRow"&gt;
+                    <pre><code>&lt;div class="divTable"&gt;
+    &lt;div role="row" class="divTableRow"&gt;
         &lt;div role="columnheader" class="divTableHead"&gt;Park&lt;/div&gt;
         &lt;div role="columnheader" class="divTableHead"&gt;Top Feature&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class="divTableRow"&gt;
+    &lt;div role="row" class="divTableRow"&gt;
         &lt;div role="cell" class="divTableCell"&gt;Denali National Park&lt;/div&gt;
         &lt;div role="cell" class="divTableCell"&gt;Denali - North America's highest peak&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class="divTableRow"&gt;
+    &lt;div role="row" class="divTableRow"&gt;
         &lt;div role="cell" class="divTableCell"&gt;Great Smoky Mountains National Park&lt;/div&gt;
         &lt;div role="cell" class="divTableCell"&gt;Clingmans Dome&lt;/div&gt;
     &lt;/div&gt;
