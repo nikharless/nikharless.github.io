@@ -3,148 +3,41 @@ layout: default
 current: "13010212"
 criterion: "1301"
 checkpoint: "130102"
+css: table
 last-modified: December 26, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>
-                <p>REMOVE - Removing th doesn't remove table exposure, so no passing example is possible</p>
-                <p>Content used to lay out the page is exposed according to its purpose, without a false row or column header relationship.</p>
-            </div>
+        	<div>Assistive technology presents the content’s meaningful structure without exposing the layout container as a data table.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>
-                <p>The layout marks content as a table header even though it doesn't identify a row or column of data. A screen reader may announce it as header context for unrelated content.</p>
-            </div>
+        	<div>The browser exposes the layout container as a data table. Screen reader users encounter table navigation for rows and columns that do not represent data relationships.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>
-                <p>Replace the <code>&lt;th&gt;</code> with <code>&lt;td&gt;</code>. If the content is a page or section heading, mark it up as a heading inside the cell.</p>
-            </div>
+        	<div>Replace the layout <code>&lt;table&gt;</code> with CSS layout. If the native table must remain, apply <code>role="presentation"</code> to it and verify that the table semantics are suppressed while its content and controls remain accessible.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Native HTML layout table with header cells</h3>
-                <p>This table is used for layout only, but it contains header cells.</p>
+                <h3>Native HTML table used solely for layout</h3>
+                <p>Using semantic table elements causes assistive technology to read the layout as a data table.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "table  with 2 rows and 2 columns  row 1  column 1  Alaska National Parks
-column 2  Arizona National Parks"</li>
+                    <li>NVDA 2026 / Chrome 159: "table with 1 row and 2 columns row 1 column 1 Alaska National Parks"</li>
                 </ul>
-
-                <div>
-                    <p>table width="200" border="1" plus trs and tds</p>
-                    <table width="200" border="1">
-    <tr>
-      <td>navigation</td>
-      <td>main content</td>
-      <td>side bar</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>home</td>
-      <td>hello world</td>
-      <td>test</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>google</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-    </tr>
-</table>
-
-<p>table with trs and tds</p>
-<table>
-    <tr>
-      <td>navigation</td>
-      <td>main content</td>
-      <td>side bar</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>home</td>
-      <td>hello world</td>
-      <td>test</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>google</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-    </tr>
-    <tr>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-      <td>&nbsp;</td>
-    </tr>
-</table>
-<p>table with trs and tds</p>
-<table>
-  <tr>
-    <td>see</td>
-    <td>spot</td>
-    <td>run</td>
-  </tr>  
-  <tr>  
-    <td>over</td>
-    <td>the</td>
-    <td>lazy coder</td>
-  </tr>
-</table>
-<p>table role="presentation" with trs and tds</p>
-<table role="presentation">
-  <tr>
-    <td>see presentation</td>
-    <td>spot</td>
-    <td>run</td>
-  </tr>  
-  <tr>  
-    <td>over</td>
-    <td>the</td>
-    <td>lazy coder</td>
-  </tr>
-</table>
-<p>table role="presentation" with trs and ths</p>
-<table role="presentation">
-  <tr>
-    <th>see presentation</th>
-    <th>spot</th>
-    <th>run</th>
-  </tr>  
-  <tr>  
-    <td>over</td>
-    <td>the</td>
-    <td>lazy coder</td>
-  </tr>
-</table>
-</div>
 
                 <div class="example">
                     <table>
                         <tr>
-                            <th>Alaska National Parks</th>
-                            <th>Arizona National Parks</th>
-                        </tr>
-                        <tr>
-                            <td valign="top">
+                            <td style="vertical-align: top; border: 0;">
+                                <p>Alaska National Parks</p>
                                 <ul>
                                     <li>Denali National Park</li>
                                     <li>Gates of the Arctic National Park</li>
@@ -156,7 +49,8 @@ column 2  Arizona National Parks"</li>
                                     <li>Wrangell-St. Elias National Park</li>
                                 </ul>
                             </td>
-                            <td valign="top">
+                            <td style="vertical-align: top; border: 0;">
+                                <p>Arizona National Parks</p>
                                 <ul>
                                     <li>Grand Canyon National Park</li>
                                     <li>Petrified Forest National Park</li>
@@ -165,15 +59,13 @@ column 2  Arizona National Parks"</li>
                             </td>
                         </tr>
                     </table>
+
                     <p><a href="https://ourparks.org/">Source</a></p>
 
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
-        &lt;th&gt;Alaska National Parks&lt;/th&gt;
-        &lt;th&gt;Arizona National Parks&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
         &lt;td&gt;
+            &lt;p&gt;Alaska National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Denali National Park&lt;/li&gt;
                 &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
@@ -181,6 +73,7 @@ column 2  Arizona National Parks"</li>
             &lt;/ul&gt;
         &lt;/td&gt;                        
         &lt;td&gt;
+            &lt;p&gt;Arizona National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
                 &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
@@ -196,25 +89,19 @@ column 2  Arizona National Parks"</li>
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Native HTML layout table</h3>
-                <p>This table is used for layout only.</p>
+                <h3>Native HTML layout table with <code>role="presentation"</code></h3>
+                <p>This example retains the native HTML table elements, but uses <code>role="presentation"</code> to suppress the native roles.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: " 
-"</li>
+                    <li>NVDA 2026 / Chrome 159: "Alaska National Parks"</li>
                 </ul>
-table  with 2 rows and 2 columns  row 1  column 1  Alaska National Parks
-column 2  Arizona National Parks
 
                 <div class="example">
-                    <table>
+                    <table role="presentation">
                         <tr>
-                            <td>Alaska National Parks</td>
-                            <td>Arizona National Parks</td>
-                        </tr>
-                        <tr>
-                            <td valign="top">
+                            <td style="vertical-align: top; border: 0; padding: 0 30px 0 15px;">
+                                <p>Alaska National Parks</p>
                                 <ul>
                                     <li>Denali National Park</li>
                                     <li>Gates of the Arctic National Park</li>
@@ -226,7 +113,8 @@ column 2  Arizona National Parks
                                     <li>Wrangell-St. Elias National Park</li>
                                 </ul>
                             </td>
-                            <td valign="top">
+                            <td style="vertical-align: top; border: 0; padding: 0 30px 0 15px;">
+                                <p>Arizona National Parks</p>
                                 <ul>
                                     <li>Grand Canyon National Park</li>
                                     <li>Petrified Forest National Park</li>
@@ -237,13 +125,10 @@ column 2  Arizona National Parks
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;table&gt;
-    &lt;tr&gt;
-        &lt;td&gt;Alaska National Parks&lt;/td&gt;
-        &lt;td&gt;Arizona National Parks&lt;/td&gt;
-    &lt;/tr&gt;
+                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
     &lt;tr&gt;
         &lt;td&gt;
+            &lt;p&gt;Alaska National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Denali National Park&lt;/li&gt;
                 &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
@@ -251,6 +136,7 @@ column 2  Arizona National Parks
             &lt;/ul&gt;
         &lt;/td&gt;                        
         &lt;td&gt;
+            &lt;p&gt;Arizona National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
                 &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
@@ -259,13 +145,100 @@ column 2  Arizona National Parks
         &lt;/td&gt;
     &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
+                </div>
+
+                <h3>Page structure laid out as a table</h3>
+                <p>This is an outdated method for page layout. Do not code pages this way. If updating an old page, add <code>role="presentation"</code>.</p>
+
+                <div class="example">
+                    <table role="presentation">
+                        <tr id="heading">
+                            <td colspan="6">
+                                <h1 align="center">Header</h1>
+                            </td>                        
+                        </tr>
+                        <tr id="nav">
+                            <td width="200" align="center"><a href="#">Home</a></td>
+                            <td width="200" align="center"><a href="#">About</a></td>
+                            <td width="200" align="center"><a href="#">Services</a></td>
+                            <td width="200" align="center"><a href="#">Contact</a></td>
+                            <td width="300">
+                                <form>
+                                    <label>Search
+                                        <input type="search" name="q" placeholder="Search">
+                                    </label>
+                                </form>
+                            </td>
+                            <td width="100"><button>Go!</button></td>
+                        </tr>
+                        <tr id="spacer" height="10">
+                            <td colspan="6"></td>
+                        </tr>
+                        <tr id="tmain">
+                            <td id="content" colspan="4">
+                                While this layout table passes success criterion 1.3.1 because it's not read as a table, it's still not ideally accessible and parts of it may still fail other criteria.
+                            </td>
+                            <td id="aside" colspan="2" valign="top">
+                                <h2>Latest Posts</h2>
+                            </td>
+                        </tr>
+                        <tr id="spacer2" height="10">
+                            <td colspan="6"></td>
+                        </tr>
+                        <tr id="footer">
+                            <td colspan="6">
+                                <p>&copy; Copyright 1996 by Oldtimey Dev. All rights reserved.</p>
+                            </td>
+                        </tr>
+                    </table>
+                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
+    &lt;tr id="heading"&gt;
+        &lt;td colspan="6"&gt;
+            &lt;h1 align="center"&gt;Header&lt;/h1&gt;
+        &lt;/td&gt;                        
+    &lt;/tr&gt;
+    &lt;tr id="nav"&gt;
+        &lt;td width="200" align"center"&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/td&gt;
+        &lt;td width"200" align"center"&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/td&gt;
+        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/td&gt;
+        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/td&gt;
+        &lt;td width="300"&gt;
+            &lt;form width="300"&gt;
+                &lt;label&gt;Search
+                    &lt;input type="search" name="q" placeholder="Search"&gt;
+                &lt;/label&gt;
+            &lt;/form&gt;
+        &lt;/td&gt;
+        &lt;td width="100"&gt;&lt;button&gt;Go!&lt;/button&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr id="spacer" height="10"&gt;
+        &lt;td colspan="6"&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr id="tmain"&gt;
+        &lt;td id="content" colspan="4"&gt;
+            While this layout table passes success criterion 1.3.1 because it&#39;s not read as a table, it&#39;s still not ideally accessible and parts of it may still fail other criteria.
+        &lt;/td&gt;
+        &lt;td id="aside" colspan="2" valign="top"&gt;
+            &lt;h2&gt;Latest Posts&lt;/h2&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr id="spacer2" height="10"&gt;
+        &lt;td colspan="6"&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr id="footer"&gt;
+        &lt;td colspan="6"&gt;
+            &lt;p&gt;&amp;copy; Copyright 1996 by Oldtimey Dev. All rights reserved.&lt;/p&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the content uses rows and columns for positioning alone.</p>
+                <p>Confirm that the content uses rows and columns for positioning alone. Use this when the native <code>&lt;table&gt;</code> is exposed as a data table.</p>
             </div>
         </div>
 
@@ -273,7 +246,7 @@ column 2  Arizona National Parks
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on table headers to explain what related cells contain. A false header can give unrelated content a misleading label.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> An unexpected data table can interrupt screen reader navigation and make visual placement seem like a meaningful relationship.</li>
                 </ul>
             </div>
         </div>
@@ -283,7 +256,8 @@ column 2  Arizona National Parks
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F46">F46: Failure of Success Criterion 1.3.1 due to using th elements, caption elements, or non-empty summary attributes in layout tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G140">G140: Separating information and structure from presentation to enable different presentations</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/practices/hiding-semantics/">Hiding Semantics with the presentation Role</a></li>
                 </ul>
             </div>
         </div>
