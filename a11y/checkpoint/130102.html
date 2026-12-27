@@ -2,7 +2,7 @@
 layout: default
 current: "130102"
 criterion: "1301"
-last-modified: December 25, 2026
+last-modified: December 26, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -17,7 +17,8 @@ last-modified: December 25, 2026
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Each data cell in a complex table must be programmatically associated with all header cells that define its meaning.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Header cells in an ARIA table must use <code>columnheader</code> or <code>rowheader</code>, according to whether they label a column or a row.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visible caption that identifies a data table must be programmatically associated with that table.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Layout-only tables must not expose data-table relationships that do not exist in the content.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Layout-only tables must not expose data-table relationships that don't exist in the content.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Data tables should use native HTML elements for needed table structure (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code> <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;colgroup&gt;</code>, and <code>&lt;col&gt;</code>).
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Complex tables should be broken down into separate simple tables.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Tables should use the <code>&lt;caption&gt;</code> element to programmatically associate a visual label with the data table.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When the top-left corner of a table is an empty <code>&lt;td&gt;</code>, mark the column headers with <code>scope="col"</code>.</li>
@@ -27,14 +28,16 @@ last-modified: December 25, 2026
         <div class="block">
             <h2>Overview</h2>
             <p>Data tables are tables that require row or column headers to understand each cell's contents. If a table isn't marked up correctly, assistive technology reads it as regular paragraph structure, stripping it of its meaning.</p>
+
             <p>Layout tables are programmatic tables used solely for placement of content. If they're read by assistive technology as tables, the reading order will often not make sense.</p>
-            <p>Be sure to include any changes that occur to data in tables.</p>
+
+            <p>Be sure to test any changes that occur to data in tables.</p>
         </div>
 
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Test 1 (Data tables): Is there a data table on the page?</h3>
+            <h3 id="test1">Test 1 (Data tables and captions): Is there a data table on the page?</h3>
             <ul role="tree" aria-labelledby="test1">
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the data table identified programmatically as a table?</span>
                     <ul role="group">
@@ -42,18 +45,28 @@ last-modified: December 25, 2026
                             <ul role="group">
                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the caption marked up as a table header?</span>
                                     <ul role="group">
-                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</span></li>
+                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010210"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010210"].name }}</a>.</span></li>
                                         <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the caption programmatically associated with the table?</span>
                                             <ul role="group">
                                                 <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010210"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010210"].name }}</a>.</span></li>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                                                    <ul role="group">
+                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010211"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010211"].name }}</a>.</span></li>
+                                                    </ul>
+                                                </li>
                                             </ul>
                                         </li>
                                     </ul>
                                 </li>
                                 <li role="treeitem" class="pass"><span><strong>No</strong>. This test passes.</span></li>
                             </ul>
-                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010201"].name }}</a>.</span></li>
+                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                            <ul role="group">
+                                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010201"].name }}</a>.</span></li>
+                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010202"].name }}</a>.</span></li>
+                            </ul>
+                        </li>
                     </ul>
                 </li>
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
@@ -63,58 +76,53 @@ last-modified: December 25, 2026
             <ul role="tree" aria-labelledby="test2">
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the header cells identified programmatically?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the table have both row and column headers?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headers correctly associated with their corresponding data cells?</span>
                             <ul role="group">
-                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Do the headers have a <code>scope</code> attribute (if native HTML is used)?</span>
+                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table have multi-level or grouped headers?</span>
                                     <ul role="group">
-                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the <code>scope</code> attribute have the correct value?</span>
+                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</span></li></span>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does a nested table cause the broken header relationship?</span>
                                             <ul role="group">
-                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a> or <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</span></li>
-                                            </ul>
-                                        </li>
-                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table have more than one set of either row or column headers?</span>
-                                            <ul role="group">
-                                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headers associated with the data cells using <code>headers</code> and <code>id</code> attributes?</span>
+                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010208"].name }}</a>.</span></li></span>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
                                                     <ul role="group">
-                                                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the header and data associations correct?</span>
-                                                            <ul role="group">
-                                                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</span></li>
-                                                            </ul>
-                                                        </li>
+                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</span></li>
                                                         <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</span></li>
                                                     </ul>
                                                 </li>
-                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</span></li>
                                             </ul>
                                         </li>
                                     </ul>
                                 </li>
-                                <li role="treeitem" class="pass"><span><strong>No</strong>. This test passes.</span></li>
                             </ul>
                         </li>
-                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010202"].name }}</a>.</span></li>
+                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                            <ul role="group">
+                                <li role="treeitem" class="fail"><span><strong>Yes</strong>.  See <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</span></li>
+                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</span></li>
+                            </ul>
+                        </li>
                     </ul>
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
             </ul>
 
             <h3 id="test3">Test 3 (Layout tables): Is there a layout table on the page?</h3>
             <ul role="tree" aria-labelledby="test3">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the table have <code>role="presentation"</code>?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the layout table exposed as a data table?</span>
                     <ul role="group">
-                        <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>; Does the table include header elements or attributes?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the table structured with native HTML?</span>
                             <ul role="group">
                                 <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010212"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010212"].name }}</a>.</span></li>
-                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table include table ARIA roles?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table use CSS table display properties?</span>
                                     <ul role="group">
                                         <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010213"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010213"].name }}</a>.</span></li>
-                                        <li role="treeitem" class="pass"><span><strong>No</strong>. This test passes.</span></li>
+                                        <li role="treeitem"><span><strong>No</strong>.</span></li>
                                     </ul>
                                 </li>
                             </ul>
                         </li>
+                        <li role="treeitem" class="pass"><span><strong>No</strong>. This test passes.</span></li>
                     </ul>
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
             </ul>
@@ -158,26 +166,26 @@ last-modified: December 25, 2026
             <h3>Screen Reader Testing</h3>
             <h4>NVDA</h4>
             <ol>
-                <li>Cycle through the tables using the <strong>T</strong> key.</li>
-                <li>Use the up and down arrow keys to navigate through the cells of the table, or use <strong>Control+Alt+</strong> up, down, left, and right arrow keys.</li>
+                <li>Cycle through the tables using the <kbd>T</kbd> key.</li>
+                <li>Use the <kbd>Up Arrow</kbd> and <kbd>Down Arrow</kbd> keys or use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
                 <li>Verify that header context is read with the data cells.</li>
             </ol>
 
             <h4>JAWS</h4>
             <ol>
-                <li>Cycle through the tables using the <strong>T</strong> key.</li>
-                <li>Use <strong>Control+Alt+</strong> up, down, left, and right arrow keys to navigate the table.</li>
-                <li>Use <strong>Control+Alt+5</strong> (on the numeric keypad) to read the row and/or column headers for the current cell.</li>
+                <li>Cycle through the tables using the <kbd>T</kbd> key.</li>
+                <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
+                <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>5</kbd> (on the numeric keypad) to read the row and/or column headers for the current cell.</li>
                 <li>Verify that header context is read with the data cells.</li>
             </ol>
 
             <h4>VoiceOver</h4>
             <ol>
-                <li>Use <strong>VO+</strong> up, down, left, and right arrow keys to navigate the table.</li>
-                <li>Use <strong>VO+C</strong> to read the column header for the current cell.</li>
+                <li>Use <kbd>VO</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
+                <li>Use <kbd>VO</kbd>+<kbd>C</kbd> to read the column header for the current cell.</li>
                 <li>Verify that header context is read with the data cells.</li>
             </ol>
-            <p>Note: VoiceOver does not read row headers, though it will identify the row number.</p>
+            <p>Note: VoiceOver doesn't read row headers, but it will identify the row number.</p>
 
             <h2>Mobile App Test Procedure</h2>
             <ol>
@@ -213,8 +221,8 @@ last-modified: December 25, 2026
 
             <h3>Screen Reader</h3>
             <ol>
-                <li>Press <strong>T</strong> to navigate through tables in the document.</li>
-                <li>Use <strong>Ctrl+Alt+Up</strong>, <strong>Down</strong>, <strong>Right</strong>, or <strong>Left Arrow</strong> keys to navigate inside the table and away from table headers.</li>
+                <li>Press <kbd>T</kbd> to navigate through tables in the document.</li>
+                <li>Use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate inside the table and away from table headers.</li>
                 <li>Verify that table headers are announced along with the content of the data cells.</li>
             </ol>
         </div>
@@ -233,7 +241,13 @@ last-modified: December 25, 2026
                         <li><a href="https://chrispederick.com/work/web-developer/">Web Developer</a></li>
                     </ul>
                 </li>
-                <li>Screen reader</li>
+                <li>Screen reader
+                    <ul>
+                        <li>Windows: NVDA, JAWS, Narrator</li>
+                        <li>macOS and iOS: VoiceOver</li>
+                        <li>Android: TalkBack</li>
+                    </ul>
+                </li>
                 <li>PDF:
                     <ul>
                         <li><a href="https://pac.pdf-accessibility.org">PAC PDF Accessibility Checker</a></li>
