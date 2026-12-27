@@ -4,7 +4,7 @@ current: "13010217"
 criterion: "1301"
 checkpoint: "130102"
 css: table
-last-modified: December 22, 2026
+last-modified: December 26, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -25,12 +25,18 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Layout Table with <code>role="table"</code></h3>
-                <p>Using ARIA table roles causes assistive technology to read the layout as a table.</p>
+                <h3>Native HTML table used solely for layout</h3>
+                <p>Using semantic table elements causes assistive technology to read the layout as a data table.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <div role="table" class="divTable">
-                        <div role="row" class="divTableRow">
-                            <div role="cell" class="divTableCell" style="vertical-align: top; border: 0;">
+                    <table>
+                        <tr>
+                            <td>
                                 <p>Alaska National Parks</p>
                                 <ul>
                                     <li>Denali National Park</li>
@@ -42,21 +48,23 @@ last-modified: December 22, 2026
                                     <li>Lake Clark National Park</li>
                                     <li>Wrangell-St. Elias National Park</li>
                                 </ul>
-                            </div>
-                            <div role="cell" class="divTableCell" style="vertical-align: top; border: 0;">
+                            </td>
+                            <td>
                                 <p>Arizona National Parks</p>
                                 <ul>
                                     <li>Grand Canyon National Park</li>
                                     <li>Petrified Forest National Park</li>
                                     <li>Saguaro National Park</li>
                                 </ul>
-                            </div>
-                        </div>
-                    </div>
+                            </td>
+                        </tr>
+                    </table>
+
                     <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;div <strong>role="table"</strong> class="divTable"&gt;
-    &lt;div <strong>role="row"</strong> class="divTableRow"&gt;
-        &lt;div <strong>role="cell"</strong> class="divTableCell"&gt;
+
+                    <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;td&gt;
             &lt;p&gt;Alaska National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Denali National Park&lt;/li&gt;
@@ -64,16 +72,16 @@ last-modified: December 22, 2026
                 ...
             &lt;/ul&gt;
         &lt;/td&gt;                        
-        &lt;td <strong>role="cell"</strong> class="divTableCell"&gt;
+        &lt;td&gt;
             &lt;p&gt;Arizona National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
                 &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
                 ...
             &lt;/ul&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
                 </div>
             </div>
         </div>
@@ -81,11 +89,18 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Layout Table with <code>role="presentation"</code></h3>
+                <h3>Native HTML layout table with <code>role="presentation"</code></h3>
+                <p>This example retains the native HTML table elements, but uses <code>role="presetnation"</code> to suppress the native roles.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <div role="presentation" class="divTable">
-                        <div class="divTableRow">
-                            <div class="divTableCell" style="vertical-align: top; border: 0;">
+                    <table role="presentation">
+                        <tr>
+                            <td style="vertical-align: top; border: 0;">
                                 <p>Alaska National Parks</p>
                                 <ul>
                                     <li>Denali National Park</li>
@@ -97,21 +112,22 @@ last-modified: December 22, 2026
                                     <li>Lake Clark National Park</li>
                                     <li>Wrangell-St. Elias National Park</li>
                                 </ul>
-                            </div>
-                            <div class="divTableCell" style="vertical-align: top; border: 0;">
+                            </td>
+                            <td style="vertical-align: top; border: 0;">
                                 <p>Arizona National Parks</p>
                                 <ul>
                                     <li>Grand Canyon National Park</li>
                                     <li>Petrified Forest National Park</li>
                                     <li>Saguaro National Park</li>
                                 </ul>
-                            </div>
-                        </div>
-                    </div>
+                            </td>
+                        </tr>
+                    </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
-                    <pre><code>&lt;div <strong>role="presentation"</strong> class="divTable"&gt;
-    &lt;div class="divTableRow"&gt;
-        &lt;div class="divTableCell"&gt;
+
+                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
+    &lt;tr&gt;
+        &lt;td&gt;
             &lt;p&gt;Alaska National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Denali National Park&lt;/li&gt;
@@ -119,20 +135,21 @@ last-modified: December 22, 2026
                 ...
             &lt;/ul&gt;
         &lt;/td&gt;                        
-        &lt;td class="divTableCell"&gt;
+        &lt;td&gt;
             &lt;p&gt;Arizona National Parks&lt;/p&gt;
             &lt;ul&gt;
                 &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
                 &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
                 ...
             &lt;/ul&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>Layout table</h3>
+                <h3>Page structure laid out as a table</h3>
                 <p>This is an outdated method for page layout. Do not code pages this way. If updating an old page, add <code>role="presentation"</code>.</p>
+
                 <div class="example">
                     <table role="presentation">
                         <tr id="heading">
@@ -221,7 +238,7 @@ last-modified: December 22, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the content uses rows and columns for positioning alone. Use this when the native <code>&lt;table&gt;</code> is exposed as a data table and the more specific markup cases don't explain the exposure.</p>
+                <p>Confirm that the content uses rows and columns for positioning alone. Use this when the native <code>&lt;table&gt;</code> is exposed as a data table.</p>
             </div>
         </div>
 
