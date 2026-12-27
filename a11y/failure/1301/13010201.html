@@ -10,7 +10,7 @@ last-modified: December 27, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
         	<div>
-                <p>Native HTML table markup exposes the table, its rows and cells, and any applicable row or column headers.</p>
+                <p>The table, its rows and cells, and any applicable row or column headers are programmatically identifiable or available in text. Native HTML table markup is the preferred technique.</p>
             </div>
         </div>
 
@@ -26,20 +26,14 @@ last-modified: December 27, 2026
         	<div>
                 <p>Mark up the data as a table. Preserve the row and column relationships shown visually.</p>
                 <ul>
-                    <li>Use <code>&lt;table&gt;</code> for the table.</li>
-                    <li>Use <code>&lt;tr&gt;</code> for each row.</li>
-                    <li>Use <code>&lt;th&gt;</code> for header cells.</li>
-                    <li>Use <code>&lt;td&gt;</code> for data cells.</li>
+                    <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"><code>&lt;table&gt;</code></a> for the table.</li>
+                    <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tr"><code>&lt;tr&gt;</code></a> for each row.</li>
+                    <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th"><code>&lt;th&gt;</code></a> for header cells.</li>
+                    <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td"><code>&lt;td&gt;</code></a> for data cells.</li>
+                    <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption"><code>&lt;caption&gt;</code></a> to provide a caption or title.</li>
                 </ul>
 
-                <p>For more complex structures:</p>
-                <ul>
-                    <li>Use <code>&lt;thead&gt;</code> to group header rows.</li>
-                    <li>Use <code>&lt;tfoot&gt;</code> to group footer rows.</li>
-                    <li>Use <code>&lt;tbody&gt;</code> to group data rows.</li>
-                    <li>Use <code>&lt;caption&gt;</code> to provide a caption or title.</li>
-                    <li>Use <code>&lt;colgroup&gt;</code> and <code>&lt;col&gt;</code> to format groups of columns.</li>
-                </ul>
+                <p>For tables with multiple header levels or merged cells, see the <a href="https://www.w3.org/WAI/tutorials/tables/">W3C Tables Tutorial</a>.</p>
             </div>
         </div>
 
@@ -47,7 +41,7 @@ last-modified: December 27, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Data table without table markup</h3>
-                <p>This data is visually formatted as a table, but the structure is not communicated to assistive technology users. The data is read linearly, and the relationships between the data and headers is missing.</p>
+                <p>This data is visually formatted as a table, but the structure is not communicated to assistive technology users. <code>&lt;pre&gt;</code> preserves only visual formatting, so the visually implied relationships between cells and headers are lost.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -59,7 +53,7 @@ last-modified: December 27, 2026
 Denali National Park                 Denali - North America's highest peak
 Great Smoky Mountains National Park  Clingmans Dome</pre>
                     
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;pre&gt;Park                                 Top Feature
 Denali National Park                 Denali - North America's highest peak
@@ -72,13 +66,13 @@ Great Smoky Mountains National Park  Clingmans Dome&lt;/pre&gt;</code></pre>
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Native HTML</h3>
-                <p>This is the same table properly marked up as a data table.</p>
+                <p>This is the same table marked up as a data table with native HTML.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
-                            <li>"table with 3 rows and 2 columns, caption U.S. National Parks</li>
+                            <li>"table with 3 rows and 2 columns, caption U.S. National Parks"</li>
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
                             <li>"row 2 Park column 1 Denali National Park"</li>
@@ -105,7 +99,7 @@ Great Smoky Mountains National Park  Clingmans Dome&lt;/pre&gt;</code></pre>
                             <td>Clingmans Dome</td>
                         </tr>
                     </table>
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
@@ -129,7 +123,7 @@ Great Smoky Mountains National Park  Clingmans Dome&lt;/pre&gt;</code></pre>
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>This failure applies when tabular data is not marked up semantically to be exposed as a table to assistive technology. Before filing, identify which structural information is missing and confirm it in the markup and accessibility tree.</p>
+                <p>Confirm the content is tabular data: values organized in rows and columns, where each value's relationship to its row or column header matters for understanding. A visual grid of unrelated items (such as cards) isn't tabular data. Then check the markup and accessibility tree for the missing structure, and check whether the relationships are conveyed another way, such as in adjacent text. File the finding when they aren't.</p>
 
                 <h3>Alternate filings</h3>
 
@@ -145,7 +139,6 @@ Great Smoky Mountains National Park  Clingmans Dome&lt;/pre&gt;</code></pre>
             <div>
                 <ul>
                     <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on table structure to navigate by row and column, interpret values in context, and compare data.</li>
-                    <li><strong>Cognitive Impairment:</strong> Users with memory, attention, or learning disabilities who use read-aloud tools benefit from a predictable structure to find information more easily.</li>
                 </ul>
             </div>
         </div>
@@ -156,20 +149,12 @@ Great Smoky Mountains National Park  Clingmans Dome&lt;/pre&gt;</code></pre>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H51">H51: Using table markup to present tabular information</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H39">H39: Using caption elements to associate data table captions with data tables</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F34">F34: Failure of Success Criteria 1.3.1 and 1.3.2 due to using white space characters to format tables in plain text content</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F48">F48: Failure of Success Criterion 1.3.1 due to using the pre element to markup tabular information</a></li>
-                    <li><a href="https://www.w3schools.com/html/html_tables.asp">W3 Schools: HTML tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/">W3C: Tables Tutorial</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics">MDN: HTML table basics</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility">MDN: HTML table accessibility</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table">MDN: &lt;table&gt; HTML table element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tr">MDN: &lt;tr&gt; HTML table row element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th">MDN: &lt;th&gt; HTML table header element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td">MDN: &lt;td&gt; HTML table data cell element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/thead">MDN: &lt;thead&gt; HTML table head element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tbody">MDN: &lt;tbody&gt; HTML table body element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/tfoot">MDN: &lt;tfoot&gt; HTML table foot element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/colgroup">MDN: &lt;colgroup&gt; HTML table column group element</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/col">MDN: &lt;col&gt; HTML table column element</a></li>
                 </ul>
             </div>
         </div>
