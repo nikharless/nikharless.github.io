@@ -23,7 +23,7 @@ last-modified: December 27, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Change the affected <code>&lt;td&gt;</code> to <code>&lt;th&gt;</code> and verify that it's associated with the data cells it labels.</p>
+                <p>Mark visible header cells as headers. In a simple table, change the <code>&lt;td&gt;</code> to <code>&lt;th&gt;</code>. If the table has more than one row or column of headers, add <code>scope</code> to the <code>&lt;th&gt;</code> elements, or associate cells using <code>headers</code> and <code>id</code>. Cells with <code>role="columnheader"</code> or <code>role="rowheader"</code> are also exposed as headers.</p>
             </div>
         </div>
 
@@ -41,7 +41,7 @@ last-modified: December 27, 2026
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
                             <li>"row 2 column 1 Denali National Park"</li>
-                            <li>"column 2  Denali - North America's highest peak"</li>
+                            <li>"column 2 Denali - North America's highest peak"</li>
                             <li>"row 3 column 1 Great Smoky Mountains National Park"</li>
                             <li>"column 2 Clingmans Dome"</li>
                         </ul>
@@ -92,6 +92,7 @@ last-modified: December 27, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>Native HTML data table with column header cells</h3>
+                <p><code>&lt;th&gt;</code> in the first row identifies column headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -147,6 +148,7 @@ last-modified: December 27, 2026
                 </div>
 
                 <h3>Native HTML data table with row headers</h3>
+                <p><code>&lt;th&gt;</code> in the first column identifies row headers. <code>scope</code> isn't needed because each table has a single row or column of headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -203,12 +205,13 @@ last-modified: December 27, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm which data cells the visible header labels and check how the header is exposed in the accessibility tree. Use this failure when the visually conveyed header relationship in a native HTML table is neither programmatically determinable nor available in equivalent text.</p>
+                <p>For each data table, check whether the visible headers are programmatically determinable through <code>&lt;th&gt;</code>, <code>scope</code>, <code>headers</code> and <code>id</code>, or ARIA header roles. File the finding when none of these applies to a visible header.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
-                    <li>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</li>
+                    <li>If the tabular data is missing table markup entirely, see <a href="{{ site.data[page.criterion][page.criterion]["13010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010201"].name }}</a>.</li>
                     <li>If the table is marked up using ARIA, see <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</li>
+                    <li>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -228,6 +231,9 @@ last-modified: December 27, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H51">H51: Using table markup to present tabular information</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/">W3C: Tables Tutorial</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th">MDN: &lt;th&gt; HTML table header element</a></li>
                 </ul>
             </div>
