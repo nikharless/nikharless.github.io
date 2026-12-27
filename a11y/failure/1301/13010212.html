@@ -3,111 +3,159 @@ layout: default
 current: "13010212"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: December 22, 2026
+last-modified: December 26, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Content used to lay out the page is exposed according to its purpose, without a false row or column header relationship.</div>
+        	<div>
+                <p>Content used to lay out the page is exposed according to its purpose, without a false row or column header relationship.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>The layout marks content as a table header even though it does not identify a row or column of data. A screen reader may announce it as header context for unrelated content.</div>
+        	<div>
+                <p>The layout marks content as a table header even though it doesn't identify a row or column of data. A screen reader may announce it as header context for unrelated content.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Replace the <code>&lt;th&gt;</code> with <code>&lt;td&gt;</code>. If the content is a page or section heading, mark it up as a heading inside the cell.</div>
+        	<div>
+                <p>Replace the <code>&lt;th&gt;</code> with <code>&lt;td&gt;</code>. If the content is a page or section heading, mark it up as a heading inside the cell.</p>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Native HTML layout table with header cells</h3>
+                <p>This table is used for layout only, but it contains header cells.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
+                <div class="example">
+                    <table>
+                        <tr>
+                            <th>Alaska National Parks</th>
+                            <th>Arizona National Parks</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Denali National Park</li>
+                                    <li>Gates of the Arctic National Park</li>
+                                    <li>Glacier Bay National Park</li>
+                                    <li>Katmai National Park</li>
+                                    <li>Kenai Fjords National Park</li>
+                                    <li>Kobuk Valley National park</li>
+                                    <li>Lake Clark National Park</li>
+                                    <li>Wrangell-St. Elias National Park</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Grand Canyon National Park</li>
+                                    <li>Petrified Forest National Park</li>
+                                    <li>Saguaro National Park</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                    <p><a href="https://ourparks.org/">Source</a></p>
+
+                    <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Alaska National Parks&lt;/th&gt;
+        &lt;th&gt;Arizona National Parks&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Denali National Park&lt;/li&gt;
+                &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/td&gt;                        
+        &lt;td&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
+                &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+            </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Layout table</h3>
-                <p>This is an outdated method for page layout. Do not code pages this way. If updating an old page, add <code>role="presentation"</code>.</p>
+                <h3>Native HTML layout table</h3>
+                <p>This table is used for layout only.</p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159: ""</li>
+                </ul>
+
                 <div class="example">
-                    <table role="presentation">
-                        <tr id="heading">
-                            <td colspan="6">
-                                <h1 align="center">Header</h1>
-                            </td>                        
+                    <table>
+                        <tr>
+                            <td>Alaska National Parks</td>
+                            <td>Arizona National Parks</td>
                         </tr>
-                        <tr id="nav">
-                            <td width="200" align="center"><a href="#">Home</a></td>
-                            <td width="200" align="center"><a href="#">About</a></td>
-                            <td width="200" align="center"><a href="#">Services</a></td>
-                            <td width="200" align="center"><a href="#">Contact</a></td>
-                            <td width="300">
-                                <form>
-                                    <label>Search
-                                        <input type="search" name="q" placeholder="Search">
-                                    </label>
-                                </form>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Denali National Park</li>
+                                    <li>Gates of the Arctic National Park</li>
+                                    <li>Glacier Bay National Park</li>
+                                    <li>Katmai National Park</li>
+                                    <li>Kenai Fjords National Park</li>
+                                    <li>Kobuk Valley National park</li>
+                                    <li>Lake Clark National Park</li>
+                                    <li>Wrangell-St. Elias National Park</li>
+                                </ul>
                             </td>
-                            <td width="100"><button>Go!</button></td>
-                        </tr>
-                        <tr id="spacer" height="10">
-                            <td colspan="6"></td>
-                        </tr>
-                        <tr id="tmain">
-                            <td id="content" colspan="4">
-                                While this layout table passes success criterion 1.3.1 because it's not read as a table, it's still not ideally accessible and parts of it may still fail other criteria.
-                            </td>
-                            <td id="aside" colspan="2" valign="top">
-                                <h2>Latest Posts</h2>
-                            </td>
-                        </tr>
-                        <tr id="spacer2" height="10">
-                            <td colspan="6"></td>
-                        </tr>
-                        <tr id="footer">
-                            <td colspan="6">
-                                <p>&copy; Copyright 1996 by Oldtimey Dev. All rights reserved.</p>
+                            <td>
+                                <ul>
+                                    <li>Grand Canyon National Park</li>
+                                    <li>Petrified Forest National Park</li>
+                                    <li>Saguaro National Park</li>
+                                </ul>
                             </td>
                         </tr>
                     </table>
-                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
-    &lt;tr id="heading"&gt;
-        &lt;td colspan="6"&gt;
-            &lt;h1 align="center"&gt;Header&lt;/h1&gt;
+                    <p><a href="https://ourparks.org/">Source</a></p>
+
+                    <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Alaska National Parks&lt;/td&gt;
+        &lt;td&gt;Arizona National Parks&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Denali National Park&lt;/li&gt;
+                &lt;li&gt;Gates of the Arctic National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
         &lt;/td&gt;                        
-    &lt;/tr&gt;
-    &lt;tr id="nav"&gt;
-        &lt;td width="200" align"center"&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/td&gt;
-        &lt;td width"200" align"center"&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="300"&gt;
-            &lt;form width="300"&gt;
-                &lt;label&gt;Search
-                    &lt;input type="search" name="q" placeholder="Search"&gt;
-                &lt;/label&gt;
-            &lt;/form&gt;
-        &lt;/td&gt;
-        &lt;td width="100"&gt;&lt;button&gt;Go!&lt;/button&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="spacer" height="10"&gt;
-        &lt;td colspan="6"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="tmain"&gt;
-        &lt;td id="content" colspan="4"&gt;
-            While this layout table passes success criterion 1.3.1 because it&#39;s not read as a table, it&#39;s still not ideally accessible and parts of it may still fail other criteria.
-        &lt;/td&gt;
-        &lt;td id="aside" colspan="2" valign="top"&gt;
-            &lt;h2&gt;Latest Posts&lt;/h2&gt;
-        &lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="spacer2" height="10"&gt;
-        &lt;td colspan="6"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="footer"&gt;
-        &lt;td colspan="6"&gt;
-            &lt;p&gt;&amp;copy; Copyright 1996 by Oldtimey Dev. All rights reserved.&lt;/p&gt;
+        &lt;td&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Grand Canyon National Park&lt;/li&gt;
+                &lt;li&gt;Petrified Forest National Park&lt;/li&gt;
+                ...
+            &lt;/ul&gt;
         &lt;/td&gt;
     &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
-                </div>
             </div>
         </div>
 
