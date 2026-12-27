@@ -31,27 +31,27 @@ last-modified: December 26, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Data table without header markup</h3>
+                <h3>Native HTML data table without header markup</h3>
                 <p>The headers in this table are marked up as data cells. This prevents assistive technology from associating the headers with the data.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
                         <ul>
-                            <li>"table with 3 rows and 2 columns, caption U.S. National Parks"</li>
+                            <li>"table with 3 rows and 2 columns, caption U.S. National Parks - Missing Headers"</li>
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
-                            <li>"row 2  column 1  Denali National Park"</li>
+                            <li>"row 2 column 1 Denali National Park"</li>
                             <li>"column 2  Denali - North America's highest peak"</li>
-                            <li>"row 3  column 1  Great Smoky Mountains National Park"</li>
-                            <li>"column 2  Clingmans Dome"</li>
+                            <li>"row 3 column 1 Great Smoky Mountains National Park"</li>
+                            <li>"column 2 Clingmans Dome"</li>
                         </ul>
                     </li>
                 </ul>
 
                 <div class="example">
                     <table>
-                        <caption>U.S. National Parks</caption>
+                        <caption>U.S. National Parks - Missing Headers</caption>
                         <tr>
                             <td><b>Park</b></td>
                             <td><b>Top Feature</b></td>
@@ -67,7 +67,7 @@ last-modified: December 26, 2026
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
+    &lt;caption&gt;U.S. National Parks - Missing Headers&lt;/caption&gt;
     &lt;tr&gt;
         &lt;!-- start unmarked headers --&gt;
         <strong>&lt;td&gt;&lt;b&gt;Park&lt;/b&gt;&lt;/td&gt;
@@ -90,13 +90,13 @@ last-modified: December 26, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
-                <h3>Data table with column header cells</h3>
+                <h3>Native HTML data table with column header cells</h3>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
                         <ul>
-                            <li>"table with 3 rows and 2 columns U.S. National Parks"</li>
+                            <li>"table with 3 rows and 2 columns U.S. National Parks - Column Headers"</li>
                             <li>"row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
                             <li>"row 2 Park column 1 Denali National Park"</li>
@@ -109,7 +109,7 @@ last-modified: December 26, 2026
 
                 <div class="example">
                     <table>
-                        <caption>U.S. National Parks</caption>
+                        <caption>U.S. National Parks - Column Headers</caption>
                         <tr>
                             <th>Park</th>
                             <th>Top Feature</th>
@@ -125,7 +125,7 @@ last-modified: December 26, 2026
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
+    &lt;caption&gt;U.S. National Parks - Column Headers&lt;/caption&gt;
     &lt;tr&gt;
         &lt;!-- start column headers --&gt;
         <strong>&lt;th&gt;Park&lt;/th&gt;
@@ -143,13 +143,13 @@ last-modified: December 26, 2026
 &lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>Data table with row headers</h3>
+                <h3>Native HTML data table with row headers</h3>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
                         <ul>
-                            <li>"U.S. National Parks table with 2 rows and 3 columns, row 1 column 1 Park"</li>
+                            <li>"U.S. National Parks - Row Headers table with 2 rows and 3 columns, row 1 column 1 Park"</li>
                             <li>"column 2 Denali National Park"</li>
                             <li>"column 3 Great Smoky Mountains National Park"</li>
                             <li>"row 2 column 1 Top Feature"</li>
@@ -161,7 +161,7 @@ last-modified: December 26, 2026
 
                 <div class="example">
                     <table>
-                        <caption>U.S. National Parks</caption>
+                        <caption>U.S. National Parks - Row Headers</caption>
                         <tr>
                             <th>Park</th>
                             <td>Denali National Park</td>
@@ -177,7 +177,7 @@ last-modified: December 26, 2026
                     <p><a href="https://ourparks.org/">Source</a></p>
 
                     <pre><code>&lt;table&gt;
-    &lt;caption&gt;U.S. National Parks&lt;/caption&gt;
+    &lt;caption&gt;U.S. National Parks - Row Headers&lt;/caption&gt;
     &lt;tr&gt;
         &lt;!-- start row header --&gt;
         <strong>&lt;th&gt;Park&lt;/th&gt;</strong>
@@ -202,8 +202,11 @@ last-modified: December 26, 2026
             <div>
                 <p>Confirm which data cells the visible header labels and check how the header is exposed in the accessibility tree. Use this failure when the visually conveyed header relationship is neither programmatically determinable nor available in equivalent text.</p>
 
-                <p>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</p>
-                <p>
+                <h3>Alternate filings</h3>
+                <ul>
+                    <li>If the cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</li>
+                    <li>If the table is marked up using ARIA, see <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</li>
+                </ul>
             </div>
         </div>
 
@@ -222,8 +225,7 @@ last-modified: December 26, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H63">H63: Using the scope attribute to associate header cells and data cells in data tables</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th">MDN: &lt;th&gt; HTML table header element</a></li>
                 </ul>
             </div>
         </div>
