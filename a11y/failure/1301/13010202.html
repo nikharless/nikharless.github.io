@@ -24,7 +24,7 @@ last-modified: December 27, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Correct the ARIA hierarchy.</p>
+                <p>Use a native HTML <code>&lt;table&gt;</code> where possible. If you must use ARIA, correct the role hierarchy:</p>
                 <ul>
                     <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/table_role"><code>role="table"</code></a> on the container.</li>
                     <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/row_role"><code>role="row"</code></a> on each row.</li>
@@ -33,15 +33,15 @@ last-modified: December 27, 2026
                     <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role"><code>role="cell"</code></a> on each data cell.</li>
                     <li>Use <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowgroup_role"><code>role="rowgroup"</code></a> to group related rows.</li>
                 </ul>
-                <p>Ensure each cell belongs to its row and each row belongs to the table, directly or through a rowgroup.</p>
+                <p>Ensure each cell belongs to its row and each row belongs to the table, directly or through a rowgroup. Use <code>aria-label</code> or <code>aria-labelledby</code> to provide an accessible name for the table.</p>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Data table without table markup</h3>
-                <p>This data is visually formatted as a table, but the structure is not communicated to assistive technology users. The data is read linearly, and the relationships between the data and headers is missing.</p>
+                <h3>ARIA table missing row roles</h3>
+                <p>This table is marked up using ARIA roles, but the row roles are missing.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -49,34 +49,34 @@ last-modified: December 27, 2026
                 </ul>
 
                 <div class="example">
-                    <div class="divTable">
+                    <div role="table" class="divTable">
                         <div class="divTableRow">
-                            <div class="divTableHead">Park</div>
-                            <div class="divTableHead">Top Feature</div>
+                            <div role="columnheader" class="divTableHead">Park</div>
+                            <div role="columnheader" class="divTableHead">Top Feature</div>
                         </div>
                         <div class="divTableRow">
-                            <div class="divTableCell">Denali National Park</div>
-                            <div class="divTableCell">Denali - North America's highest peak</div>
+                            <div role="cell" class="divTableCell">Denali National Park</div>
+                            <div role="cell" class="divTableCell">Denali - North America's highest peak</div>
                         </div>
                         <div class="divTableRow">
-                            <div class="divTableCell">Great Smoky Mountains National Park</div>
-                            <div class="divTableCell">Clingmans Dome</div>
+                            <div role="cell" class="divTableCell">Great Smoky Mountains National Park</div>
+                            <div role="cell" class="divTableCell">Clingmans Dome</div>
                         </div>
                     </div>
                     <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
-                    <pre><code>&lt;div class="divTable"&gt;
+                    <pre><code>&lt;div role="table" class="divTable"&gt;
     &lt;div class="divTableRow"&gt;
-        &lt;div class="divTableHead"&gt;Park&lt;/div&gt;
-        &lt;div class="divTableHead"&gt;Top Feature&lt;/div&gt;
+        &lt;div role="columnheader" class="divTableHead"&gt;Park&lt;/div&gt;
+        &lt;div role="columnheader" class="divTableHead"&gt;Top Feature&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="divTableRow"&gt;
-        &lt;div class="divTableCell"&gt;Denali National Park&lt;/div&gt;
-        &lt;div class="divTableCell"&gt;Denali - North America's highest peak&lt;/div&gt;
+        &lt;div role="cell" class="divTableCell"&gt;Denali National Park&lt;/div&gt;
+        &lt;div role="cell" class="divTableCell"&gt;Denali - North America's highest peak&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class="divTableRow"&gt;
-        &lt;div class="divTableCell"&gt;Great Smoky Mountains National Park&lt;/div&gt;
-        &lt;div class="divTableCell"&gt;Clingmans Dome&lt;/div&gt;
+        &lt;div role="cell" class="divTableCell"&gt;Great Smoky Mountains National Park&lt;/div&gt;
+        &lt;div role="cell" class="divTableCell"&gt;Clingmans Dome&lt;/div&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
                 </div>
@@ -87,7 +87,7 @@ last-modified: December 27, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>ARIA roles</h3>
-                <p>This example uses ARIA roles to enable screen readers to interpret the data as a table.</p>
+                <p>Native <code>&lt;table&gt;</code> is preferred. This example uses ARIA roles to enable screen readers to interpret the data as a table.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -121,7 +121,7 @@ last-modified: December 27, 2026
                     </div>
                     <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
-                    <pre><code>&lt;div role="table" aria-label="National Parks"&gt;
+                    <pre><code>&lt;div role="table" aria-label="U.S. National Parks"&gt;
     &lt;div role="row"&gt;
         &lt;span role="columnheader"&gt;Park&lt;/span&gt;
         &lt;span role="columnheader"&gt;Top Feature&lt;/span&gt;
@@ -142,10 +142,11 @@ last-modified: December 27, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>This failure applies when tabular data is structured using generic containers such as divs and changing to native HTML markup is unreasonable. Before filing, identify which structural information is missing and confirm it in the markup and accessibility tree.</p>
+                <p>This failure applies when a table uses ARIA table roles but omits a required role or nests the roles incorrectly, so part of the structure isn't exposed. Check that the container has <code>role="table"</code>, each row has <code>role="row"</code> and sits inside the table (or a rowgroup), and each cell sits inside a row and has columnheader, rowheader, or cell. Confirm in the accessibility tree.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
+                    <li>If the tabular data is missing table markup entirely, see <a href="{{ site.data[page.criterion][page.criterion]["13010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010201"].name }}</a>.</li>
                     <li>If the ARIA table structure is intact and the defect is limited to header roles or associations, see <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</li>
                 </ul>
             </div>
@@ -165,7 +166,11 @@ last-modified: December 27, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3: ARIA Table Pattern</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3C APG: ARIA Table Pattern</a></li>
+                    <li><a href="https://www.w3.org/WAI/standards-guidelines/act/rules/bc4a75/proposed/">W3C: ARIA required owned elements</a></li>
+                    <li><a href="https://www.w3.org/WAI/standards-guidelines/act/rules/ff89c9/proposed/">W3C: ARIA required context role</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/aria-required-children">Deque: Certain ARIA roles must contain particular children</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/aria-required-parent">Deque: Certain ARIA roles must be contained by particular parents</a></li>
                 </ul>
             </div>
         </div>
