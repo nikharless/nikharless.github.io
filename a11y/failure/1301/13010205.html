@@ -23,15 +23,15 @@ last-modified: December 27, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Correct the <code>&lt;th&gt;</code> association. Set <code>scope="row"</code> or <code>scope="col"</code> where the header’s direction needs to be specified, and verify that it applies to the intended cells.</p>
+                <p>Make sure each header cell applies to the cells it labels. Use <code>scope="col"</code> on headers for a column and <code>scope="row"</code> on headers for a row. For tables with irregular or multi-level headers, associate cells with <code>headers</code> and <code>id</code> instead.</p>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Table with incorrect column and row headers</h3>
-                <p>The column headers in this table are incorrectly marked as row headers, and the row headers are incorrectly marked as column headers.</p>
+                <p>The column headers in this table are incorrectly marked as row headers, and the row headers are incorrectly marked as column headers. Because the scopes are swapped, the screen reader announces the park names as column headers, and data cells such as "Alaska" are read without any header ("State" is never announced).</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -51,7 +51,8 @@ last-modified: December 27, 2026
                 </ul>
 
                 <div class="example">
-                    <table aria-label="U.S. National Parks - Failing Example">
+                    <table>
+                        <caption>U.S. National Parks - Failing Example</caption>
                         <tr>
                             <th scope="row">Park</th>
                             <th scope="row">State</th>
@@ -106,19 +107,16 @@ last-modified: December 27, 2026
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
-                            <li>"U.S. National Parks - Passing Example table with 3 rows and 4 columns U.S. National Parks - Passing Example"</li>
-                            <li>"row 1 column 1"</li>
-                            <li>"column 2 Park"</li>
-                            <li>"column 3 State"</li>
-                            <li>"column 4 Top Feature"</li>
-                            <li>"Denali National Park row 2 column 1 1."</li>
-                            <li>"Park column 2 Denali National Park"</li>
-                            <li>"State column 3 Alaska"</li>
-                            <li>"Top Feature column 4 Denali - North America's highest peak"</li>
-                            <li>"Great Smoky Mountains National Park row 3 column 1 2."</li>
-                            <li>"Park column 2 Great Smoky Mountains National Park"</li>
-                            <li>"State column 3 North Carolina"</li>
-                            <li>"Top Feature column 4 Clingmans Dome"</li>
+                            <li>"U.S. National Parks - Passing Example table with 3 rows and 3 columns U.S. National Parks - Passing Example"</li>
+                            <li>"row 1 column 1 Park"</li>
+                            <li>"column 2 State"</li>
+                            <li>"column 3 Top Feature"</li>
+                            <li>"Park row 2 column 1 Denali National Park"</li>
+                            <li>"State column 2 Alaska"</li>
+                            <li>"Top Feature column 3 Denali - North America's highest peak"</li>
+                            <li>"Park row 3 column 1 Great Smoky Mountains National Park"</li>
+                            <li>"State column 2 North Carolina"</li>
+                            <li>"Top Feature column 3 Clingmans Dome"</li>
                         </ul>
                     </li>
                 </ul>
@@ -127,19 +125,16 @@ last-modified: December 27, 2026
                     <table>
                         <caption>U.S. National Parks - Passing Example</caption>
                         <tr>
-                            <td></td>
                             <th scope="col">Park</th>
                             <th scope="col">State</th>
                             <th scope="col">Top Feature</th>
                         </tr>
                         <tr>
-                            <td>1.</td>
                             <th scope="row">Denali National Park</th>
                             <td>Alaska</td>
                             <td>Denali - North America's highest peak</td>
                         </tr>
                         <tr>
-                            <td>2.</td>
                             <th scope="row">Great Smoky Mountains National Park</th>
                             <td>North Carolina</td>
                             <td>Clingmans Dome</td>
@@ -150,7 +145,6 @@ last-modified: December 27, 2026
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;/td&gt;
         &lt;!-- start correct column headers --&gt;
         &lt;th <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
         &lt;th <strong>scope="col"</strong>&gt;State&lt;/th&gt;
@@ -158,7 +152,6 @@ last-modified: December 27, 2026
         &lt;!-- end correct column headers --&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;1.&lt;/td&gt;
         &lt;!-- start correct row header --&gt;
         &lt;th <strong>scope="row"</strong>&gt;Denali National Park&lt;/th&gt;
         &lt;!-- end correct row header --&gt;
@@ -166,7 +159,6 @@ last-modified: December 27, 2026
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;2.&lt;/td&gt;
         &lt;!-- start correct row header --&gt;
         &lt;th <strong>scope="row"</strong>&gt;Great Smoky Mountains National Park&lt;/th&gt;
         &lt;!-- end correct row header --&gt;
@@ -181,7 +173,13 @@ last-modified: December 27, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm the specific mismatch. Identify a data cell and check which headers actually apply. In a simple table, <code>&lt;th&gt;</code> placement can establish the correct association without <code>scope</code>.</p>
+                <p>Pick several data cells, including at least one from each row and column, and compare the headers the screen reader announces (or the accessibility tree reports) with the headers shown visually. File the finding when a data cell's announced headers are missing or differ from the visible ones. In a table with a single header row or column, <code>&lt;th&gt;</code> placement alone can establish the association, and <code>scope</code> isn't needed.</p>
+
+                <h3>Alternate filings</h3>
+                <ul>
+                    <li>If a native HTML table is missing headers, see <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</li>
+                    <li>If a header in an ARIA table is exposed with the wrong role (for example, rowheader where columnheader is needed), see <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</li>
+                </ul>
             </div>
         </div>
 
@@ -201,7 +199,9 @@ last-modified: December 27, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H63">H63: Using the scope attribute to associate header cells and data cells in data tables</a></li>
-                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableCellElement/scope">MDN: HTMLTableCellElement: scope property</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/two-headers/">W3C WAI: Tables with Two Headers</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th#scope">MDN: <code>&lt;th&gt;</code> HTML table header element sttribute: scope</a></li>
                 </ul>
             </div>
         </div>
