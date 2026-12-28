@@ -43,15 +43,30 @@ last-modified: December 28, 2026
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
                             <li>"High Temperatures - 2023 - Failing Example table with 9 rows and 4 columns, caption High Temperatures - 2023 - Failing Example"</li>
-                            <li>"out of caption row 1 Alaska Arizona column 1"</li>
+                            <li>"out of caption January June October row 1 Alaska Arizona column 1 Location"</li>
                             <li>"Alaska Arizona column 2 January"</li>
                             <li>"Alaska Arizona column 3 June"</li>
                             <li>"Alaska Arizona column 4 October"</li>
                             <li>"row 2 Arizona column 1 through 4 Alaska"</li>
                             <li>"row 3 Alaska Arizona column 1 Anchorage"</li>
-                            <li>"January Alaska Arizona column 2 50"</li>
-                            <li>"June Alaska Arizona column 3 85"</li>
-                            <li>"October Alaska Arizona column 4 64"</li>
+                            <li>"Alaska Arizona column 2 50"</li>
+                            <li>"Alaska Arizona column 3 85"</li>
+                            <li>"Alaska Arizona column 4 64"</li>
+                            <li>etc.</li>
+                        </ul>
+                    </li>
+                    <li>VoiceOver 11 / Safari 16 (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>):
+                        <ul>
+                            <li>"High Temperatures - 2023 - Failing Example, table 4 columns, 9 rows"</li>
+                            <li>"Location, column 1"</li>
+                            <li>"January, column 2"</li>
+                            <li>"June, column 3"</li>
+                            <li>"October, column 4"</li>
+                            <li>"row 2 Fairbanks spans 4 columns Alaska, column 1"</li>
+                            <li>"row 3 Anchorage, column 1"</li>
+                            <li>"January 50, column 2"</li>
+                            <li>"June 86, column 3"</li>
+                            <li>"October 64, column 4"</li>
                             <li>etc.</li>
                         </ul>
                     </li>
@@ -136,23 +151,19 @@ last-modified: December 28, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
+                    <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"Cats - Failing Example table with 8 rows and 3 columns caption Cats - Failing Example"</li>
-                            <li>"out of caption row 1 column 1"</li>
-                            <li>"Phillip column 2 Freddie"</li>
-                            <li>"Myrtle column 3 Joaquin"</li>
-                            <li>"row 2 column 1 Sex"</li>
-                            <li>"Freddie Phillip column 2 Female"</li>
-                            <li>"Joaquin Myrtle column 3 Male"</li>
-                            <li>"row 3 column 1 Color"</li>
-                            <li>"Freddie Phillip column 2 Tortoiseshell"</li>
-                            <li>"Joaquin Myrtle column 3 White with gray cap and saddle"</li>
-                            <li>"row 4 column 1 Weight"</li>
-                            <li>"Freddie Phillip column 2 12 lbs"</li>
-                            <li>"Joaquin Myrtle column 3 18 lbs"</li>
+                            <li><kbd>T</kbd>: "Cats - Failing Example table with 8 rows and 3 columns, caption Cats - Failing Example"</li>
+                            <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Phillip column 2 Freddie"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 2 Female"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Color row 3 Tortoiseshell"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Weight row 4 12 lbs"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin Myrtle column 3 18 lbs"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li></ul>
                         </ul>
                     </li>
+                    <li>VoiceOver 11 / Safari 16: reads correct associations</li>
                 </ul>
 
                 <div class="example">
@@ -256,64 +267,74 @@ last-modified: December 28, 2026
                         </ul>
                     </li>
                 </ul>
-
+                <pre>VoiceOver
+High Temperatures - 2023 - Passing Example, table 4 columns, 9 rows
+Location, column 1
+January, column 2
+June, column 3
+October, column 4
+<strong>row 2 Fairbanks Location spans 4 columns Alaska, column 1</strong>
+row 3 Anchorage, column 1
+Anchorage and January 50, column 2
+June 85, column 3
+October 64, column 4</pre>
                 <div class="example">
                     <table>
                         <caption>High Temperatures — 2023 - Passing Example</caption>
                         <thead>
                             <tr>
-                              <th id="location" scope="col">Location</th>
-                              <th id="jan" scope="col">January</th>
-                              <th id="jun" scope="col">June</th>
-                              <th id="oct" scope="col">October</th>
+                              <th scope="col">Location</th>
+                              <th scope="col">January</th>
+                              <th scope="col">June</th>
+                              <th scope="col">October</th>
                             </tr>
                         </thead>
 
                         <tbody>
                             <tr>
-                              <th id="ak" scope="rowgroup" colspan="4">Alaska</th>
+                              <th scope="rowgroup" colspan="4">Alaska</th>
                             </tr>
                             <tr>
-                              <th id="anch" scope="row" headers="ak">Anchorage</th>
-                              <td headers="ak anch jan">50</td>
-                              <td headers="ak anch jun">85</td>
-                              <td headers="ak anch oct">64</td>
+                              <th scope="row">Anchorage</th>
+                              <td>50</td>
+                              <td>85</td>
+                              <td>64</td>
                             </tr>
                             <tr>
-                              <th id="fair" scope="row" headers="ak">Fairbanks</th>
-                              <td headers="ak fair jan">52</td>
-                              <td headers="ak fair jun">96</td>
-                              <td headers="ak fair oct">72</td>
+                              <th scope="row">Fairbanks</th>
+                              <td>52</td>
+                              <td>96</td>
+                              <td>72</td>
                             </tr>
                             <tr>
-                              <th id="june" scope="row" headers="ak">Juneau</th>
-                              <td headers="ak june jan">60</td>
-                              <td headers="ak june jun">86</td>
-                              <td headers="ak june oct">61</td>
+                              <th scope="row">Juneau</th>
+                              <td>60</td>
+                              <td>86</td>
+                              <td>61</td>
                             </tr>
                         </tbody>
 
                         <tbody>
                             <tr>
-                              <th id="az" scope="rowgroup" colspan="4">Arizona</th>
+                              <th scope="rowgroup" colspan="4">Arizona</th>
                             </tr>
                             <tr>
-                              <th id="flag" scope="row">Flagstaff</th>
-                              <td headers="az flag jan">66</td>
-                              <td headers="az flag jun">96</td>
-                              <td headers="az flag oct">85</td>
+                              <th scope="row">Flagstaff</th>
+                              <td>66</td>
+                              <td>96</td>
+                              <td>85</td>
                             </tr>
                             <tr>
-                              <th id="phoe" scope="row">Phoenix</th>
-                              <td headers="az phoe jan">88</td>
-                              <td headers="az phoe jun">122</td>
-                              <td headers="az phoe oct">107</td>
+                              <th scope="row">Phoenix</th>
+                              <td>88</td>
+                              <td>122</td>
+                              <td>107</td>
                             </tr>
                             <tr>
-                              <th id="tucs" scope="row">Tucson</th>
-                              <td headers="az tucs jan">87</td>
-                              <td headers="az tucs jun">117</td>
-                              <td headers="az tucs oct">102</td>
+                              <th scope="row">Tucson</th>
+                              <td>87</td>
+                              <td>117</td>
+                              <td>102</td>
                             </tr>
                         </tbody>
                     </table>
@@ -361,26 +382,16 @@ last-modified: December 28, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
+                    <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"Cats - Passing Example table with 4 rows and 5 columns, caption Cats - Passing Example"</li>
-                            <li>"out of caption, row 1 column 1"</li>
-                            <li>"column 2 Freddie"</li>
-                            <li>"column 3 Joaquin"</li>
-                            <li>"column 4 Phillip"</li>
-                            <li>"column 5 Myrtle"</li>
-                            <li>"row 2 column 1 Sex"</li>
-                            <li>"Freddie column 2 Female"</li>
-                            <li>"Joaquin column 3 Male"</li>
-                            <li>"Phillip column 4 Male"</li>
-                            <li>"Myrtle column 5 Female"</li>
-                            <li>"row 3 column 1 Color"</li>
-                            <li>"Freddie column 2 Tortoiseshell"</li>
-                            <li>"Joaquin column 3 White with gray cap and saddle"</li>
-                            <li>"Phillip column 4 Black with white spot on belly"</li>
-                            <li>"Myrtle column 5 Tortoiseshell"</li>
-                            <li>"row 4 column 1 Weight"</li>
-                            <li>etc.</li>
+                            <li><kbd>T</kbd>: "Cats - Passing Example table with 4 rows and 5 columns, caption Cats - Passing Example"</li>
+                            <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "column 2 Freddie"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 2 Female"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Color row 3 Tortoiseshell"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Weight row 4 12 lbs"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin column 3 18 lbs"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li></ul>
                         </ul>
                     </li>
                 </ul>
@@ -488,7 +499,7 @@ last-modified: December 28, 2026
                             <td>Harding Icefield Trail</td>
                         </tr>
                     </table>
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
