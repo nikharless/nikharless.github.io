@@ -23,12 +23,14 @@ last-modified: December 28, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Associate each affected data cell with all applicable headers. For explicit HTML associations:</p>
-                <ul>
-                    <li>Give each referenced <code>&lt;th&gt;</code> a document-wide unique <code>id</code>.</li>
-                    <li>List all applicable header IDs from the same table in the cell’s space-separated <code>headers</code> attribute.</li>
-                    <li>For grouped rows or columns, use <code>scope="rowgroup"</code> or <code>scope="colgroup"</code> where the table structure supports those associations.</li>
-                </ul>
+                <p>Use the simplest structure that conveys every applicable header.</p>
+                <ol>
+                    <li>Simplify the table. Split it into smaller tables, or restructure it so that each value has one row header and one column header.</li>
+                    <li>Use <code>scope</code> for header groups. Use <code>scope="col"</code> or <code>scope="row"</code> for ordinary headers and <code>scope="colgroup"</code> or <code>scope="rowgroup"</code> where a header covers a group of columns or rows.</li>
+                    <li>Use <code>id</code> and <code>headers</code>. Give each <code>&lt;th&gt;</code> a document-wide unique <code>id</code> and list every applicable <code>header</code> ID in each data cell's <code>headers</code> attribute.</li>
+                </ol>
+
+                <p>Support for options 2 and 3 varies between screen reader and browser combinations. Test with the combinations your audience uses, and if one reads the associations incorrectly, prefer a simpler structure.</p>
             </div>
         </div>
 
@@ -366,7 +368,7 @@ last-modified: December 28, 2026
                 </div>
 
                 <h3>Table with changing column headers</h3>
-                <p>This table restructures the data into a simple table.</em></p>
+                <p>This table restructures the data into a simple table.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -379,7 +381,7 @@ last-modified: December 28, 2026
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Color row 3 Tortoiseshell"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Weight row 4 12 lbs"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin column 3 18 lbs"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li></ul>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li>
                         </ul>
                     </li>
                 </ul>
@@ -438,10 +440,11 @@ last-modified: December 28, 2026
                 </div>
 
                 <h3>Table with column group and column headers</h3>
+                <p></p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (&#8595; - read next line): 
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
                             <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption U.S. National Parks - Passing Example"</li>
                             <li>"out of caption, row 1 through 2 column 1 Park"</li>
@@ -520,7 +523,7 @@ last-modified: December 28, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Identify an affected cell and compare its visually applicable headers with its programmatic associations. Confirm that at least one relationship is missing or incorrect and is unavailable in equivalent text.</p>
+                <p>Pick data cells from each header group and each point where the headers change, and compare the headers announced (or exposed in the accessibility tree) with the visible ones, including group headers. Test with the screen reader and browser combinations your project designates. File the finding when a cell's applicable headers are missing or wrong in an accessibility-supported combination, and the relationship isn't available in equivalent text.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
@@ -547,9 +550,10 @@ last-modified: December 28, 2026
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F90">F90: Failure of Success Criterion 1.3.1 for incorrectly associating table headers and content via the headers and id attributes</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H63">H63: Using the scope attribute to associate header cells and data cells in data tables</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
-                    <li><a href="https://www.w3.org/WAI/tutorials/tables/multi-level/">W3: Tables with Multi-Level Headers</a></li>
-                    <li><a href="https://www.w3.org/WAI/tutorials/tables/irregular/">W3: Tables with Irregular Headers</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/multi-level/">W3C WAI: Tables with Multi-Level Headers</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/irregular/">W3C WAI: Tables with Irregular Headers</a></li>
                     <li><a href="https://www.powermapper.com/tests/screen-readers/tables/table-td-headers/">PowerMapper: Data table with td headers attribute Screen reader compatibility</a></li>
                 </ul>
             </div>
