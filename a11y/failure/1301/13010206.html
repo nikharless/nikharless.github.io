@@ -3,7 +3,7 @@ layout: default
 current: "13010206"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: December 26, 2026
+last-modified: December 27, 2026
 css: table
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
@@ -24,7 +24,7 @@ css: table
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Correct the affected cell’s role to <code>columnheader</code> for a column header or <code>rowheader</code> for a row header. Verify that the corrected role is exposed in the accessibility tree.</p>
+                <p>Correct the affected cell’s role to <code>columnheader</code> for a column header or <code>rowheader</code> for a row header. Verify that the corrected role is exposed in the accessibility tree (for example, in the browser's accessibility inspector).</p>
             </div>
         </div>
 
@@ -32,7 +32,7 @@ css: table
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Table with incorrect column headers</h3>
-                <p>The column headers in this table are incorrectly marked as row headers.</p>
+                <p>The column headers in this table are incorrectly marked as row headers. Because both header cells are exposed as row headers, the screen reader treats "Top Feature" as the label for the "Park" cell, and the data cells are announced without any column header.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -91,7 +91,7 @@ css: table
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Examples</h2>
             <div>
                 <h3>ARIA table with column headers</h3>
-                <p>The column headers in this table are exposed as columnheader.</p>
+                <p>The column headers in this table are exposed as <code>columnheader</code>.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -145,7 +145,7 @@ css: table
                 </div>
 
                 <h3>ARIA table with row headers</h3>
-                <p>The row headers in this table are exposed as rowheader.</p>
+                <p>The row headers in this table are exposed as <code>rowheader</code>.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -199,11 +199,13 @@ css: table
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm the specific mismatch. Compare the header’s visual function with its exposed role.</p>
+                <p>Compare each visible header with what it labels. A header above a column should be exposed as columnheader, and a header at the start of a row as rowheader. Check the accessibility tree, and move across and down the table with a screen reader to hear which headers each data cell receives. File the finding when a header is exposed with the opposite role, so data cells receive the wrong header or none.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
+                    <li>If the ARIA table is missing table roles, see <a href="{{ site.data[page.criterion][page.criterion]["13010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010202"].name }}</a>.</li>
                     <li>When a visible header in an ARIA table is exposed as an ordinary cell, see <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</li>
+                    <li>If the native HTML cell is already exposed as a header but applies to the wrong row or column, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</li>
                     <li>When the issue concerns associations with multi-level or grouped headers, see <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</li>
                 </ul>
             </div>
@@ -224,7 +226,7 @@ css: table
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
-                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3: ARIA Table Pattern</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3C APG: Table Pattern</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/columnheader_role">MDN: ARIA: columnheader role</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/rowheader_role">MDN: ARIA: rowheader role</a></li>
                 </ul>
