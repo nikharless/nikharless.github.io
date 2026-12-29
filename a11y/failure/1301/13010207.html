@@ -157,12 +157,13 @@ last-modified: December 28, 2026
                         <ul>
                             <li><kbd>T</kbd>: "Cats - Failing Example table with 8 rows and 3 columns, caption Cats - Failing Example"</li>
                             <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Phillip column 2 Freddie"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 2 Female"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 2 Sex"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Freddie Phillip column 2 Female"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Color row 3 Tortoiseshell"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Weight row 4 12 lbs"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin Myrtle column 3 18 lbs"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 5 Phillip"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 6 Male"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin Myrtle column 3 Female"</li>
                         </ul>
                     </li>
                     <li>VoiceOver 11 / Safari 16:
@@ -210,24 +211,18 @@ last-modified: December 28, 2026
                         </tr>
                         <tr>
                             <th id="sex2" headers="blank2">Sex</th>
-                            <!-- start incorrect headers -->
                             <td headers="fred sex2">Male</td>
                             <td headers="joaq sex2">Female</td>
-                            <!-- end incorrect headers -->
                         </tr>
                         <tr>
                             <th id="coat2" headers="blank2">Color</th>
-                            <!-- start incorrect headers -->
                             <td headers="fred coat2">Black with white spot on belly</td>
                             <td headers="joaq coat2">Tortoiseshell</td>
-                            <!-- end incorrect headers -->
                         </tr>
                         <tr>
                             <th id="wgt2" headers="blank2">Weight</th>
-                            <!-- start incorrect headers -->
                             <td headers="fred wgt2">14 lbs</td>
-                            <td headers="joaq wgt2">7 lbs</td>
-                            <!-- end incorrect headers -->
+                            <td headers="joaq wgt2">7 lbs</td>   
                         </tr>
                     </table>
 
@@ -251,17 +246,14 @@ last-modified: December 28, 2026
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;th id="sex2" headers="blank2"&gt;Sex&lt;/th&gt;
-        &lt;td headers="phil sex2"&gt;Male&lt;/td&gt;
-        &lt;td headers="myrt sex2"&gt;Female&lt;/td&gt;
+        &lt;!-- start incorrect headers --&gt;
+        &lt;td <strong>headers="fred sex2"</strong>&gt;Male&lt;/td&gt;
+        &lt;td <strong>headers="joaq sex2"</strong>&gt;Female&lt;/td&gt;
+        &lt;!-- end incorrect headers --&gt;
     &lt;/tr&gt;
     ...
 &lt;/table&gt;</code></pre>
                 </div>
-
-
-                
-
-                
             </div>
         </div>
 
@@ -390,21 +382,35 @@ last-modified: December 28, 2026
 &lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>Table with changing column headers</h3>
-                <p>This table restructures the data into a simple table.</p>
+                <h3>Table with correct <code>id</code> and <code>headers</code> associations</h3>
+                <p>This table has all the correct associations in the <code>id</code> and <code>headers</code>.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li><kbd>T</kbd>: "Cats - Passing Example table with 4 rows and 5 columns, caption Cats - Passing Example"</li>
+                            <li><kbd>T</kbd>: "Cats - Failing Example table with 8 rows and 3 columns, caption Cats - Failing Example"</li>
                             <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "column 2 Freddie"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 2 Female"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 2 Sex"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Freddie Phillip column 2 Female"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Color row 3 Tortoiseshell"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Weight row 4 12 lbs"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin column 3 18 lbs"</li>
-                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>: "Color row 3 White with gray cap and saddle"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 5 Phillip"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Sex row 6 Male"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin Myrtle column 3 Female"</li>
+                        </ul>
+                    </li>
+                    <li>VoiceOver 11 / Safari 16:
+                        <ul>
+                            <li>"Cats - Failing Example, table 3 columns, 8 rows"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "blank, column 1"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 2 Sex"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Freddie and Sex Female, column 2"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 3 Color Tortoiseshell"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 4 Weight 12 lbs"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 5 Phillip"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 6 Sex Male"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "Joaquin Female, column 3"</li>
                         </ul>
                     </li>
                 </ul>
@@ -413,50 +419,71 @@ last-modified: December 28, 2026
                     <table>
                         <caption>Cats - Passing Example</caption>
                         <tr>
-                            <td></td>
-                            <th>Freddie</th>
-                            <th>Joaquin</th>
-                            <th>Phillip</th>
-                            <th>Myrtle</th>
+                            <th id="blank"></th>
+                            <th id="fred" headers="blank">Freddie</th>
+                            <th id="joaq" headers="blank">Joaquin</th>
                         </tr>
                         <tr>
-                            <th>Sex</th>
-                            <td>Female</td>
-                            <td>Male</td>
-                            <td>Male</td>
-                            <td>Female</td>
+                            <th id="sex1" headers="blank">Sex</th>
+                            <td headers="fred sex1">Female</td>
+                            <td headers="joaq sex1">Male</td>
                         </tr>
                         <tr>
-                            <th>Color</th>
-                            <td>Tortoiseshell</td>
-                            <td>White with gray cap and saddle</td>
-                            <td>Black with white spot on belly</td>
-                            <td>Tortoiseshell</td>
+                            <th id="coat1" headers="blank">Color</th>
+                            <td headers="fred coat1">Tortoiseshell</td>
+                            <td headers="joaq coat1">White with gray cap and saddle</td>
                         </tr>
                         <tr>
-                            <th>Weight</th>
-                            <td>12 lbs</td>
-                            <td>18 lbs</td>
-                            <td>14 lbs</td>
-                            <td>7 lbs</td>
+                            <th id="wgt1" headers="blank">Weight</th>
+                            <td headers="fred wgt1">12 lbs</td>
+                            <td headers="joaq wgt1">18 lbs</td>
+                        </tr>
+                        <tr>
+                            <th id="blank2"></th>
+                            <th id="phil" headers="blank2">Phillip</th>
+                            <th id="myrt" headers="blank2">Myrtle</th>
+                        </tr>
+                        <tr>
+                            <th id="sex2" headers="blank2">Sex</th>
+                            <td headers="phil sex2">Male</td>
+                            <td headers="myrt sex2">Female</td>
+                        </tr>
+                        <tr>
+                            <th id="coat2" headers="blank2">Color</th>
+                            <td headers="phil coat2">Black with white spot on belly</td>
+                            <td headers="myrt coat2">Tortoiseshell</td>
+                        </tr>
+                        <tr>
+                            <th id="wgt2" headers="blank2">Weight</th>
+                            <td headers="phil wgt2">14 lbs</td>
+                            <td headers="myrt wgt2">7 lbs</td>
                         </tr>
                     </table>
 
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;Cats - Passing Example&lt;/caption&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;/td&gt;
-        &lt;th&gt;Freddie&lt;/th&gt;
-        &lt;th&gt;Joaquin&lt;/th&gt;
-        &lt;th&gt;Phillip&lt;/th&gt;
-        &lt;th&gt;Myrtle&lt;/th&gt;
+        &lt;th id="blank"&gt;&lt;/th&gt;
+        &lt;th id="fred" headers="blank"&gt;Freddie&lt;/th&gt;
+        &lt;th id="joaq" headers="blank"&gt;Joaquin&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;th&gt;Sex&lt;/th&gt;
-        &lt;td&gt;Female&lt;/td&gt;
-        &lt;td&gt;Male&lt;/td&gt;
-        &lt;td&gt;Male&lt;/td&gt;
-        &lt;td&gt;Female&lt;/td&gt;
+        &lt;th id="sex1" headers="blank"&gt;Sex&lt;/th&gt;
+        &lt;td headers="fred sex1"&gt;Female&lt;/td&gt;
+        &lt;td headers="joaq sex1"&gt;Male&lt;/td&gt;
+    &lt;/tr&gt;
+    ...
+    &lt;tr&gt;
+        &lt;th id="blank2"&gt;&lt;/th&gt;
+        &lt;th id="phil" headers="blank2"&gt;Phillip&lt;/th&gt;
+        &lt;th id="myrt" headers="blank2"&gt;Myrtle&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th id="sex2" headers="blank2"&gt;Sex&lt;/th&gt;
+        &lt;!-- start correct headers --&gt;
+        &lt;td <strong>headers="phil sex2"</strong>&gt;Male&lt;/td&gt;
+        &lt;td <strong>headers="myrt sex2"</strong>&gt;Female&lt;/td&gt;
+        &lt;!-- end correct headers --&gt;
     &lt;/tr&gt;
     ...
 &lt;/table&gt;</code></pre>
