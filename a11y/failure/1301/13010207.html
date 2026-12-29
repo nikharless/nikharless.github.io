@@ -147,9 +147,9 @@ last-modified: December 28, 2026
     ...
 &lt;/table&gt;</code></pre>
                 </div>
-
-                <h3>Table with changing column headers</h3>
-                <p>This table uses <code>id</code> and <code>headers</code>. However, screen readers may still fail to read the relationships correctly.</p>
+                
+                <h3>Table with incorrect <code>id</code> and <code>headers</code> associations</h3>
+                <p>This table uses <code>id</code> and <code>headers</code>, but the data cells in the bottom half still reference the headers from the top half (Freddie and Joaquin), as if the code had been copied and not updated. Phillip's and Myrtle's values are programmatically associated with the wrong column headers.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -198,18 +198,24 @@ last-modified: December 28, 2026
                         </tr>
                         <tr>
                             <th id="sex2" headers="blank2">Sex</th>
-                            <td headers="phil sex2">Male</td>
-                            <td headers="myrt sex2">Female</td>
+                            <!-- start incorrect headers -->
+                            <td headers="fred sex2">Male</td>
+                            <td headers="joaq sex2">Female</td>
+                            <!-- end incorrect headers -->
                         </tr>
                         <tr>
                             <th id="coat2" headers="blank2">Color</th>
-                            <td headers="phil coat2">Black with white spot on belly</td>
-                            <td headers="myrt coat2">Tortoiseshell</td>
+                            <!-- start incorrect headers -->
+                            <td headers="fred coat2">Black with white spot on belly</td>
+                            <td headers="joaq coat2">Tortoiseshell</td>
+                            <!-- end incorrect headers -->
                         </tr>
                         <tr>
                             <th id="wgt2" headers="blank2">Weight</th>
-                            <td headers="phil wgt2">14 lbs</td>
-                            <td headers="myrt wgt2">7 lbs</td>
+                            <!-- start incorrect headers -->
+                            <td headers="fred wgt2">14 lbs</td>
+                            <td headers="joaq wgt2">7 lbs</td>
+                            <!-- end incorrect headers -->
                         </tr>
                     </table>
 
@@ -239,6 +245,11 @@ last-modified: December 28, 2026
     ...
 &lt;/table&gt;</code></pre>
                 </div>
+
+
+                
+
+                
             </div>
         </div>
 
