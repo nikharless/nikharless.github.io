@@ -67,7 +67,7 @@ last-modified: December 28, 2026
                             <li>"row 2 Fairbanks spans 4 columns Alaska, column 1"</li>
                             <li>"row 3 Anchorage, column 1"</li>
                             <li>"January 50, column 2"</li>
-                            <li>"June 86, column 3"</li>
+                            <li>"June 85, column 3"</li>
                             <li>"October 64, column 4"</li>
                             <li>etc.</li>
                         </ul>
@@ -145,6 +145,85 @@ last-modified: December 28, 2026
         &lt;td&gt;64&lt;/td&gt;
     &lt;/tr&gt;
     ...
+&lt;/table&gt;</code></pre>
+                </div>
+
+                <h3>Table with multi-level headers</h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
+                        <ul>
+                            <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption U.S. National Parks - Passing Example"</li>
+                            <li>"out of caption, row 1 through 2 column 1 Park"</li>
+                            <li>"row 1 Weather column 2 through 4 Information"</li>
+                            <li>"row 2 Information column 1 Weather"</li>
+                            <li>"Information column 2 Top Feature"</li>
+                            <li>"Information column 3 Top Trail"</li>
+                            <li>"row 3 Park column 1 Denali National Park"</li>
+                            <li>"Information Weather column 2 Extremely unpredictable; be prepared for rapid changes."</li>
+                            <li>"Information Top Feature column 3 Denali - North America's highest peak"</li>
+                            <li>"Information Top Trail column 4 West Buttress"</li>
+                            <li>"row 4 Park column 1 Kenai Fjords National Park"</li>
+                            <li>"Information Weather column 2 Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable"</li>
+                            <li>"Information Top Feature column 3 Drive Exit Glacier Road"</li>
+                            <li>"Information Top Trail column 4 Harding Icefield Trail"</li>
+                            <li>etc.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <table>
+                        <caption>U.S. National Parks - Failing Example</caption>
+                        <tr>
+                            <th rowspan="2">Park</th>
+                            <th colspan="3">Information</th>
+                        </tr>
+                        <tr>
+                            <th>Weather</th>
+                            <th>Top Feature</th>
+                            <th>Top Trail</th>
+                        </tr>
+                        <tr>
+                            <th>Denali National Park</th>
+                            <td>Extremely unpredictable; be prepared for rapid changes.</td>
+                            <td>Denali - North America's highest peak</td>
+                            <td>West Buttress</td>
+                        </tr>
+                        <tr>
+                            <th>Kenai Fjords National Park</th>
+                            <td>Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable</td>
+                            <td>Drive Exit Glacier Road</td>
+                            <td>Harding Icefield Trail</td>
+                        </tr>
+                    </table>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
+
+                    <pre><code>&lt;table&gt;
+    &lt;caption&gt;U.S. National Parks - Failing Example&lt;/caption&gt;
+    &lt;tr&gt;
+        &lt;th rowspan="2"&gt;Park&lt;/th&gt;
+        &lt;th colspan="3"&gt;Information&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Weather&lt;/th&gt;
+        &lt;th&gt;Top Feature&lt;/th&gt;
+        &lt;th&gt;Top Trail&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Denali National Park&lt;/th&gt;
+        &lt;td&gt;Extremely unpredictable; be prepared for rapid changes.&lt;/td&gt;
+        &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
+        &lt;td&gt;West Buttress&lt;/td&gt;
+    &lt;/tr>
+    &lt;tr>
+        &lt;th&gt;Kenai Fjords National Park&lt;/th&gt;
+        &lt;td&gt;Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable&lt;/td&gt;
+        &lt;td&gt;Drive Exit Glacier Road&lt;/td&gt;
+        &lt;td&gt;Harding Icefield Trail&lt;/td&gt;
+    &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
 
@@ -265,22 +344,27 @@ last-modified: December 28, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
+                    <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li>"High Temperatures — 2023 - Passing Example table with 9 rows and 4 columns, caption High Temperatures — 2023 - Passing Example"</li>
-                            <li>"out of caption row 1 column 1 Location"</li>
-                            <li>"column 2 January"</li>
-                            <li>"column 3 June"</li>
-                            <li>"column 4 October"</li>
-                            <li>"row 2 Location column 1 through 4 Alaska"</li>
-                            <li>"row 3 Location column 1 Anchorage"</li>
-                            <li>"January column 2 50"</li>
-                            <li>"June column 3 85"</li>
-                            <li>"October column 4 64"</li>
-                            <li>etc.</li>
+                            <li><kbd>T</kbd>: "High Temperatures — 2023 - Passing Example table with 7 rows and 4 columns, caption High Temperatures — 2023 - Passing Example"</li>
+                            <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1 City"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "column 2 January"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Anchorage, Alaska row 2 50"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Fairbanks, Alaska row 3 52"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "June column 3 96"</li>
                         </ul>
                     </li>
-                    <li>Note: Even with correct markup, some screen readers may not read the correct associations in complex tables. For example, VoiceOver 11 / Safari 16 reads the "Alaska" cell as "row 2 Fairbanks Location spans 4 columns Alaska, column 1." A more robust solution would restructure the table so that it has one set of column headers (for example, adding a column on the left for states).</li>
+
+                    <li>VoiceOver 11 / Safari 16:
+                        <ul>
+                            <li>"High Temperatures - 2023 - Passing Example, table 4 columns, 7 rows"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "City"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "January, column 2"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 2 Anchorage, Alaska 50"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "row 3 Fairbanks, Alaska 52"</li>
+                            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "June 96, column 3"</li>
+                        </ul>                        
+                    </li>
                 </ul>
 
                 <div class="example">
@@ -367,6 +451,87 @@ last-modified: December 28, 2026
         &lt;/tr&gt;
     &lt;/tbody&gt;
     ...
+&lt;/table&gt;</code></pre>
+                </div>
+
+                <h3>Table with <code>scope</code></h3>
+                <p></p>
+
+                <p>How a screen reader reads it:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
+                        <ul>
+                            <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption U.S. National Parks - Passing Example"</li>
+                            <li>"out of caption, row 1 through 2 column 1 Park"</li>
+                            <li>"row 1 Weather column 2 through 4 Information"</li>
+                            <li>"row 2 Information column 1 Weather"</li>
+                            <li>"Information column 2 Top Feature"</li>
+                            <li>"Information column 3 Top Trail"</li>
+                            <li>"row 3 Park column 1 Denali National Park"</li>
+                            <li>"Information Weather column 2 Extremely unpredictable; be prepared for rapid changes."</li>
+                            <li>"Information Top Feature column 3 Denali - North America's highest peak"</li>
+                            <li>"Information Top Trail column 4 West Buttress"</li>
+                            <li>"row 4 Park column 1 Kenai Fjords National Park"</li>
+                            <li>"Information Weather column 2 Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable"</li>
+                            <li>"Information Top Feature column 3 Drive Exit Glacier Road"</li>
+                            <li>"Information Top Trail column 4 Harding Icefield Trail"</li>
+                            <li>etc.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <table>
+                        <caption>U.S. National Parks - Passing Example</caption>
+                        <col>
+                        <colgroup span="3"></colgroup>
+                        <tr>
+                            <th rowspan="2" scope="col">Park</th>
+                            <th colspan="3" scope="colgroup">Information</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Weather</th>
+                            <th scope="col">Top Feature</th>
+                            <th scope="col">Top Trail</th>
+                        </tr>
+                        <tr>
+                            <th scope="row">Denali National Park</th>
+                            <td>Extremely unpredictable; be prepared for rapid changes.</td>
+                            <td>Denali - North America's highest peak</td>
+                            <td>West Buttress</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Kenai Fjords National Park</th>
+                            <td>Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable</td>
+                            <td>Drive Exit Glacier Road</td>
+                            <td>Harding Icefield Trail</td>
+                        </tr>
+                    </table>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
+
+                    <pre><code>&lt;table&gt;
+    &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
+    &lt;tr&gt;
+        &lt;th rowspan="2" <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
+        &lt;th colspan="3" <strong>scope="colgroup"</strong>&gt;Information&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th <strong>scope="col"</strong>&gt;Weather&lt;/th&gt;
+        &lt;th <strong>scope="col"</strong>&gt;Top Feature&lt;/th&gt;
+        &lt;th <strong>scope="col"</strong>&gt;Top Trail&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Denali National Park&lt;/td&gt;
+        &lt;td&gt;Extremely unpredictable; be prepared for rapid changes.&lt;/td&gt;
+        &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
+        &lt;td&gt;West Buttress&lt;/td&gt;
+    &lt;/tr>
+    &lt;tr>
+        &lt;td&gt;Kenai Fjords National Park&lt;/td&gt;
+        &lt;td&gt;Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable&lt;/td&gt;
+        &lt;td&gt;Drive Exit Glacier Road&lt;/td&gt;
+        &lt;td&gt;Harding Icefield Trail&lt;/td&gt;
+    &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
 
@@ -474,85 +639,6 @@ last-modified: December 28, 2026
         &lt;!-- end correct headers --&gt;
     &lt;/tr&gt;
     ...
-&lt;/table&gt;</code></pre>
-                </div>
-
-                <h3>Table with column group and column headers</h3>
-                <p></p>
-
-                <p>How a screen reader reads it:</p>
-                <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
-                        <ul>
-                            <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption U.S. National Parks - Passing Example"</li>
-                            <li>"out of caption, row 1 through 2 column 1 Park"</li>
-                            <li>"row 1 Weather column 2 through 4 Information"</li>
-                            <li>"row 2 Information column 1 Weather"</li>
-                            <li>"Information column 2 Top Feature"</li>
-                            <li>"Information column 3 Top Trail"</li>
-                            <li>"row 3 Park column 1 Denali National Park"</li>
-                            <li>"Information Weather column 2 Extremely unpredictable; be prepared for rapid changes."</li>
-                            <li>"Information Top Feature column 3 Denali - North America's highest peak"</li>
-                            <li>"Information Top Trail column 4 West Buttress"</li>
-                            <li>"row 4 Park column 1 Kenai Fjords National Park"</li>
-                            <li>"Information Weather column 2 Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable"</li>
-                            <li>"Information Top Feature column 3 Drive Exit Glacier Road"</li>
-                            <li>"Information Top Trail column 4 Harding Icefield Trail"</li>
-                            <li>etc.</li>
-                        </ul>
-                    </li>
-                </ul>
-
-                <div class="example">
-                    <table>
-                        <caption>U.S. National Parks - Passing Example</caption>
-                        <tr>
-                            <th rowspan="2" scope="col">Park</th>
-                            <th colspan="3" scope="colgroup">Information</th>
-                        </tr>
-                        <tr>
-                            <th scope="col">Weather</th>
-                            <th scope="col">Top Feature</th>
-                            <th scope="col">Top Trail</th>
-                        </tr>
-                        <tr>
-                            <td>Denali National Park</td>
-                            <td>Extremely unpredictable; be prepared for rapid changes.</td>
-                            <td>Denali - North America's highest peak</td>
-                            <td>West Buttress</td>
-                        </tr>
-                        <tr>
-                            <td>Kenai Fjords National Park</td>
-                            <td>Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable</td>
-                            <td>Drive Exit Glacier Road</td>
-                            <td>Harding Icefield Trail</td>
-                        </tr>
-                    </table>
-                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
-
-                    <pre><code>&lt;table&gt;
-    &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
-    &lt;tr&gt;
-        &lt;th rowspan="2" <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
-        &lt;th colspan="3" <strong>scope="colgroup"</strong>&gt;Information&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;th <strong>scope="col"</strong>&gt;Weather&lt;/th&gt;
-        &lt;th <strong>scope="col"</strong>&gt;Top Feature&lt;/th&gt;
-        &lt;th <strong>scope="col"</strong>&gt;Top Trail&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;td&gt;Denali National Park&lt;/td&gt;
-        &lt;td&gt;Extremely unpredictable; be prepared for rapid changes.&lt;/td&gt;
-        &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
-        &lt;td&gt;West Buttress&lt;/td&gt;
-    &lt;/tr>
-    &lt;tr>
-        &lt;td&gt;Kenai Fjords National Park&lt;/td&gt;
-        &lt;td&gt;Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable&lt;/td&gt;
-        &lt;td&gt;Drive Exit Glacier Road&lt;/td&gt;
-        &lt;td&gt;Harding Icefield Trail&lt;/td&gt;
-    &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
             </div>
