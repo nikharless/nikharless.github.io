@@ -16,7 +16,7 @@ last-modified: December 29, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
-                <p>The page visually presents the data as one table, but assistive technology encounters part of it as a separate table. Screen reader users can't determine which headers in the outer table apply to the affected values.</p>
+                <p>The page visually presents the data as one table, but assistive technology encounters part of it as a separate table. Screen reader users can't determine which table's headers apply to the values in the other table.</p>
             </div>
         </div>
 
@@ -31,7 +31,7 @@ last-modified: December 29, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Nested tables</h3>
-                <p>In this table, the multi-level header row is in a nested table, so even though it has <code>scope="col"</code> it will not associate the data in the parent table with the headers.</p>
+                <p>In this table, the multi-level header row is in a nested table, so even though it has <code>scope="col"</code> it will not associate the data in the parent table with the headers. The outer table has a red border and the nested table has a black border.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -83,6 +83,7 @@ last-modified: December 29, 2026
                             <td>Harding Icefield Trail</td>
                         </tr>
                     </table>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;table style="background-color: #ffe9e4; border: solid red 2px;"&gt;
     &lt;caption&gt;U.S. National Parks - Failing Example&lt;/caption&gt;
@@ -101,7 +102,7 @@ last-modified: December 29, 2026
                 &lt;/tr&gt;
             &lt;/table&gt;</strong>
             &lt;!-- end nested table --&gt;
-        &lt;/th&gt;
+        &lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;th scope="row" style="width: 25%;"&gt;Denali National Park&lt;/th&gt;
@@ -119,13 +120,15 @@ last-modified: December 29, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Table with <code>scope</code> attributes</h3>
-                <p>This table has correct header associations.</p>
+                <p>This table replaces the nested table with a single table using <code>rowspan</code>, <code>colspan</code>, <code>&lt;colgroup&gt;</code>, and <code>scope="colgroup"</code>.</p>
+
+                <p>NVDA also announces "Weather" with the "Information" cell above it. That follows how NVDA interprets a column header under a spanning cell. The data cells are announced with both "Information" and the column header, which is the required association.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
-                            <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption    U.S. National Parks - Passing Example"</li>
+                            <li>"U.S. National Parks - Passing Example table with 4 rows and 4 columns, caption U.S. National Parks - Passing Example"</li>
                             <li>"out of caption, row 1 through 2 column 1 Park"</li>
                             <li>"row 1 Weather column 2 through 4 Information"</li>
                             <li>"row 2 Information column 1 Weather"</li>
@@ -205,10 +208,11 @@ last-modified: December 29, 2026
             <div>
                 <p>Pick an affected value and identify the row, column, or header that visually applies to it. Verify that this relationship is missing from the exposed table structure and from equivalent text. If the inner table is self-contained and its context is preserved, nesting alone is insufficient evidence for a finding.</p>
 
-                <p>File the finding when the visual layout conveys row, column, or header relationships that are neither programmatically determinable nor available in text. For example, values in an inner table may visually align under headers in the outer table without being associated with those headers.</p>
+                <p>File the finding when the visual layout conveys row, column, or header relationships that are neither programmatically determinable nor available in text. For example, values in one table may visually align under headers that sit in another table, without being associated with them.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
+                    <li>When the issue concerns associations with multi-level or grouped headers not related to nested tables, see <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</li>
                     <li>If the native HTML table has inaccurate header associations not related to nested tables, see <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</li>
                     <li>If a native HTML table is missing headers, see <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</li>
                     <li>If the tabular data is missing table markup entirely, see <a href="{{ site.data[page.criterion][page.criterion]["13010201"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010201"].name }}</a>.</li>
@@ -231,9 +235,8 @@ last-modified: December 29, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/multi-level/">W3C WAI: Tables with Multi-Level Headers</a></li>
                     <li><a href="https://dequeuniversity.com/checklists/web/tables">Deque: Tables checklist</a></li>
-                    <li><a href="https://www.w3.org/WAI/tutorials/tables/multi-level/">W3: Tables with Multi-Level Headers</a></li>
-                    <li><a href="https://allabouthtml.com/guide-to-tables-in-html5-creating-structured-data/">All About HTML: A Comprehensive Guide to Tables in HTML5</a></li>
                 </ul>
             </div>
         </div>
