@@ -27,7 +27,7 @@ last-modified: December 28, 2026
                 <ol>
                     <li>Simplify the table. Split it into smaller tables, or restructure it so that each value has one row header and one column header.</li>
                     <li>Use <code>scope</code> for header groups. Use <code>scope="col"</code> or <code>scope="row"</code> for ordinary headers and <code>scope="colgroup"</code> or <code>scope="rowgroup"</code> where a header covers a group of columns or rows.</li>
-                    <li>Use <code>id</code> and <code>headers</code>. Give each <code>&lt;th&gt;</code> a document-wide unique <code>id</code> and list every applicable <code>header</code> ID in each data cell's <code>headers</code> attribute.</li>
+                    <li>Use <code>id</code> and <code>headers</code>. Give each <code>&lt;th&gt;</code> a document-wide unique <code>id</code> and list every applicable header ID in each data cell's <code>headers</code> attribute.</li>
                 </ol>
 
                 <p>Support for options 2 and 3 varies between screen reader and browser combinations. Test with the combinations your audience uses, and if one reads the associations incorrectly, prefer a simpler structure.</p>
@@ -37,7 +37,7 @@ last-modified: December 28, 2026
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Examples</h2>
             <div>
-                <h3>Table with multiple levels of headers</h3>
+                <h3>Table with grouped rows</h3>
                 <p>This table has headers for month, state, and city, but assistive technology can't tell what headers should go with which data cells.</p>
 
                 <p>How a screen reader reads it:</p>
@@ -78,7 +78,7 @@ last-modified: December 28, 2026
                     <table>
                         <caption>High Temperatures - 2023 - Failing Example</caption>
                         <tr>
-                            <td>Location</td>
+                            <th>Location</th>
                             <th>January</th>
                             <th>June</th>
                             <th>October</th>
@@ -148,7 +148,7 @@ last-modified: December 28, 2026
 &lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>Table with multi-level headers</h3>
+                <h3>Table with a grouped column</h3>
                 <p>This example has three headers for each data cell. Some screen readers lose context and don't associate all relevant headers.</p>
 
                 <p>How a screen reader reads it:</p>
@@ -231,7 +231,7 @@ last-modified: December 28, 2026
                 </div>
 
                 <h3>Table with incorrect <code>id</code> and <code>headers</code> associations</h3>
-                <p>This table uses <code>id</code> and <code>headers</code>, but the data cells in the bottom half still reference the headers from the top half (Freddie and Joaquin), as if the code had been copied and not updated. Phillip's and Myrtle's values are programmatically associated with the wrong column headers.</p>
+                <p>This table uses <code>id</code> and <code>headers</code>, but the data cells in the bottom half still reference the headers from the top half (Freddie and Joaquin), as if the code had been copied and not updated. Phillip's and Myrtle's values are programmatically associated with the wrong column headers, so Myrtle's value is announced with Joaquin instead of Myrtle.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -349,7 +349,7 @@ last-modified: December 28, 2026
                 <ul>
                     <li>NVDA 2026 / Chrome 159: 
                         <ul>
-                            <li><kbd>T</kbd>: "High Temperatures — 2023 - Passing Example table with 7 rows and 4 columns, caption High Temperatures — 2023 - Passing Example"</li>
+                            <li><kbd>T</kbd>: "High Temperatures - 2023 - Passing Example table with 7 rows and 4 columns, caption High Temperatures - 2023 - Passing Example"</li>
                             <li><kbd>&#8595;</kbd>: "out of caption row 1 column 1 City"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8594;</kbd>: "column 2 January"</li>
                             <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8595;</kbd>: "Anchorage, Alaska row 2 50"</li>
@@ -372,7 +372,7 @@ last-modified: December 28, 2026
 
                 <div class="example">
                     <table>
-                        <caption>High Temperatures — 2023 - Passing Example</caption>
+                        <caption>High Temperatures - 2023 - Passing Example</caption>
                         <thead>
                             <tr>
                                 <th scope="col">City</th>
@@ -401,9 +401,6 @@ last-modified: December 28, 2026
                               <td>86</td>
                               <td>61</td>
                             </tr>
-                        </tbody>
-
-                        <tbody>
                             <tr>
                               <th scope="row">Flagstaff, Arizona</th>
                               <td>66</td>
@@ -458,7 +455,7 @@ last-modified: December 28, 2026
                 </div>
 
                 <h3>Table with <code>scope</code></h3>
-                <p>This table uses <code>&lt;colgroup&gt;</code> to define the columns and <code>scope</code> on each header cell.</p>
+                <p>This table uses <code>&lt;colgroup&gt;</code> to define the columns and <code>scope</code> on each header cell. <code>&lt;colgroup&gt;</code> defines the column group that <code>scope="colgroup"</code> applies to.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
@@ -518,6 +515,8 @@ last-modified: December 28, 2026
 
                     <pre><code>&lt;table&gt;
     &lt;caption&gt;U.S. National Parks - Passing Example&lt;/caption&gt;
+    &lt;col&gt;
+    &lt;colgroup span="3"&gt;&lt;/colgroup&gt;
     &lt;tr&gt;
         &lt;th rowspan="2" <strong>scope="col"</strong>&gt;Park&lt;/th&gt;
         &lt;th colspan="3" <strong>scope="colgroup"</strong>&gt;Information&lt;/th&gt;
@@ -528,13 +527,13 @@ last-modified: December 28, 2026
         &lt;th <strong>scope="col"</strong>&gt;Top Trail&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;Denali National Park&lt;/td&gt;
+        &lt;th scope="row"&gt;Denali National Park&lt;/th&gt;
         &lt;td&gt;Extremely unpredictable; be prepared for rapid changes.&lt;/td&gt;
         &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
         &lt;td&gt;West Buttress&lt;/td&gt;
     &lt;/tr>
     &lt;tr>
-        &lt;td&gt;Kenai Fjords National Park&lt;/td&gt;
+        &lt;th scope="row"&gt;Kenai Fjords National Park&lt;/th&gt;
         &lt;td&gt;Can have quickly changing and unpredictable weather; waterproof and layered clothing is advisable&lt;/td&gt;
         &lt;td&gt;Drive Exit Glacier Road&lt;/td&gt;
         &lt;td&gt;Harding Icefield Trail&lt;/td&gt;
