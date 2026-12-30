@@ -16,14 +16,14 @@ last-modified: December 30, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
-                <p>The layout presents text as the table’s caption, but the text is exposed separately from the table. When screen reader users navigate directly to the table, they do not receive its visible caption.</p>
+                <p>The layout presents text as the table’s caption, but the text is exposed separately from the table. When screen reader users navigate directly to the table, they don't receive its visible caption.</p>
             </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Move the existing caption text into a <code>&lt;caption&gt;</code> element as the first child of the <code>&lt;table&gt;</code>.</p>
+                <p>Put the visible caption text in a <code>&lt;caption&gt;</code> element as the first child of the <code>&lt;table&gt;</code>. If the caption has to sit outside the table (for example, in a <code>&lt;figcaption&gt;</code> or below the table), give it an <code>id</code> and reference it from the table with <code>aria-labelledby</code>.</p>
             </div>
         </div>
 
@@ -35,15 +35,15 @@ last-modified: December 30, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                    <li>NVDA 2026 / Chrome 159: <kbd>T</kbd>: "table with 3 rows and 2 columns, row 1 column 1 Park"</li>
                 </ul>
 
                 <div class="example">
                     <p><b>U.S. National Parks - Failing Example</b></p>
                     <table>
                         <tr>
-                            <td><b>Park</b></td>
-                            <td><b>Top Feature</b></td>
+                            <th>Park</b></th>
+                            <th>Top Feature</b></th>
                         </tr>
                         <tr>
                             <td>Denali National Park</td>
@@ -61,8 +61,8 @@ last-modified: December 30, 2026
 &lt;!-- end visible caption --&gt;
 &lt;table&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;b&gt;Park&lt;/b&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;b&gt;Top Feature&lt;/b&gt;&lt;/td&gt;
+        &lt;th&gt;Park&lt;/b&gt;&lt;/th&gt;
+        &lt;th&gt;Top Feature&lt;/b&gt;&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Denali National Park&lt;/td&gt;
@@ -85,7 +85,7 @@ last-modified: December 30, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "U.S. National Parks - Passing Caption table with 3 rows and 2 columns, caption U.S. National Parks - Passing Caption"</li>
+                    <li>NVDA 2026 / Chrome 159: <kbd>T</kbd>: "U.S. National Parks - Passing Caption table with 3 rows and 2 columns, caption U.S. National Parks - Passing Caption"</li>
                 </ul>
 
                 <div class="example">
@@ -122,46 +122,51 @@ last-modified: December 30, 2026
 &lt;/table&gt;</code></pre>
                 </div>
 
-                <h3>Table with associated caption</h3>
-                <p>This example uses <code>aria-labelledby</code> to associate a visible caption with the table.</p>
+                <h3>Table with <code>aria-labelledby</code></h3>
+                <p>This example uses <code>aria-labelledby</code> to associate a visible caption with the table. This option may be used when the caption can't be a <code>&lt;caption&gt;</code>.</p>
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "U.S. National Parks - Passing Associated Caption table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                    <li>NVDA 2026 / Chrome 159: <kbd>T</kbd>: "U.S. National Parks - Passing Associated Caption table with 3 rows and 2 columns, row 1 column 1 Park"</li>
                 </ul>
 
                 <div class="example">
-                    <table aria-labelledby="tableLabel">
-                        <tr>
-                            <th>Park</th>
-                            <th>Top Feature</th>
-                        </tr>
-                        <tr>
-                            <td>Denali National Park</td>
-                            <td>Denali - North America's highest peak</td>
-                        </tr>
-                        <tr>
-                            <td>Great Smoky Mountains National Park </td>
-                            <td>Clingmans Dome</td>
-                        </tr>
-                    </table>
-                    <div id="tableLabel" style="font-size: small; font-style: italic; font-weight: 700; width: 100%; margin: auto;">U.S. National Parks - Passing Associated Caption</div>
+                    <figure>
+                        <figcaption id="tableLabel">U.S. National Parks - Passing Associated Caption</figcaption>
+                        <table aria-labelledby="tableLabel">
+                            <tr>
+                                <th>Park</th>
+                                <th>Top Feature</th>
+                            </tr>
+                            <tr>
+                                <td>Denali National Park</td>
+                                <td>Denali - North America's highest peak</td>
+                            </tr>
+                            <tr>
+                                <td>Great Smoky Mountains National Park </td>
+                                <td>Clingmans Dome</td>
+                            </tr>
+                        </table>
+                    <div style="font-size: small; font-style: italic; font-weight: 700; width: 100%; margin: auto;">U.S. National Parks - Passing Associated Caption</div>
+                    </figure>
 
-                    <pre><code>&lt;!-- begin label association --&gt;
-&lt;table <strong>aria-labelledby="tableLabel"</strong>&gt;
-&lt;!-- end label association --&gt;
-    &lt;tr&gt;
-        &lt;th&gt;Park&lt;/th&gt;
-        &lt;th&gt;Top Feature&lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-        &lt;td&gt;Denali National Park&lt;/td&gt;
-        &lt;td&gt;Denali - North America's highest peak&lt;&/td&gt;
-    &lt;/tr&gt;
-    ...
-&lt;/table&gt;
+                    <pre><code>&lt;figure&gt;
+    &lt;figcaption <strong>id="tableLabel"</strong>&gt;U.S. National Parks - Passing Associated Caption&lt;/figcaption&gt;
+        &lt;!-- begin label association --&gt;
+        &lt;table <strong>aria-labelledby="tableLabel"</strong>&gt;
+        &lt;!-- end label association --&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Park&lt;/th&gt;
+                &lt;th&gt;Top Feature&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Denali National Park&lt;/td&gt;
+                &lt;td&gt;Denali - North America's highest peak&lt;/td&gt;
+            &lt;/tr&gt;
+            ...
+        &lt;/table&gt;
 &lt;!-- begin visible caption --&gt;
-&lt;div <strong>id="tableLabel"</strong>&gt;U.S. National Parks - Passing Associated Caption&lt;/div&gt;
+&lt;div &gt;U.S. National Parks - Passing Associated Caption&lt;/div&gt;
 &lt;!-- end visible caption --&gt;</code></pre>
                 </div>
             </div>
@@ -170,9 +175,9 @@ last-modified: December 30, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>This failure applies when a visible caption identifies a specific native HTML data table and that relationship is neither programmatically determinable nor conveyed in text.</p>
+                <p>This failure applies when a visible caption identifies a specific native HTML data table and that relationship is neither programmatically determinable nor conveyed in text. A table with no visible caption isn't this failure.</p>
 
-                <p>Verify that the text captions the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
+                <p>Verify that the text captions the specific table. Navigate to the table directly, and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
@@ -197,6 +202,8 @@ last-modified: December 30, 2026
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H39">H39: Using caption elements to associate data table captions with data tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/caption-summary/">W3C WAI: Caption & Summary
+in Tables Tutorial</a></li>
                     <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption">MDN: &lt;caption&gt; HTML table caption element</a></li>
                 </ul>
             </div>
