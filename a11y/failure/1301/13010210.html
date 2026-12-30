@@ -23,7 +23,7 @@ last-modified: December 30, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Move the caption out of the header cell and into a <code>&lt;caption&gt;</code> as the first child of the <code>&lt;table&gt;</code>. If the caption stays outside the table, use <code>aria-labelledby</code> on the table to reference it and remove the incorrect header markup.</p>
+                <p>Remove the header markup from the caption row and put the caption text in a <code>&lt;caption&gt;</code> as the first child of the <code>&lt;table&gt;</code>. A <code>&lt;caption&gt;</code> can be styled to look like a header row.</p>
             </div>
         </div>
 
@@ -97,7 +97,7 @@ last-modified: December 30, 2026
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): 
                         <ul>
-                            <li>"U.S. National Parks - Passing Caption table with 3 rows and 2 columns, caption    U.S. National Parks - Passing Caption"</li>
+                            <li>"U.S. National Parks - Passing Caption table with 3 rows and 2 columns, caption U.S. National Parks - Passing Caption"</li>
                             <li>"out of caption, row 1 column 1 Park"</li>
                             <li>"column 2 Top Feature"</li>
                             <li>etc.</li>
@@ -144,12 +144,13 @@ last-modified: December 30, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the text captions the entire table, check whether it's exposed as a header, and rule out a genuine group header that spans multiple columns. Base the finding on the incorrect semantics.</p>
+                <p>Confirm that the text names the entire table, as opposed to a group of columns. Check how it's exposed: a <code>&lt;th&gt;</code> (or a cell with a header role) that gets announced as a header for the data cells below it, as in the transcript, is this failure. A header that spans only some columns is a group header, not a caption.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
                     <li>When the caption is outside the native HTML table, see <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</li>
                     <li>When the caption labels an ARIA table, see <a href="{{ site.data[page.criterion][page.criterion]["13010211"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010211"].name }}</a>.</li>
+                    <li>When the issue concerns associations with multi-level or grouped headers, see <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -158,7 +159,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on the table caption to identify the table and on row and column headers to interpret individual values. Exposing the caption as a header can make that context misleading.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on a table's caption to identify it, especially when moving from table to table, and on row and column headers to interpret each value. When the caption is marked up as a header cell, the table has no caption, and the caption text is announced as header information with every data cell.</li>
                 </ul>
             </div>
         </div>
