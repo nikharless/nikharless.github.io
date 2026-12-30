@@ -3,7 +3,7 @@ layout: default
 current: "13010211"
 criterion: "1301"
 checkpoint: "130102"
-last-modified: December 26, 2026
+last-modified: December 30, 2026
 css: table
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
@@ -32,15 +32,15 @@ css: table
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                    <li>NVDA 2026 / Chrome 159: <kbd>T</kbd>: "table with 3 rows and 2 columns, row 1 column 1 Park"</li>
                 </ul>
 
                 <div class="example">
                     <p><b>U.S. National Parks - Failing Example</b></p>
                     <div role="table" class="divTable">
                         <div role="row" class="divTableRow">
-                            <span role="cell" class="divTableHead">Park</span>
-                            <span role="cell" class="divTableHead">Top Feature</span>
+                            <span role="columnheader" class="divTableHead">Park</span>
+                            <span role="columnheader" class="divTableHead">Top Feature</span>
                         </div>
                         <div role="row" class="divTableRow">
                             <span role="cell" class="divTableCell">Denali National Park</span>
@@ -51,15 +51,15 @@ css: table
                             <span role="cell" class="divTableCell">Clingmans Dome</span>
                         </div>
                     </div>
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;!-- begin unassociated caption --&gt;
 <strong>&lt;p&gt;&lt;b&gt;U.S. National Parks - Failing Example&lt;/b&gt;&lt;/p&gt;</strong>
 &lt;!-- end unassociated caption --&gt;
 &lt;div role="table"&gt;
     &lt;div role="row"&gt;
-        &lt;span role="cell"&gt;Park&lt;/span&gt;
-        &lt;span role="cell"&gt;Top Feature&lt;/span&gt;
+        &lt;span role="columnheader"&gt;Park&lt;/span&gt;
+        &lt;span role="columnheader"&gt;Top Feature&lt;/span&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -82,15 +82,15 @@ css: table
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "U.S. National Parks - Passing Example table with 3 rows and 2 columns, row 1 column 1 Park"</li>
+                    <li>NVDA 2026 / Chrome 159: <kbd>T</kbd>: "U.S. National Parks - Passing Example table with 3 rows and 2 columns, row 1 column 1 Park"</li>
                 </ul>
 
                 <div class="example">
                     <p id="us-national-parks"><b>U.S. National Parks - Passing Example</b></p>
                     <div role="table" class="divTable" aria-labelledby="us-national-parks">
                         <div role="row" class="divTableRow">
-                            <span role="cell" class="divTableHead">Park</span>
-                            <span role="cell" class="divTableHead">Top Feature</span>
+                            <span role="columnheader" class="divTableHead">Park</span>
+                            <span role="columnheader" class="divTableHead">Top Feature</span>
                         </div>
                         <div role="row" class="divTableRow">
                             <span role="cell" class="divTableCell">Denali National Park</span>
@@ -101,15 +101,15 @@ css: table
                             <span role="cell" class="divTableCell">Clingmans Dome</span>
                         </div>
                     </div>
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt!-- begin visible caption association --&gt;
 &lt;p <strong>id="us-national-parks"</strong>&gt;&lt;b&gt;U.S. National Parks - Passing Example&lt;/b&gt;&lt;/p&gt;
 &lt;div role="table" <strong>aria-labelledby="us-national-parks"</strong>&gt;
 &lt;!-- end visible caption association --&gt;
     &lt;div role="row"&gt;
-        &lt;span role="cell"&gt;Park&lt;/span&gt;
-        &lt;span role="cell"&gt;Top Feature&lt;/span&gt;
+        &lt;span role="columnheader"&gt;Park&lt;/span&gt;
+        &lt;span role="columnheader"&gt;Top Feature&lt;/span&gt;
     &lt;/div&gt;
     &lt;div role="row"&gt;
         &lt;span role="cell"&gt;Denali National Park&lt;/span&gt;
@@ -131,7 +131,10 @@ css: table
 
                 <p>Verify that the text captions the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
 
-                <p>For native HTML data tables, see <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</p>
+                <h3>Alternate filings</h3>
+                <ul>
+                    <li>For native HTML data tables, see <a href="{{ site.data[page.criterion][page.criterion]["13010209"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010209"].name }}</a>.</li>
+                </ul>
             </div>
         </div>
 
