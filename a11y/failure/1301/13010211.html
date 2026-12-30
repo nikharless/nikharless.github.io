@@ -20,7 +20,7 @@ css: table
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Give the visible caption a unique <code>id</code> and set <code>aria-labelledby</code> on the element with <code>role="table"</code> to reference that ID. Verify that the table’s computed accessible name matches the visible caption.</code>
+                <p>Give the visible caption a unique <code>id</code> and set <code>aria-labelledby</code> on the element with <code>role="table"</code> to reference that ID. Verify that the table’s computed accessible name matches the visible caption.</p>
             </div>
         </div>
 
@@ -103,7 +103,7 @@ css: table
                     </div>
                     <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
-                    <pre><code>&lt!-- begin visible caption association --&gt;
+                    <pre><code>&lt;!-- begin visible caption association --&gt;
 &lt;p <strong>id="us-national-parks"</strong>&gt;&lt;b&gt;U.S. National Parks - Passing Example&lt;/b&gt;&lt;/p&gt;
 &lt;div role="table" <strong>aria-labelledby="us-national-parks"</strong>&gt;
 &lt;!-- end visible caption association --&gt;
@@ -127,9 +127,9 @@ css: table
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>This failure applies when a visible caption identifies a specific ARIA data table and that relationship is neither programmatically determinable nor conveyed in text.</p>
+                <p>This failure applies when a visible caption identifies a specific ARIA data table and that relationship is neither programmatically determinable nor conveyed in text. A table with no visible caption isn't this failure.</p>
 
-                <p>Verify that the text captions the specific table and check whether its computed accessible name or surrounding text already communicates that relationship.</p>
+                <p>Verify that the text captions the specific table. Navigate to the table directly, and check whether its computed accessible name or surrounding text already communicates that relationship. <code>aria-label</code> is acceptable when it duplicates the visible title, but explicit association via <code>aria-labelledby</code> is preferred.</p>
 
                 <h3>Alternate filings</h3>
                 <ul>
@@ -142,7 +142,7 @@ css: table
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> An accessible name based on the visible title helps screen reader users identify the table and decide whether its data is relevant.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on a table's accessible name to identify it, especially when moving from table to table. When a visible caption isn't associated with the table, the table has no name and the user can't tell what the data is about before entering it.</li>
                 </ul>
             </div>
         </div>
@@ -152,6 +152,8 @@ css: table
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3C APG: Table Pattern</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/tables/caption-summary/">W3C WAI: Caption & Summary</a></li>
                 </ul>
             </div>
         </div>
