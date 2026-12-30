@@ -9,28 +9,35 @@ last-modified: December 30, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>CSS positions the content while assistive technology exposes the actual structure of the page.</div>
+        	<div>
+                <p>People using assistive technology can follow the content in a meaningful way without encountering table navigation for content that isn't a data table.</p>
+            </div>   
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>CSS table <code>display</code> properties on non-table elements cause the browser to expose a data table. Screen reader users encounter rows and cells that reflect visual positioning and have no meaningful data relationships.</div>
+        	<div>
+                <p>Screen reader users may hear the content announced as a data table, even though it isn't one. Navigating through rows and cells that don't contain related data can be confusing and make the content harder to follow.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Replace the CSS table <code>display</code> properties with a layout method such as Grid or Flexbox. Verify that the data table exposure is removed and that headings, links, and controls retain their semantics.</div>
+        	<div>
+                <p>Use CSS Grid or Flexbox instead of table <code>display</code> properties to position the content. Check with a screen reader to make sure the content is no longer announced as a table and that headings, links, and controls still work as expected.</p>
+            </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Layout table with <code>display: table</code></h3>
-                <p>Using CSS table <code>display</code> properties may cause certain browser/screen reader combinations to read the layout as a table (e.g., Windows 10/Chrome 90 or Edge 91/NVDA 2020).</p>
+                <p>Some browser and screen reader combinations have announced content positioned with CSS table <code>display</code> properties as a data table, even though the content isn't tabular.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: does not expose the content as a table</li>
+                    <li><b>Reported behavior:</b> NVDA 2020.3 / Chrome 90 or Edge 91: announced the layout as a table</li>
+                    <li><b>Current test:</b> NVDA 2026 / Chrome 159: doesn't expose the content as a table</li>
                 </ul>
 
                 <div class="example">
@@ -182,12 +189,12 @@ last-modified: December 30, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the content uses rows and columns for positioning alone. Use this when changing the CSS table <code>display</code> properties removes the incorrect table exposure in the test environment.</p>
+                <p>Confirm that the content uses rows and columns for visual positioning rather than to present related data. Use this finding when a browser and screen reader combination announces the content as a data table, and changing the CSS table <code>display</code> properties removes the incorrect table announcement.</p>
 
-                <h3>Related filings</h3>
+                <h3>Related findings</h3>
                 <ul>
-                    <li>If native HTML <code>&lt;table&gt;</code> elements cause the content to be exposed as a table, see <a href="{{ site.data[page.criterion][page.criterion]["13010212"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010212"].name }}</a>.</li>
-                    <li>If the table layout causes content to be read in an illogical order, see also <a href="{{ site.data["1302"]["1302"]["13020201"].link | relative_url }}">{{ site.data["1302"]["1302"]["13020201"].name }}</a>.</li>
+                    <li>If native HTML <code>&lt;table&gt;</code> elements cause non-tabular content to be announced as a data table, see <a href="{{ site.data[page.criterion][page.criterion]["13010212"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010212"].name }}</a>.</li>
+                    <li>If the layout also causes content to be read in an order that changes its meaning, see <a href="{{ site.data["1302"]["1302"]["13020201"].link | relative_url }}">{{ site.data["1302"]["1302"]["13020201"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -196,7 +203,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users can navigate and understand the content more easily when its exposed structure reflects how the content is organized.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users may encounter unexpected table navigation that makes the content confusing and harder to follow.</li>
                 </ul>
             </div>
         </div>
