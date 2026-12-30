@@ -2,7 +2,7 @@
 layout: default
 current: "130102"
 criterion: "1301"
-last-modified: December 26, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -21,15 +21,15 @@ last-modified: December 26, 2026
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Data tables should use native HTML elements for needed table structure (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code> <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;colgroup&gt;</code>, and <code>&lt;col&gt;</code>).
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Complex tables should be broken down into separate simple tables.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Tables should use the <code>&lt;caption&gt;</code> element to programmatically associate a visual label with the data table.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When the top-left corner of a table is an empty <code>&lt;td&gt;</code>, mark the column headers with <code>scope="col"</code>.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When the top-left corner of a table is an empty <code>&lt;td&gt;</code>, the column headers should use <code>scope="col"</code>.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
-            <p>Data tables are tables that require row or column headers to understand each cell's contents. If a table isn't marked up correctly, assistive technology reads it as regular paragraph structure, stripping it of its meaning.</p>
+            <p>Data tables are tables that require row or column headers to understand each cell's contents. If a table isn't marked up as a data table, assistive technology reads it as regular paragraph structure, stripping it of its meaning.</p>
 
-            <p>Layout tables are programmatic tables used solely for placement of content. If they're read by assistive technology as tables, the reading order will often not make sense.</p>
+            <p>Layout tables are programmatic tables used solely for placement of content. If they're read by assistive technology as data tables, the reading order will often not make sense.</p>
 
             <p>Be sure to test any changes that occur to data in tables.</p>
         </div>
@@ -174,14 +174,14 @@ last-modified: December 26, 2026
             <h4>JAWS</h4>
             <ol>
                 <li>Cycle through the tables using the <kbd>T</kbd> key.</li>
-                <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
+                <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate the table.</li>
                 <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>5</kbd> (on the numeric keypad) to read the row and/or column headers for the current cell.</li>
                 <li>Verify that header context is read with the data cells.</li>
             </ol>
 
             <h4>VoiceOver</h4>
             <ol>
-                <li>Use <kbd>VO</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
+                <li>Use <kbd>VO</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate the table.</li>
                 <li>Use <kbd>VO</kbd>+<kbd>C</kbd> to read the column header for the current cell.</li>
                 <li>Verify that header context is read with the data cells.</li>
             </ol>
@@ -222,7 +222,7 @@ last-modified: December 26, 2026
             <h3>Screen Reader</h3>
             <ol>
                 <li>Press <kbd>T</kbd> to navigate through tables in the document.</li>
-                <li>Use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate inside the table and away from table headers.</li>
+                <li>Use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate inside the table and away from table headers.</li>
                 <li>Verify that table headers are announced along with the content of the data cells.</li>
             </ol>
         </div>
@@ -285,16 +285,19 @@ last-modified: December 26, 2026
 
             <h3>Additional Information</h3>
             <ul>
+                <li><a href="https://www.w3.org/WAI/tutorials/tables/">W3C: Tables Tutorial</a></li>
+                <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/">W3C APG: ARIA Table Pattern</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics">MDN: HTML table basics</a></li>
+                <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Table_accessibility">MDN: HTML table accessibility</a></li>
                 <li><a href="https://ictbaseline.access-board.gov/web-baselines/12DataTables/">Section 508 ICT Testing Baseline Portfolio: Tables (Web)</a></li>
-                <li><a href="https://ictbaseline.access-board.gov/web-baselines/10Forms/">Section 508 ICT Testing Baseline Portfolio: Forms (Web)</a></li>
+                <li><a href="https://dequeuniversity.com/checklists/web/tables">Deque: Tables checklist</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/td-headers-attr">Deque: Table cell headers attributes must refer to other <code>&lt;th&gt;</code> elements in the same table</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/th-has-data-cells">Deque: Table headers in a data table must refer to data cells</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/empty-table-header">Deque: Table header text should not be empty</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/scope-attr-valid">Deque: scope attribute should be used correctly</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/table-duplicate-name">Deque: tables should not have the same summary and caption</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/table-fake-caption">Deque: Data or header cells must not be used to give caption to a data table.</a></li>
+                <li><a href="https://dequeuniversity.com/rules/axe/4.14/td-has-header">Deque: Non-empty &lt;td&gt; elements in larger &lt;table&gt; must have an associated table header</a></li>
                 <li><a href="https://pauljadam.com/demos/tableA11yTest.html">Paul Adam: Table Accessibility Test Case for VoiceOver</a></li>
-                <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/table_role">MDN: ARIA: table role</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/td-headers-attr">Deque: Table cells that use the headers attribute must only refer to cells in the same table</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/th-has-data-cells">Deque: Table headers in a data table must refer to data cells</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/empty-table-header">Deque: Table header text should not be empty</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/scope-attr-valid">Deque: scope attribute should be used correctly</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/table-duplicate-name">Deque: tables should not have the same summary and caption</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/table-fake-caption">Deque: Data or header cells must not be used to give caption to a data table.</a></li>
-                <li><a href="https://dequeuniversity.com/rules/axe/4.7/td-has-header">Deque: Non-empty &lt;td&gt; elements in larger &lt;table&gt; must have an associated table header</a></li>
             </ul>
         </div>
