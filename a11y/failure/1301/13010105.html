@@ -3,7 +3,7 @@ layout: default
 current: "13010105"
 criterion: "1301"
 checkpoint: "130101"
-last-modified: December 20, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -25,12 +25,11 @@ last-modified: December 20, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Search controls not identified as a search landmark</h3>
-                <p>This example has a visible search region with a text input and a button.</p>
+                <p>This example has a visible search region with a text input and a button. Because it is in a <code>&lt;form&gt;</code>, some screen readers may announce it as a generic section.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "form landmark, Search edit Search systems... blank<br>
-                    Search button"</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>D</kbd> - go to next landmark): "section Search edit Search systems..."</li>
                 </ul>
 
                 <div class="example">
@@ -73,8 +72,7 @@ last-modified: December 20, 2026
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "search landmark, form landmark, Search edit Search systems... blank<br>
-                    Search button"</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>D</kbd> - go to next landmark): "search landmark Search edit Search systems..."</li>
                 </ul>
 
                 <div class="example">
@@ -117,7 +115,7 @@ last-modified: December 20, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled "Search" identifies that field, not the group. A <code>&lt;form&gt;</code> that is exposed only as a form landmark doesn't identify the group as search. Use the search landmark for search functionality. Confirm the group is search functionality for the page or site, and not a filter or other kind of form. File the finding when the surrounding markup and text don't convey the group and its purpose.</p>
+                <p>Check the whole group, including the query field, submit button, and any controls visually presented as part of the search. A field labeled "Search" identifies that field, not the group. A <code>&lt;form&gt;</code> that is exposed only as a form or section landmark doesn't identify the group as search. Use the search landmark for search functionality. Confirm the group is search functionality for the page or site, and not a filter or other kind of form. File the finding when the surrounding markup and text don't convey the group and its purpose.</p>
             </div>
         </div>
 
