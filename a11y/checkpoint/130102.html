@@ -6,32 +6,35 @@ last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
-            <h2>Basic Requirements and Best Practices</h2>
-            <p aria-hidden="true">
-                <span role="img" class="fa-solid fa-circle-exclamation requirement" aria-label="Requirement"></span> = Requirement<br />
-                <span role="img" class="fa-solid fa-circle-check best-practice" aria-label="Best Practice"></span> = Best Practice</p>
+            <h2>Basic Requirements</h2>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Data tables must expose their row, column, cell, and header relationships programmatically.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Data table header cells must be programmatically identified as headers.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Each data table header cell must be programmatically associated with the data cells it labels.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Each data cell in a complex table must be programmatically associated with all header cells that define its meaning.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Header cells in an ARIA table must use <code>columnheader</code> or <code>rowheader</code>, according to whether they label a column or a row.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> The relationships needed to understand the information in a data table must be available to assistive technology.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Cells that serve as row or column headers must be identified as headers.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Header cells must be associated with the data cells they label.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> In complex tables, data cells must be associated with all headers needed to understand their meaning.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> In ARIA tables, header cells must use the appropriate <code>columnheader</code> or <code>rowheader</code> role.</li>
                 <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> A visible caption that identifies a data table must be programmatically associated with that table.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Layout-only tables must not expose data-table relationships that don't exist in the content.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Data tables should use native HTML elements for needed table structure (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code> <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;colgroup&gt;</code>, and <code>&lt;col&gt;</code>).
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Complex tables should be broken down into separate simple tables.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Tables should use the <code>&lt;caption&gt;</code> element to programmatically associate a visual label with the data table.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Layout-only tables must not use table relationships that suggest the content is related in ways it isn't.</li>
+            </ul>
+
+            <h2>Best Practices</h2>
+            <ul>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Use native HTML table elements when presenting tabular data (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code> <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;colgroup&gt;</code>, and <code>&lt;col&gt;</code>).
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When it makes sense for the content, consider breaking complex tables into smaller, simpler tables.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Use a <code>&lt;caption&gt;</code> element when a visible title or caption identifies a data table.</li>
                 <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> When the top-left corner of a table is an empty <code>&lt;td&gt;</code>, the column headers should use <code>scope="col"</code>.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
-            <p>Data tables are tables that require row or column headers to understand each cell's contents. If a table isn't marked up as a data table, assistive technology reads it as regular paragraph structure, stripping it of its meaning.</p>
+            <p>Data tables organize information into rows and columns. The relationships between the information in each row and column help people understand what the data means. These relationships need to be available to assistive technology, so people who can't see the table can understand the same information.</p>
 
-            <p>Layout tables are programmatic tables used solely for placement of content. If they're read by assistive technology as data tables, the reading order will often not make sense.</p>
+            <p>Layout tables use rows and columns to position content rather than to organize related data. If assistive technology treats that content as a data table, people may encounter unnecessary table navigation or relationships that don't make sense for the content.</p>
 
-            <p>Be sure to test any changes that occur to data in tables.</p>
+            <p>Test tables with assistive technology to make sure the information is understandable and that the relationships between headers and data are clear.</p>
+
+            <p>When table content changes, make sure the relationships between the headers and data remain clear.</p>
         </div>
 
         <div class="block">
@@ -41,7 +44,7 @@ last-modified: December 30, 2026
             <ul role="tree" aria-labelledby="test1">
                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the data table identified programmatically as a table?</span>
                     <ul role="group">
-                       <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the data table have a caption?</span>
+                       <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the table have a visible caption or title that identifies it?</span>
                             <ul role="group">
                                 <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the caption marked up as a table header?</span>
                                     <ul role="group">
@@ -74,42 +77,47 @@ last-modified: December 30, 2026
 
             <h3 id="test2">Test 2 (Headers): Is there a data table on the page?</h3>
             <ul role="tree" aria-labelledby="test2">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the header cells identified programmatically?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does the table have visible row or column headers?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headers correctly associated with their corresponding data cells?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the header cells identified programmatically?</span>
                             <ul role="group">
-                                <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table have multi-level or grouped headers?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headers correctly associated with their corresponding data cells?</span>
                                     <ul role="group">
-                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</span></li></span>
-                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does a nested table cause the broken header relationship?</span>
+                                        <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
+                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does the table have multi-level or grouped headers?</span>
                                             <ul role="group">
-                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010208"].name }}</a>.</span></li></span>
-                                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010207"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010207"].name }}</a>.</span></li></span>
+                                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Does a nested table cause the broken header relationship?</span>
                                                     <ul role="group">
-                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</span></li>
-                                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</span></li>
+                                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010208"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010208"].name }}</a>.</span></li></span>
+                                                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                                                            <ul role="group">
+                                                                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010205"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010205"].name }}</a>.</span></li>
+                                                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010206"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010206"].name }}</a>.</span></li>
+                                                            </ul>
+                                                        </li>
                                                     </ul>
                                                 </li>
                                             </ul>
                                         </li>
                                     </ul>
                                 </li>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
+                                    <ul role="group">
+                                        <li role="treeitem" class="fail"><span><strong>Yes</strong>.  See <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</span></li>
+                                        <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</span></li>
+                                    </ul>
+                                </li>
                             </ul>
                         </li>
-                        <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the table structured with native HTML?</span>
-                            <ul role="group">
-                                <li role="treeitem" class="fail"><span><strong>Yes</strong>.  See <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</span></li>
-                                <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010204"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010204"].name }}</a>.</span></li>
-                            </ul>
-                        </li>
+                        <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
                     </ul>
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
             </ul>
 
             <h3 id="test3">Test 3 (Layout tables): Is there a layout table on the page?</h3>
             <ul role="tree" aria-labelledby="test3">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Is the layout table exposed as a data table?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Does assistive technology treat the layout content as a data table in a way that creates misleading relationships or makes the content harder to navigate?</span>
                     <ul role="group">
                         <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>; Is the table structured with native HTML?</span>
                             <ul role="group">
@@ -133,7 +141,11 @@ last-modified: December 30, 2026
             <ol>
                 <li>Verify that data tables are marked up programmatically:
                     <ol>
-                        <li>Visually locate any data tables on the page, including images of data tables.</li>
+                        <li>Visually locate any data tables on the page.
+                            <ul>
+                                <li>Evaluate any images of data tables under <a href="{{ site.data["1101"]["1101"]["1101"].link | relative_url }}">{{ site.data["1101"]["1101"]["1101"].name }}</a>.</li>
+                            </ul>
+                        </li>
                         <li>Use ANDI: structures and select "reading order" to determine if the reading order makes sense, if needed.</li>
                         <li>If ANDI identifies any tables, use ANDI: tables to view them.</li>
                         <li>Use the "Analyze Next Table" button to view each table identified on the page.</li>
@@ -157,18 +169,22 @@ last-modified: December 30, 2026
                     <ol>
                         <li>Use ANDI: tables to locate any layouts which are identified as tables.</li>
                         <li>Use the "Analyze Next Table" button to view each table identified on the page.</li>
-                        <li>Verify that the "Element" output does not show <code>role="table"</code>.</li>
+                        <li>Check whether ANDI identifies the layout content as a table. 
+                            <ul>
+                                <li>If it does, use a screen reader to determine whether the table navigation creates misleading relationships or makes the content harder to follow.</li>
+                            </ul>
+                        </li>
                         <li>If the "Element" output does <em>not</em> show <code>role="presentation"</code>, verify that ANDI Output and any alerts do not show header structure markup (e.g., <code>&lt;th&gt;</code>, <code>scope="row"</code>).</li>
                     </ol>
                 </li>
             </ol>
 
-            <h3>Screen Reader Testing</h3>
+            <h3>Desktop Screen Reader Testing</h3>
             <h4>NVDA</h4>
             <ol>
                 <li>Cycle through the tables using the <kbd>T</kbd> key.</li>
-                <li>Use the <kbd>Up Arrow</kbd> and <kbd>Down Arrow</kbd> keys or use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>Up Arrow</kbd>, <kbd>Down Arrow</kbd>, <kbd>Left Arrow</kbd>, and <kbd>Right Arrow</kbd> to navigate the table.</li>
-                <li>Verify that header context is read with the data cells.</li>
+                <li>Use the <kbd>&#8593;</kbd> and <kbd>&#8595;</kbd> keys or use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate the table.</li>
+                <li>Move through the table and verify that the appropriate row or column headers are announced with the data cells. Make sure the information still makes sense when navigating the table without relying on its visual layout.</li>
             </ol>
 
             <h4>JAWS</h4>
@@ -176,21 +192,21 @@ last-modified: December 30, 2026
                 <li>Cycle through the tables using the <kbd>T</kbd> key.</li>
                 <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate the table.</li>
                 <li>Use <kbd>Control</kbd>+<kbd>Alt</kbd>+<kbd>5</kbd> (on the numeric keypad) to read the row and/or column headers for the current cell.</li>
-                <li>Verify that header context is read with the data cells.</li>
+                <li>Move through the table and verify that the appropriate row or column headers are announced with the data cells. Make sure the information still makes sense when navigating the table without relying on its visual layout.</li>
             </ol>
 
             <h4>VoiceOver</h4>
             <ol>
                 <li>Use <kbd>VO</kbd>+<kbd>&#8593;</kbd>, <kbd>&#8595;</kbd>, <kbd>&#8592;</kbd>, and <kbd>&#8594;</kbd> to navigate the table.</li>
                 <li>Use <kbd>VO</kbd>+<kbd>C</kbd> to read the column header for the current cell.</li>
-                <li>Verify that header context is read with the data cells.</li>
+                <li>Move through the table and verify that the appropriate row or column headers are announced with the data cells. Make sure the information still makes sense when navigating the table without relying on its visual layout.</li>
             </ol>
-            <p>Note: VoiceOver doesn't read row headers, but it will identify the row number.</p>
+            <p>Note: VoiceOver may not read row headers, but it will identify the row number.</p>
 
             <h2>Mobile App Test Procedure</h2>
             <ol>
                 <li>Locate any data tables on the page.</li>
-                <li>Using the screen reader, navigate through the table and determine whether the content is understandable without being able to see it.</li>
+                <li>Use a screen reader to navigate the table. Verify that people can understand the information and the relationships between the data without relying on the visual layout.</li>
                 <li>If the table has interactive content, verify that it can be used with the screen reader turned on.</li>
             </ol>
 
@@ -214,9 +230,12 @@ last-modified: December 30, 2026
                 <li>Make sure the <strong>Show page content groups</strong> checkbox is checked, and select <strong>Structure types</strong>.</li>
                 <li>Right-click on the table and select <strong>Table Editor</strong> from the context menu.</li>
                 <li>Verify that header cells in data tables are marked up using &lt;TH&gt; tags.</li>
-                <li>Right-click each header cell in the Document pane, and select <strong>Table Cell Properties</strong> from the context menu.</li>
-                <li>In the Table Cell Properties dialog, verify that the appropriate <strong>Scope</strong> is set for the header cell.</li>
-                <li>Verify that the values in the <strong>Row Span</strong> and <strong>Column Span</strong> attributes are accurate.</li>
+                <li>Verify that each header cell is correctly associated with the data cells it labels. Right-click each header cell in the Document pane, and select <strong>Table Cell Properties</strong> from the context menu.
+                    <ul>
+                        <li>In the Table Cell Properties dialog, verify that the appropriate <strong>Scope</strong> is set for the header cell when needed.</li>
+                        <li>Verify that the values in the <strong>Row Span</strong> and <strong>Column Span</strong> attributes are accurate.</li>
+                    </ul>
+                </li>
             </ol>
 
             <h3>Screen Reader</h3>
@@ -270,7 +289,6 @@ last-modified: December 30, 2026
                                 <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
                                 <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H51">H51: Using table markup to present tabular information</a></li>
                                 <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H63">H63: Using the scope attribute to associate header cells and data cells in data tables</a></li>
-                                <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H73">H73: Using the summary attribute of the table element to give an overview of data tables</a></li>
                             </ul>
                         </li>
                         <li>PDF:
