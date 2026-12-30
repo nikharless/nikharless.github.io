@@ -3,40 +3,43 @@ layout: default
 current: "13010401"
 criterion: "1301"
 checkpoint: "130104"
-last-modified: November 2, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Headings are marked up programmatically as headings.</div>
+        	<div>
+                <p>The text is programmatically exposed as a heading at a level that reflects the content hierarchy.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Headings are not marked up programmatically as headings.</div>
+        	<div>
+                <p>The text visually introduces a section but is exposed as ordinary text. Screen reader users can read it in sequence but can't find it through heading navigation.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <h3>Native HTML (Preferred Method)</h3>
-                <p>Use the <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>, <code>&lt;h4&gt;</code>, <code>&lt;h5&gt;</code> and <code>&lt;h6&gt;</code> tags to mark up headings.</p>
+                <p>Use the appropriate HTML heading element (<code>&lt;h1&gt;</code> through <code>&lt;h6>&gt;</code>) and use CSS to preserve the visual style. If native heading markup is unsuitable, apply <code>role="heading"</code> and set <code>aria-level</code> to the level that reflects the content hierarchy.</p>
+            </div>
+        </div>
 
-                <strong>OR</strong>
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
 
-                <h3>ARIA</h3>
-                <p>Use ARIA to mark up the headings.</p>
-                <ul>
-                    <li>Add the <code>role="heading"</code> attribute to each heading element.</li>
-                    <li>Add an <code>aria-level</code> attribute to each heading element and set it to the correct heading level (1-6).</li>
-                </ul>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Native HTML (Preferred Method)</h3>
+                <h3>Native HTML heading tags</h3>
+                <p><a href="{{ '/assets/examples/headings-pass.html' | relative_url }}">View live example</a></p>
+
                 <pre><code>&lt;h1&gt;Page-Level Heading&lt;/h1&gt;
     &lt;h2&gt;Section Heading&lt;/h2&gt;
         &lt;h3&gt;Level 3 Section Heading&lt;/h3&gt;
@@ -45,29 +48,19 @@ last-modified: November 2, 2026
         &lt;h3&gt;Level 3 Heading for This Section&lt;/h3&gt;
             &lt;h4&gt;Level 4 Heading&lt;/h4&gt;
             etc.</code></pre>
-
-                <h3>ARIA</h3>
-                <pre><code>&lt;div role="heading" aria-level="1"&gt;Page-Level Heading&lt;/div&gt;
-    &lt;div role="heading" aria-level="2"&gt;Section Heading&lt;/div&gt;
-        &lt;div role="heading" aria-level="3"&gt;Level 3 Section Heading&lt;/div&gt;
-        &lt;div role="heading" aria-level="3"&gt;Another Level 3 Section Heading&lt;/div&gt;
-    &lt;div role="heading" aria-level="2"&gt;Another Level 2 Section Heading&lt;/div&gt;
-        &lt;div role="heading" aria-level="3"&gt;Level 3 Heading for This Section&lt;/div&gt;
-            &lt;div role="heading" aria-level="4"&gt;Level 4 Heading&lt;/div&gt;
-            etc.</code></pre>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
+                <p>Verify that the text actually titles a page or section and check whether it is announced with the heading role. Large or bold text alone is insufficient evidence that it functions as a heading.</p>
+
+                <h3>Related filings</h3>
                 <ul>
-                    <li><strong>Heading level</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}.</a></li>
-                    <li><strong>Existence of headings:</strong><br>
-                        File under <a href="{{ site.data["2410"]["2410"]["2410"].link | relative_url }}">{{ site.data["2410"]["2410"]["2410"].name }}.</a></li>
-                    <li><strong>Descriptive headings:</strong><br>
-                        File under <a href="{{ site.data["2406"]["2406"]["2406"].link | relative_url }}">{{ site.data["2406"]["2406"]["2406"].name }}.</a></li>
+                    <li>If the heading role is already announced and the level misrepresents the hierarchy, see <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}</a>.</li>
+                    <li>Headings are not required for level A or AA. See <a href="{{ site.data["2410"]["2410"]["2410"].link | relative_url }}">{{ site.data["2410"]["2410"]["2410"].name }}</a> for level AAA.</li>
+                    <li>When headings are not descriptive of their section contents, see <a href="{{ site.data["2406"]["2406"]["2406"].link | relative_url }}">{{ site.data["2406"]["2406"]["2406"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -76,7 +69,7 @@ last-modified: November 2, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on programmatic markup to understand how content is arranged. Screen readers also allow users to navigate through the page with headings.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users use headings to understand how content is organized and jump directly to the section they need.</li>
                 </ul>
             </div>
         </div>
@@ -86,6 +79,7 @@ last-modified: November 2, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F2">F2: Failure of Success Criterion 1.3.1 due to using changes in text presentation to convey information without using the appropriate markup or text</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H42">H42: Using h1-h6 to identify headings</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA12">ARIA12: Using role=heading to identify headings</a></li>
                     <li><a href="https://www.w3.org/WAI/tutorials/page-structure/headings/">W3: Headings</a></li>
