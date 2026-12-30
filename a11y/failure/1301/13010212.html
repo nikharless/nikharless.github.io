@@ -4,7 +4,7 @@ current: "13010212"
 criterion: "1301"
 checkpoint: "130102"
 css: table
-last-modified: December 26, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -30,7 +30,7 @@ last-modified: December 26, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "table with 1 row and 2 columns row 1 column 1 Alaska National Parks"</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>T</kbd>): "table with 1 row and 2 columns row 1 column 1 Alaska National Parks"</li>
                 </ul>
 
                 <div class="example">
@@ -60,7 +60,7 @@ last-modified: December 26, 2026
                         </tr>
                     </table>
 
-                    <p><a href="https://ourparks.org/">Source</a></p>
+                    <p><a href="https://ourparks.org/">Source: Our Parks</a></p>
 
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
@@ -94,7 +94,7 @@ last-modified: December 26, 2026
 
                 <p>How a screen reader reads it:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159: "Alaska National Parks"</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): "Alaska National Parks"</li>
                 </ul>
 
                 <div class="example">
@@ -125,7 +125,9 @@ last-modified: December 26, 2026
                     </table>
                     <p><a href="https://ourparks.org/">Source</a></p>
 
-                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
+                    <pre><code>&lt;!-- begin role override --&gt;
+&lt;table <strong>role="presentation"</strong>&gt;
+&lt;!-- end role override --&gt;
     &lt;tr&gt;
         &lt;td&gt;
             &lt;p&gt;Alaska National Parks&lt;/p&gt;
@@ -146,92 +148,6 @@ last-modified: December 26, 2026
     &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
-
-                <h3>Page structure laid out as a table</h3>
-                <p>This is an outdated method for page layout. Do not code pages this way. If updating an old page, add <code>role="presentation"</code>.</p>
-
-                <div class="example">
-                    <table role="presentation">
-                        <tr id="heading">
-                            <td colspan="6">
-                                <h1 align="center">Header</h1>
-                            </td>                        
-                        </tr>
-                        <tr id="nav">
-                            <td width="200" align="center"><a href="#">Home</a></td>
-                            <td width="200" align="center"><a href="#">About</a></td>
-                            <td width="200" align="center"><a href="#">Services</a></td>
-                            <td width="200" align="center"><a href="#">Contact</a></td>
-                            <td width="300">
-                                <form>
-                                    <label>Search
-                                        <input type="search" name="q" placeholder="Search">
-                                    </label>
-                                </form>
-                            </td>
-                            <td width="100"><button>Go!</button></td>
-                        </tr>
-                        <tr id="spacer" height="10">
-                            <td colspan="6"></td>
-                        </tr>
-                        <tr id="tmain">
-                            <td id="content" colspan="4">
-                                While this layout table passes success criterion 1.3.1 because it's not read as a table, it's still not ideally accessible and parts of it may still fail other criteria.
-                            </td>
-                            <td id="aside" colspan="2" valign="top">
-                                <h2>Latest Posts</h2>
-                            </td>
-                        </tr>
-                        <tr id="spacer2" height="10">
-                            <td colspan="6"></td>
-                        </tr>
-                        <tr id="footer">
-                            <td colspan="6">
-                                <p>&copy; Copyright 1996 by Oldtimey Dev. All rights reserved.</p>
-                            </td>
-                        </tr>
-                    </table>
-                    <pre><code>&lt;table <strong>role="presentation"</strong>&gt;
-    &lt;tr id="heading"&gt;
-        &lt;td colspan="6"&gt;
-            &lt;h1 align="center"&gt;Header&lt;/h1&gt;
-        &lt;/td&gt;                        
-    &lt;/tr&gt;
-    &lt;tr id="nav"&gt;
-        &lt;td width="200" align"center"&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/td&gt;
-        &lt;td width"200" align"center"&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Services&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="200" align="center"&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/td&gt;
-        &lt;td width="300"&gt;
-            &lt;form width="300"&gt;
-                &lt;label&gt;Search
-                    &lt;input type="search" name="q" placeholder="Search"&gt;
-                &lt;/label&gt;
-            &lt;/form&gt;
-        &lt;/td&gt;
-        &lt;td width="100"&gt;&lt;button&gt;Go!&lt;/button&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="spacer" height="10"&gt;
-        &lt;td colspan="6"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="tmain"&gt;
-        &lt;td id="content" colspan="4"&gt;
-            While this layout table passes success criterion 1.3.1 because it&#39;s not read as a table, it&#39;s still not ideally accessible and parts of it may still fail other criteria.
-        &lt;/td&gt;
-        &lt;td id="aside" colspan="2" valign="top"&gt;
-            &lt;h2&gt;Latest Posts&lt;/h2&gt;
-        &lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="spacer2" height="10"&gt;
-        &lt;td colspan="6"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr id="footer"&gt;
-        &lt;td colspan="6"&gt;
-            &lt;p&gt;&amp;copy; Copyright 1996 by Oldtimey Dev. All rights reserved.&lt;/p&gt;
-        &lt;/td&gt;
-    &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
-                </div>
             </div>
         </div>
 
@@ -239,6 +155,11 @@ last-modified: December 26, 2026
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
                 <p>Confirm that the content uses rows and columns for positioning alone. Use this when the native <code>&lt;table&gt;</code> is exposed as a data table.</p>
+
+                <h3>Alternate filings</h3>
+                <ul>
+                    <li>If CSS <code>display</code> properties cause the content to be exposed as a table, see <a href="{{ site.data[page.criterion][page.criterion]["13010213"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010213"].name }}</a>.</li>
+                </ul>
             </div>
         </div>
 
