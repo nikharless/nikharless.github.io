@@ -4,7 +4,7 @@ current: "13010213"
 criterion: "1301"
 checkpoint: "130102"
 css: table
-last-modified: December 26, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
@@ -14,21 +14,21 @@ last-modified: December 26, 2026
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>CSS table display values on non-table elements cause the browser to expose a data table. Screen reader users encounter rows and cells that reflect visual positioning and have no meaningful data relationships.</div>
+        	<div>CSS table <code>display</code> properties on non-table elements cause the browser to expose a data table. Screen reader users encounter rows and cells that reflect visual positioning and have no meaningful data relationships.</div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Replace the CSS table display rules with a layout method such as Grid or Flexbox. Verify that the data table exposure is removed and that headings, links, and controls retain their semantics.</div>
+        	<div>Replace the CSS table <code>display</code> properties with a layout method such as Grid or Flexbox. Verify that the data table exposure is removed and that headings, links, and controls retain their semantics.</div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Layout Table with <code>display: table</code></h3>
-                <p>Using CSS table roles may cause certain browser/screen reader combinations to read the layout as a table (e.g., Windows 10/Chrome 90 or Edge 91/NVDA 2020).</p>
+                <h3>Layout table with <code>display: table</code></h3>
+                <p>Using CSS table <code>display</code> properties may cause certain browser/screen reader combinations to read the layout as a table (e.g., Windows 10/Chrome 90 or Edge 91/NVDA 2020).</p>
 
-                <p>How a screen reader reads it:</p>
+                <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159: does not expose the content as a table</li>
                 </ul>
@@ -91,7 +91,7 @@ last-modified: December 26, 2026
                 <h3>Flexbox layout</h3>
                 <p>This example uses <code>display: flex;</code> to position the content.</p>
 
-                <p>How a screen reader reads it:</p>
+                <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159: "Alaska National Parks", etc.</li>
                 </ul>

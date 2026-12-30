@@ -9,26 +9,32 @@ last-modified: December 30, 2026
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Assistive technology presents the content’s meaningful structure without exposing the layout container as a data table.</div>
+        	<div>
+                <p>Assistive technology presents the content’s meaningful structure without exposing the layout container as a data table.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>The browser exposes the layout container as a data table. Screen reader users encounter table navigation for rows and columns that do not represent data relationships.</div>
+        	<div>
+                <p>The browser exposes the layout container as a data table. Screen reader users may encounter table navigation for rows and columns that do not represent data relationships.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
-        	<div>Replace the layout <code>&lt;table&gt;</code> with CSS layout. If the native table must remain, apply <code>role="presentation"</code> to it and verify that the table semantics are suppressed while its content and controls remain accessible.</div>
+        	<div>
+                <p>Use CSS layout techniques instead of HTML tables when positioning content. If a layout table must be retained, ensure it doesn't contain semantic markup that implies data relationships. Where appropriate, apply <code>role="presentation"</code> to suppress the table's semantics, and verify that the content and interactive elements remain accessible.</p>
+            </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Native HTML table used solely for layout</h3>
+                <h3>Native HTML <code>&lt;table&gt;</code> used solely for layout</h3>
                 <p>Using semantic table elements causes assistive technology to read the layout as a data table.</p>
 
-                <p>How a screen reader reads it:</p>
+                <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>T</kbd>): "table with 1 row and 2 columns row 1 column 1 Alaska National Parks"</li>
                 </ul>
@@ -90,9 +96,9 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Native HTML layout table with <code>role="presentation"</code></h3>
-                <p>This example retains the native HTML table elements, but uses <code>role="presentation"</code> to suppress the native roles.</p>
+                <p>This example retains the native HTML <code>&lt;table&gt;</code> structure, but uses <code>role="presentation"</code> to suppress the native roles.</p>
 
-                <p>How a screen reader reads it:</p>
+                <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): "Alaska National Parks"</li>
                 </ul>
@@ -154,11 +160,12 @@ last-modified: December 30, 2026
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm that the content uses rows and columns for positioning alone. Use this when the native <code>&lt;table&gt;</code> is exposed as a data table.</p>
+                <p>Confirm that the native HTML <code>&lt;table&gt;</code> is used exclusively for visual positioning and that its rows and columns don't represent actual data relationships. A layout table is not automatically a WCAG failure simply because it retains its native table semantics. Use this finding when assistive technology exposes the layout structure as a data table.</p>
 
-                <h3>Alternate filings</h3>
+                <h3>Related filings</h3>
                 <ul>
                     <li>If CSS <code>display</code> properties cause the content to be exposed as a table, see <a href="{{ site.data[page.criterion][page.criterion]["13010213"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010213"].name }}</a>.</li>
+                    <li>If the table layout causes content to be read in an illogical order, see also <a href="{{ site.data["1302"]["1302"]["13020201"].link | relative_url }}">{{ site.data["1302"]["1302"]["13020201"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
