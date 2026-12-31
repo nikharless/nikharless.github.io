@@ -40,15 +40,11 @@ last-modified: December 31, 2026
                 </ul>
 
                 <div class="example" style="width: 80%;">
-                    <div><span id="fnamef">First Name</span><br>
-                        <div contenteditable="true" role="textbox" autocomplete="given-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;">
-                            Type here…
-                        </div>
+                    <div><span>First Name</span><br>
+                        <div contenteditable="true" role="textbox" tabindex="0" autocomplete="given-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;"></div>
                     </div>
-                    <div><span id="lnamef">Last Name</span><br>
-                        <div contenteditable="true" role="textbox" autocomplete="family-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;">
-                            Type here…
-                        </div>
+                    <div><span>Last Name</span><br>
+                        <div contenteditable="true" role="textbox" tabindex="0" autocomplete="family-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;"></div>
                     </div>
                     <div>
                         <script src="{{ '/assets/js/checkbox.js' | relative_url }}"></script>
@@ -60,8 +56,13 @@ last-modified: December 31, 2026
                         </div>
                     </div>
 
-                    <pre><code>&lt;span <strong>id="fname"</strong>&gt;First Name&gt;/span&gt;
-&lt;input type="text" <strong>aria-labelledby="fname"&gt;</strong></code></pre>
+                    <pre><code>&lt;span&gt;First Name&gt;/span&gt;&lt;br&gt;
+&lt;div contenteditable="true" role="textbox" tabindex="0" autocomplete="given-name"&gt;&lt;/div&gt;
+
+&lt;span&gt;Last Name&gt;/span&gt;&lt;br&gt;
+&lt;div contenteditable="true" role="textbox" tabindex="0" autocomplete="family-name"&gt;&lt;/div&gt;
+
+&lt;div role="checkbox" tabindex="0"&gt;I agree to the terms and conditions.&lt;/div&gt;</code></pre>
                 </div>
             </div>
         </div>
@@ -69,20 +70,42 @@ last-modified: December 31, 2026
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>ARIA</h3>
+                <h3>Associated visible labels</h3>
+                <p>This example uses <code>aria-labelledby</code> to associate the visible label with the custom control.</p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>): ""</li>
+                </ul>
+
                 <div class="example" style="width: 80%;">
-                    <div><span id="fname4">First Name</span><br>
-                        <input type="text" aria-labelledby="fname3" autocomplete="given-name">
+                    <div><span id="fname">First Name</span><br>
+                        <div contenteditable="true" role="textbox" aria-labelledby="fname" autocomplete="given-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;">
+                            Type here…
+                        </div>
                     </div>
-                    <div><span id="lname4">Last Name</span><br>
-                        <input type="text" aria-labelledby="lname3" autocomplete="family-name">
+                    <div><span id="lname">Last Name</span><br>
+                        <div contenteditable="true" role="textbox" aria-labelledby="lname" autocomplete="family-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;">
+                            Type here…
+                        </div>
                     </div>
                     <div>
-                        <input type="checkbox" aria-labelledby="terms4"> <span id="terms3">I agree to the terms and conditions.</span>
+                        <script src="{{ '/assets/js/checkbox.js' | relative_url }}"></script>
+                        <div class="cbExampleCheck">
+                            <div role="checkbox" tabindex="0" aria-labelledby="cb-label"><span id="cb-label">I agree to the terms and conditions.</span>
+                                <span id="ccbChecked" class="ccbCheckbox ccbChecked" style="display: none;"></span>
+                                <span id="ccbNotChecked" class="ccbCheckbox ccbNotChecked" style="display: block;"></span>
+                            </div>
+                        </div>
                     </div>
 
-                    <pre><code>&lt;span <strong>id="fname"</strong>&gt;First Name&gt;/span&gt;
-&lt;input type="text" <strong>aria-labelledby="fname"&gt;</strong></code></pre>
+                    <pre><code>&lt;span&gt;First Name&gt;/span&gt;&lt;br&gt;
+&lt;div contenteditable="true" role="textbox" aria-labelledby="fname" tabindex="0" autocomplete="given-name"&gt;&lt;/div&gt;
+
+&lt;span&gt;Last Name&gt;/span&gt;&lt;br&gt;
+&lt;div contenteditable="true" role="textbox" aria-labelledby="lname" tabindex="0" autocomplete="family-name"&gt;&lt;/div&gt;
+
+&lt;div role="checkbox" tabindex="0" aria-labelledby="cb-label"&gt;&lt;span id="cb-label"&gt;&lt;span id="cb-label"&gt;I agree to the terms and conditions.&lt;/div&gt;</code></pre>
                 </div>
             </div>
         </div>
