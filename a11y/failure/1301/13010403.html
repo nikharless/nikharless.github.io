@@ -16,14 +16,14 @@ last-modified: December 30, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
-                <p>The heading is exposed, but its <code>aria-level</code> gives it a level that misrepresents how its section relates to nearby sections.</p>   
+                <p>The text is identified as a heading, but its <code>aria-level</code> misrepresents how the section relates to the surrounding content. Screen reader users may have difficulty understanding which sections are main sections and which are subsections.</p>
             </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <p>Correct the <code>aria-level</code> value on the element with <code>role="heading"</code> and verify the exposed level.</p>
+                <p>Set the <code>aria-level</code> value on the element with <code>role="heading"</code> to reflect the heading's place in the content hierarchy. Verify that assistive technology exposes the intended level.</p>
             </div>
         </div>
 
@@ -31,7 +31,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Incorrect heading level hierarchy</h3>
-                <p>This example uses <code>aria-level</code> values that don't accurately represent the structure of the content.</p>
+                <p>This example uses ARIA heading roles, but some <code>aria-level</code> values don't accurately represent how the sections relate to one another. The main page heading is exposed at a lower level than one of its subsections.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -51,7 +51,7 @@ last-modified: December 30, 2026
                     <p><a href="{{ '/assets/examples/headings-level-fail-aria.html' | relative_url }}">View live example</a></p>
 
                     <pre><code>&lt;!-- start level 1 heading --&gt;
-<strong>&lt;p class="h1" role="heading" aria-lavel="2"&gt;Next-Generation Propulsion &amp; Dimensional Transit&lt;/p&gt;</strong>
+<strong>&lt;p class="h1" role="heading" aria-level="2"&gt;Next-Generation Propulsion &amp; Dimensional Transit&lt;/p&gt;</strong>
 &lt;!-- end level 1 heading --&gt;
 &lt;p&gt;At Yoyodyne Propulsion Systems, we engineer high-thrust aerospace platforms and experimental matter-phase displacement drives for government and commercial partners.&lt;/p&gt;
 
@@ -71,7 +71,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3><code>role</code> and <code>aria-level</code></h3>
-                <p>This example uses accurate heading levels.</p>
+                <p>This example uses <code>role="heading"</code> and <code>aria-level</code> values that reflect the content hierarchy.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -91,12 +91,12 @@ last-modified: December 30, 2026
                     <p><a href="{{ '/assets/examples/headings-pass-aria.html' | relative_url }}">View live example</a></p>
 
                     <pre><code>&lt;!-- start level 1 heading --&gt;
-<strong>&lt;p class="h1" role="heading" aria-lavel="1"&gt;Next-Generation Propulsion &amp; Dimensional Transit&lt;/p&gt;</strong>
+<strong>&lt;p class="h1" role="heading" aria-level="1"&gt;Next-Generation Propulsion &amp; Dimensional Transit&lt;/p&gt;</strong>
 &lt;!-- end level 1 heading --&gt;
 &lt;p&gt;At Yoyodyne Propulsion Systems, we engineer high-thrust aerospace platforms and experimental matter-phase displacement drives for government and commercial partners.&lt;/p&gt;
 
 &lt;!-- start level 2 heading --&gt;
-<strong>&lt;p class="h2" role="heading" aria-lavel="2"&gt;Core Aerospace Divisions&lt;/p&gt;</strong>
+<strong>&lt;p class="h2" role="heading" aria-level="2"&gt;Core Aerospace Divisions&lt;/p&gt;</strong>
 &lt;!-- end level 2 heading --&gt;
 &lt;p&gt;Our Grover's Mill research campus houses three specialized engineering groups focused on atmospheric, orbital, and non-Euclidean flight.&lt;/p&gt;
 ...</code></pre>
@@ -109,7 +109,7 @@ last-modified: December 30, 2026
             <div>
                 <p>Identify the relationships between sections conveyed by the content and compare them with the heading levels exposed to assistive technology. Record the affected headings, their exposed levels, and which relationship is lost or misrepresented. A skipped heading level alone isn't sufficient evidence of a failure. For example, an <code>aria-level="4"</code> can follow an <code>aria-level="2"</code> if it correctly identifies a subsection within that section.</p>
 
-                <h3>Related filings</h3>
+                <h3>Related findings</h3>
                 <ul>
                     <li>If visible text that functions as a heading isn't identified programmatically, see <a href="{{ site.data[page.criterion][page.criterion]["13010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010401"].name }}</a>.</li>
                     <li>If a native HTML heading has an incorrect level, see <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}</a>.</li>
