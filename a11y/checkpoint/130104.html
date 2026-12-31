@@ -8,45 +8,48 @@ last-modified: December 30, 2026
         <div class="block">
             <h2>Basic Requirements</h2>
             <ul>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Visual headings must be marked up programmatically as headings.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Headings must be marked up hierarchically.</li>
-                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Heading markup must not be used on text which does not function as a heading.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Text that visually functions as a heading must be identified programmatically as a heading.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Heading levels must reflect the relationships between sections in the content.</li>
+                <li><span role="img" class="requirement fa-solid fa-circle-exclamation" aria-label="Requirement"></span> Heading markup must not be used on text that doesn't function as a heading.</li>
             </ul>
 
             <h2>Best Practices</h2>
             <ul>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> The page should be divided up into sections with headings.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> There should be a level 1 heading (<code>&lt;h1&gt;</code>) on every page.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> There should only be one level 1 heading (<code>&lt;h1&gt;</code>) on each page.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Heading elements should not be empty.</li>
-                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Headings should not skip levels.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Pages should generally be organized into meaningful sections, with headings used to identify the topic or purpose of each section. Not every page needs multiple sections or headings. Use headings when they help people understand the organization of the content and find the information they need.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Pages should generally have a level 1 heading that identifies the page's main topic or purpose. WCAG doesn't specifically require every page to have an <code>&lt;h1&gt;</code>. However, a clear main heading can help people understand what a page is about, particularly when navigating by headings.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Pages should generally have one level 1 heading that identifies the page's main topic or purpose. Multiple level 1 headings aren't automatically a WCAG failure. However, using one main heading can make the page's organization easier to understand. Use lower-level headings for subsections.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Heading elements should contain text that identifies the topic or purpose of the section they introduce. Empty headings can create unnecessary stops in screen reader heading navigation without providing useful information. A heading should communicate something meaningful about the content that follows it.</li>
+                <li><span role="img" class="best-practice fa-solid fa-circle-check" aria-label="Best Practice"></span> Heading levels should generally follow a logical sequence without skipping levels. However, skipped levels aren't automatically a WCAG failure. Evaluate whether the heading levels accurately communicate the content hierarchy.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Overview</h2>
-            <p>The following are not failures of this checkpoint:</p>
+            <p>Heading levels help people understand how a page is organized and how its sections relate to one another. Screen reader users can also use heading navigation to move directly between sections.</p>
+
+            <p>The heading levels should reflect the content hierarchy, but they don't have to follow an uninterrupted numerical sequence. The correct level depends on the heading's relationship to the surrounding content, not just its visual appearance or position on the page.</p>
+
             <ul>
-                <li>On pages with only one heading, that heading can be any level.</li>
-                <li>A level 1 heading is not required.</li>
-                <li>More than one Level 1 heading is allowed.</li>
-                <li>The level 1 heading isn't required to match the page title.</li>
-                <li>Headings do not have to be in sequence. For example, a sidebar may have a level 2 heading and appear in the DOM before the page's level 1 heading.</li>
-                <li>Skipping levels is not a failure as long as the proper hierarchy is maintained.</li>
+                <li>A page with only one heading can use any heading level that reflects its place in the content.</li>
+                <li>A page doesn't have to have a level 1 heading.</li>
+                <li>A page can have more than one level 1 heading.</li>
+                <li>The level 1 heading doesn't have to match the page title.</li>
+                <li>Headings don't have to appear in numerical order in the DOM. For example, a sidebar may appear before the main content and have a heading level that reflects its relationship to the sidebar content.</li>
+                <li>Skipping heading levels isn't automatically a failure. The levels must still communicate the correct content hierarchy.</li>
             </ul>
         </div>
 
         <div class="block">
             <h2>Testing Logic</h2>
             <script src="{{ '/assets/js/tree.js' | relative_url }}"></script>
-            <h3 id="test1">Test 1 (Headings): Are there visible headings on the page?</h3>
+            <h3 id="test1">Test 1 (Headings): Are there visible headings that introduce the page or sections of content?</h3>
             <ul role="tree" aria-labelledby="test1">
-                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headings marked up programmatically as headings?</span>
+                <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are they identified programmatically as headings?</span>
                     <ul role="group">
-                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Are the headings marked up hierarchically?</span>
+                        <li role="treeitem" aria-expanded="false"><span><strong>Yes</strong>. Do their heading levels reflect the content hierarchy?</span>
                             <ul role="group">
                                 <li role="treeitem" class="pass"><span><strong>Yes</strong>. This test passes.</span></li>
-                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Are the headings marked up using native HTML?</span>
+                                <li role="treeitem" aria-expanded="false"><span><strong>No</strong>. Is the heading implemented with native HTML?</span>
                                     <ul role="group">
                                         <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}</a>.</span></li>
                                         <li role="treeitem" class="fail"><span><strong>No</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010403"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010403"].name }}</a>.</span></li>
@@ -60,9 +63,9 @@ last-modified: December 30, 2026
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
             </ul>
 
-            <h3 id="test2">Test 2 (Non-headings): Are there programmatically identified headings that don't function as headings?</h3>
+            <h3 id="test2">Test 2 (Non-headings): Are native HTML heading elements used on text that does not function as a heading?</h3>
             <ul role="tree" aria-labelledby="test2">
-                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010403"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010403"].name }}</a>.</span></li>
+                <li role="treeitem" class="fail"><span><strong>Yes</strong>. See <a href="{{ site.data[page.criterion][page.criterion]["13010404"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010404"].name }}</a>.</span></li>
                 <li role="treeitem" class="na"><span><strong>No</strong>. This test is not applicable.</span></li>
             </ul>
         </div>
@@ -72,15 +75,10 @@ last-modified: December 30, 2026
             <h3>Desktop</h3>
             <ol>
                 <li>Use ANDI: structures to locate all programmatically identified headings.</li>
-                <li>Verify that all visually apparent headings are identified as headings by ANDI.</li>
-                <li>Compare the ANDI Output to the visual headings and verify that they match.
-                    <ul>
-                        <li>Note: If ANDI identifies a conflict between HTML markup and ARIA, the ARIA heading levels take precedence.</li>
-                    </ul>
-                </li>
+                <li>Compare the headings with the page content. Verify that text functioning as headings is identified as such, and that text not functioning as headings isn't identified as one.</li>
                 <li>Select the "view headings list" button in ANDI: structures to display the Structure Outline.</li>
-                <li>Compare the heading levels listed in the Structure Outline to the page content and verify that the heading levels match the visual heading structure.</li>
-                <li>Verify that content that does not function as a heading is not identified by ANDI as a heading.</li>
+                <li>Review the heading levels and verify that they reflect the relationships between sections in the content.</li>
+                <li>Use a screen reader to confirm that heading navigation provides a useful way to find and move between sections.</li>
             </ol>
 
             <h3>Desktop Screen Reader</h3>
@@ -92,24 +90,26 @@ last-modified: December 30, 2026
                         <li><strong>JAWS</strong>: Use <kbd>Insert</kbd>+<kbd>F6</kbd> to prompt a list of all headings.</li>
                     </ul>
                 </li>
-                <li>Verify that every element that functions as a heading is spoken as a heading by the screen reader.</li>
-                <li>Verify that content that does not function as a heading is not spoken as a heading.</li>
+                <li>Verify that text functioning as a heading is announced as a heading.</li>
+                <li>Verify that heading levels reflect the content hierarchy.</li>
+                <li>Verify that text not functioning as a heading isn't included in heading navigation.</li>
             </ol>
 
             <h4>VoiceOver</h4>
             <ol>
                 <li>Cycle through headings on the page using <kbd>VO</kbd>+<kbd>Command</kbd>+<kbd>H</kbd> (headings).</li>
-                <li>Verify that every element that functions as a heading is spoken as a heading by the screen reader.</li>
-                <li>Verify that content that does not function as a heading is not spoken as a heading.</li>
+                <li>Verify that text functioning as a heading is announced as a heading.</li>
+                <li>Verify that heading levels reflect the content hierarchy.</li>
+                <li>Verify that text not functioning as a heading isn't included in heading navigation.</li>
             </ol>
 
             <h3>Mobile Screen Reader</h3>
             <h4>VoiceOver or TalkBack</h4>
             <ol>
-                <li>Locate any text that looks and functions as a heading.</li>
-                <li>Verify that every element that functions as a heading is spoken as a heading.</li>
-                <li>Verify that the heading levels properly convey the structural hierarchy of the content.</li>
-                <li>Verify that content that does not function as a heading is not spoken as a heading.</li>
+                <li>Navigate through the content using the screen reader's heading navigation feature.</li>
+                <li>Verify that all text functioning as a heading is identified as a heading.</li>
+                <li>Verify that the heading levels reflect the content hierarchy.</li>
+                <li>Verify that text not functioning as a heading isn't identified as a heading.</li>
             </ol>
 
             <h2>Mobile App Test Procedure</h2>
@@ -119,8 +119,7 @@ last-modified: December 30, 2026
                 <li>Verify that every element that functions as a heading is spoken as a heading.
                     <ul>
                         <li>Heading levels are not announced in native app content, but they are announced in WebView content.</li>
-                        <li>The screen title may or may not be read as a heading. If not, this is not a failure.</li>
-                        <li>Modal titles may not be read as headings. This is not a failure.</li>
+                        <li>A screen or modal title doesn't necessarily need to be exposed as a heading. Evaluate its purpose and how the content is organized. If the title functions as a heading and conveys a structural relationship, verify that the relationship is available to assistive technology.</li>
                     </ul>
                 </li>
                 <li>Verify that content that does not function as a heading is not spoken as a heading.</li>
@@ -135,14 +134,14 @@ last-modified: December 30, 2026
                     <img src="{{ '/assets/images/130104-pdf-headings-reading-order.png' | relative_url }}" alt="Screenshot of Acrobat Reading Order panel with Structure types selected and tags displayed in the document pane" style="max-width: 480px;">
                 </li>
                 <li>Scroll through the document and locate all headings.</li>
-                <li>Verify that each element that functions as a heading is tagged as a heading.</li>
+                <li>Verify that each element that functions as a heading is tagged with the appropriate heading tag.</li>
                 <li>Verify that the levels of the headings properly convey the structural hierarchy of the content.</li>
                 <li>Verify that elements which are not headings are not tagged as headings.</li>
             </ol>
 
             <h3>Screen Reader</h3>
             <ol>
-                <li>Cycle through headings on the page using the <kbd>H</kbd> key (headings).</li>
+                <li>Use the screen reader's heading navigation commands to move through the document's headings.</li>
                 <li>Verify that every element on the page that functions like a heading is spoken as a heading by the screen reader.</li>
                 <li>Verify that the heading levels properly convey the semantic hierarchy of the content.</li>
                 <li>Verify that content that does not function as a heading is not spoken as a heading.</li>
