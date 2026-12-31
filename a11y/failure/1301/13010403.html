@@ -3,63 +3,82 @@ layout: default
 current: "13010403"
 criterion: "1301"
 checkpoint: "130104"
-last-modified: November 2, 2026
+last-modified: December 30, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Text that does not function as a heading is not marked up programmatically as a heading.</div>
+        	<div>
+                <p>The text is exposed according to its actual purpose in the page.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>Text that does not function as a heading is marked up as a heading.</div>
+        	<div>
+                <p>Text that does not title a page or section is marked up with an <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> element. It appears in the screen reader’s heading list as a destination, even though it does not introduce a section.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <ul>
-                    <li>Remove heading tags (<code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code>) from non-heading text.</li>
-                    <li>Use CSS to style the text as desired.</li>
-                </ul>
+                <p>Replace the heading element with markup that reflects the text’s purpose, such as <code>&lt;p&gt;</code>. Use CSS to preserve its appearance.</p>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <div style="display: block; border: 1px solid black; padding: 20px; text-align: center;">
-                    <h1>100%</h1>
-                    <p>coverage!</p>
-                </div>
-                <pre><code>&lt;h1&gt;100%&lt;/h1&gt;
+                <h3>Non-heading text styled with heading markup</h3>
+                <p></p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): ""</li>
+                </ul>
+
+                <div class="example">
+                    <div style="display: block; padding: 20px; text-align: center;">
+                        <h1>100%</h1>
+                        <p>coverage!</p>
+                    </div>
+
+                    <pre><code>&lt;h1&gt;100%&lt;/h1&gt;
 &lt;p&gt;coverage!&lt;/p&gt;</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <div style="display: block; border: 1px solid black; padding: 20px; text-align: center;"><span style="font-size: 48px; font-weight: bolder;">100%</span><br>
-                    coverage!</div>
-                <pre><code>&lt;span style="font-size: 48px; font-weight: bolder;"&gt;100%&lt;/span&gt;&lt;br&gt;
+                <h3>Text styled without heading markup</h3>
+                <p></p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>&#8595;</kbd> - read next line): ""</li>
+                </ul>
+
+                <div class="example">
+                    <div style="display: block; text-align: center;"><span style="font-size: 48px; font-weight: bolder;">100%</span><br>
+                        coverage!</div>
+                    <pre><code>&lt;span style="font-size: 48px; font-weight: bolder;"&gt;100%&lt;/span&gt;&lt;br&gt;
 coverage!</code></pre>
+                </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
+                <p>Confirm what the text does in context and check its exposed role. A byline or publication date may sit directly beneath a title without introducing a section of its own.</p>
+
+                <h3>Related findings</h3>
                 <ul>
-                    <li><strong>Programmatic headings</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["13010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010401"].name }}.</a></li>
-                    <li><strong>Heading level</strong><br>
-                        File under <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}.</a></li>
-                    <li><strong>Existence of headings:</strong><br>
-                        File under <a href="{{ site.data["2410"]["2410"]["2410"].link | relative_url }}">{{ site.data["2410"]["2410"]["2410"].name }}.</a></li>
-                    <li><strong>Descriptive headings:</strong><br>
-                        File under <a href="{{ site.data["2406"]["2406"]["2406"].link | relative_url }}">{{ site.data["2406"]["2406"]["2406"].name }}.</a></li>
+                    <li>If the text functions as a heading but is not announced as one, see <a href="{{ site.data[page.criterion][page.criterion]["13010401"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010401"].name }}</a>.</li>
+                    <li>If the text genuinely functions as a heading and only its level is wrong, see <a href="{{ site.data[page.criterion][page.criterion]["13010402"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010402"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -68,7 +87,7 @@ coverage!</code></pre>
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on programmatic markup to understand how content is arranged. Screen readers also allow users to navigate through the page with headings.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on the heading list to scan the page and jump to relevant sections. False headings make the list misleading.</li>
                 </ul>
             </div>
         </div>
@@ -79,6 +98,7 @@ coverage!</code></pre>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F43">F43: Failure of Success Criterion 1.3.1 due to using structural markup in a way that does not represent relationships in the content</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/p-as-heading">Deque: Styled <code>&lt;p&gt;</code> elements must not be used as headings</a></li>
                 </ul>
             </div>
         </div>
