@@ -9,14 +9,14 @@ last-modified: December 30, 2026
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
         	<div>
-                <p>The text is exposed according to its actual purpose in the page.</p>
+                <p>Text is identified according to its purpose and the structure of the content.</p>
             </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
         	<div>
-                <p>Text that does not title a page or section is marked up with an <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> element. It appears in the screen reader’s heading list as a destination, even though it does not introduce a section.</p>
+                <p>Text that does not introduce a section of content is marked up with an <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> element. It appears in the screen reader’s heading list as a destination, even though it doesn't function as a heading.</p>
             </div>
         </div>
 
@@ -31,7 +31,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Non-heading text styled with heading markup</h3>
-                <p>This example uses <code>&lt;h1&gt;</code> to style the text.</p>
+                <p>This example uses an <code>&lt;h1&gt;</code> element to make a statistic appear larger and bolder. The percentage is a data value, not a heading that introduces a page or section.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -54,7 +54,7 @@ last-modified: December 30, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Text styled without heading markup</h3>
-                <p>This example uses CSS to style the text, which is placed in a <code>&lt;span&gt;</code>.</p>
+                <p>This example uses CSS to style the statistic without identifying it as a heading.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -74,7 +74,7 @@ coverage!</code></pre>
         <div class="block">
             <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
-                <p>Confirm what the text does in context and check its exposed role. A byline or publication date may sit directly beneath a title without introducing a section of its own.</p>
+                <p>Confirm what the text does in context and check its exposed role. A byline or publication date may sit directly beneath a title without introducing a section of its own. Apply this finding only when the text is exposed as a heading even though it doesn't function as one.</p>
 
                 <h3>Related findings</h3>
                 <ul>
@@ -88,7 +88,7 @@ coverage!</code></pre>
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on the heading list to scan the page and jump to relevant sections. False headings make the list misleading.</li>
+                    <li><strong>Blindness/Visual Impairment:</strong> Screen reader users rely on the heading list to understand how a page is organized and move to relevant sections. Text that isn't a heading but appears in the list can make the page structure confusing and mislead users about where sections begin.</li>
                 </ul>
             </div>
         </div>
@@ -99,7 +99,6 @@ coverage!</code></pre>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
                     <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F43">F43: Failure of Success Criterion 1.3.1 due to using structural markup in a way that does not represent relationships in the content</a></li>
-                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/p-as-heading">Deque: Styled <code>&lt;p&gt;</code> elements must not be used as headings</a></li>
                 </ul>
             </div>
         </div>
