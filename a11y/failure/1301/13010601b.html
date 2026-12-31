@@ -32,11 +32,17 @@ last-modified: December 31, 2026
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Unassociated visible labels</h3>
-                <p>This form does not associate the visible label with the custom control.</p>
+                <p>This form does not associate the visible label of the text fields with the custom control. Because the text for the custom checkbox is inside the container <code>&lt;div&gt;</code>, it is already programmatically associated with the control.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>): ""</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>):
+                        <ul>
+                            <li>"edit multi line blank"</li>
+                            <li>"edit multi line blank"</li>
+                            <li>"I agree to the terms and conditions. check box not checked"</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example" style="width: 80%;">
@@ -62,7 +68,9 @@ last-modified: December 31, 2026
 &lt;span&gt;Last Name&lt;/span&gt;&lt;br&gt;
 &lt;div contenteditable="true" role="textbox" tabindex="0" autocomplete="family-name"&gt;&lt;/div&gt;
 
-&lt;div role="checkbox" tabindex="0"&gt;I agree to the terms and conditions.&lt;/div&gt;</code></pre>
+&lt;div role="checkbox" tabindex="0"&gt;I agree to the terms and conditions.
+    ...
+&lt;/div&gt;</code></pre>
                 </div>
             </div>
         </div>
@@ -71,11 +79,17 @@ last-modified: December 31, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>Associated visible labels</h3>
-                <p>This example uses <code>aria-labelledby</code> to associate the visible label with the custom control.</p>
+                <p>This example uses <code>aria-labelledby</code> to associate the visible label with the custom text fields.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>): ""</li>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>): 
+                        <ul>
+                            <li>"First Name edit multi line blank"</li>
+                            <li>"Last Name edit multi line blank"</li>
+                            <li>"I agree to the terms and conditions. check box not checked"</li>
+                        </ul>
+                    </li>
                 </ul>
 
                 <div class="example" style="width: 80%;">
@@ -86,9 +100,8 @@ last-modified: December 31, 2026
                         <div contenteditable="true" role="textbox" aria-labelledby="lname" autocomplete="family-name" style="min-height: 2em; padding: 8px; border: 1px solid #999;"></div>
                     </div>
                     <div>
-                        <script src="{{ '/assets/js/checkbox.js' | relative_url }}"></script>
                         <div class="cbExample">
-                        <div role="checkbox" tabindex="0" aria-checked="false" style="width:20em;">I agree to the terms and conditions.
+                        <div role="checkbox" tabindex="0" style="width:20em;">I agree to the terms and conditions.
                             <span id="ccbChecked" class="ccbCheckbox ccbChecked" style="display: none;"></span>
                             <span id="ccbNotChecked" class="ccbCheckbox ccbNotChecked" style="display: block;"></span>
                         </div>
@@ -100,7 +113,9 @@ last-modified: December 31, 2026
 &lt;span&gt;Last Name&lt;/span&gt;&lt;br&gt;
 &lt;div contenteditable="true" role="textbox" aria-labelledby="lname" tabindex="0" autocomplete="family-name"&gt;&lt;/div&gt;
 
-&lt;div role="checkbox" tabindex="0" aria-labelledby="cb-label"&gt;&lt;span id="cb-label"&gt;&lt;span id="cb-label"&gt;I agree to the terms and conditions.&lt;/div&gt;</code></pre>
+&lt;div role="checkbox" tabindex="0"&gt;I agree to the terms and conditions.
+    ...
+&lt;/div&gt;</code></pre>
                 </div>
             </div>
         </div>
