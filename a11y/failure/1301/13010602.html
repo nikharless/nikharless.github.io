@@ -36,7 +36,7 @@ last-modified: December 31, 2026
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>VoiceOver / Safari (<kbd>Tab</kbd>):
+                    <li>VoiceOver 11 / Safari 16 (<kbd>Tab</kbd>):
                         <ul>
                             <li>"radio button, 1 of 4, table 5 columns, 4 rows"</li>
                             <li>"radio button, 1 of 4"</li>
@@ -78,19 +78,23 @@ last-modified: December 31, 2026
                         </tr>
                     </table>
 
-                    <pre><code>&lt;table&gt;
+                    <pre><code>&lt;p&gt;How satisfied are you with the following pet services?&lt;/p&gt;
+&lt;table&gt;
     &lt;tr&gt;
-        <strong>&lt;td&gt;&lt;b&gt;First Name&lt;/b&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;b&gt;Last Name&gt;&lt;/b&gt;&lt;/td&gt;</strong>
+        &lt;th scope="col"&gt;Service&lt;/th&gt;
+        &lt;th&gt;Very Satisfied&lt;/th&gt;
+        &lt;th&gt;Somewhat Satisfied&lt;/th&gt;
+        &lt;th&gt;Somewhat Unsatisfied&lt;/th&gt;
+        &lt;th&gt;Very Unsatisfied&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;input type="text" id="fname1"&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;input type="text" id="lname1"&gt;&lt;/td&gt;
+        &lt;th scope="row"&gt;Budgie bathing&lt;/th&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-vs"&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-ss"&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-su"&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-vu"&gt;&lt;/td&gt;
     &lt;/tr&gt;
-        &lt;tr&gt;
-        &lt;td&gt;&lt;input type="text" id="fname2"&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;input type="text" id="lname2"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
+    ...
 &lt;/table&gt;</code></pre>
                 </div>
             </div>
@@ -104,9 +108,12 @@ last-modified: December 31, 2026
 
                 <p>Example screen reader output:</p>
                 <ul>
-                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>):
+                    <li>VoiceOver 11 / Safari 16 (<kbd>Tab</kbd>):
                         <ul>
-                            <li></li>
+                            <li><kbd>Tab</kbd>: "Budgie bathing Very Satisfied, table 5 columns, 4 rows"</li>
+                            <li><kbd>Tab</kbd>: "Cat counting Very Satisfied"</li>
+                            <li><kbd>Tab</kbd>: "Dog dancing Very Satisfied"</li>
+                            <li><kbd>&8594;</kbd>: "Dog dancing Somewhat Satisfied"</li>
                         </ul>
                     </li>
                 </ul>
@@ -144,19 +151,23 @@ last-modified: December 31, 2026
                         </tr>
                     </table>
 
-                    <pre><code>&lt;table&gt;
+                    <pre><code>&lt;p&gt;How satisfied are you with the following pet services?&lt;/p&gt;
+&lt;table&gt;
     &lt;tr&gt;
-        <strong>&lt;th scope="col"&gt;First Name&lt;/th&gt;
-        &lt;th scope="col"&gt;Last Name&lt;/th&gt;</strong>
+        &lt;th scope="col"&gt;Service&lt;/th&gt;
+        &lt;th <strong>id="vs"</strong>&gt;Very Satisfied&lt;/th&gt;
+        &lt;th <strong>id="ss"</strong>&gt;Somewhat Satisfied&lt;/th&gt;
+        &lt;th <strong>id="su"</strong>&gt;Somewhat Unsatisfied&lt;/th&gt;
+        &lt;th <strong>id="vu"</strong>&gt;Very Unsatisfied&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-        &lt;td&gt;&lt;input type="text" id="fname1"&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;input type="text" id="lname1"&gt;&lt;/td&gt;
+        &lt;th scope="row" <strong>id="bb"</strong>&gt;Budgie bathing&lt;/th&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-vs" <strong>aria-labelledby="bb vs"</strong>&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-ss" <strong>aria-labelledby="bb vs"</strong>&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-su" <strong>aria-labelledby="bb vs"</strong>&gt;&lt;/td&gt;
+        &lt;td align="center"&gt;&lt;input type="radio" name="bb" id="bb-vu" <strong>aria-labelledby="bb vs"</strong>&gt;&lt;/td&gt;
     &lt;/tr&gt;
-        &lt;tr&gt;
-        &lt;td&gt;&lt;input type="text" id="fname2"&gt;&lt;/td&gt;
-        &lt;td&gt;&lt;input type="text" id="lname2"&gt;&lt;/td&gt;
-    &lt;/tr&gt;
+    ...
 &lt;/table&gt;</code></pre>
                 </div>
             </div>
