@@ -4,49 +4,78 @@ current: "13010602"
 criterion: "1301"
 checkpoint: "130106"
 css: table
-last-modified: November 2, 2026
+last-modified: December 31, 2026
 ---
 {% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
         <div class="block">
         	<h2 class="{{ sc.level }}">Expected Result</h2>
-        	<div>Form elements are programmatically associated with their corresponding table headers.</div>
+        	<div>
+                <p>The relationship between the control and the table headers that identify what it edits is programmatically determinable or clear from the text.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Actual Result</h2>
-        	<div>A form element is not programmatically associated with its corresponding table header.</div>
+        	<div>
+                <p>The control’s position under a column header or beside a row header visually identifies what it edits. The exposed table structure and control name do not convey the necessary header context, so screen reader users can't tell which value the control edits.</p>
+            </div>
         </div>
 
         <div class="block">
         	<h2 class="{{ sc.level }}">Solution</h2>
         	<div>
-                <ul>
-                    <li>Use native HTML table header elements (<code>&lt;tr&gt;</code>) along with <code>scope="col"</code> or <code>scope="row"</code> to define the header/cell relationship, OR</li>
-                    <li>Use ARIA <code>role="rowheader"</code> or <code>row="columnheader"</code> on the table header elements.</li>
-                </ul>
-                <p>Native HTML is the preferred solution and should be used whenever possible.</p>
+                <p>Give the relevant header cells unique <code>id</code> values and reference them from the control’s <code>aria-labelledby</code>. Include both row and column headers when both are needed to identify the value. If the control also has its own visible label, include that label in the reference list so it remains part of the accessible name.</p>
             </div>
         </div>
 
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>HTML</h3>
+                <h3>Radio button table</h3>
+                <p></p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>):
+                        <ul>
+                            <li></li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example" style="width: 80%;">
+                    <p>How satisfied are you with the following pet services?</p>
                     <table>
                         <tr>
-                            <td><b>First Name</b></td>
-                            <td><b>Last Name</b></td>
+                            <th scope="col">Service</th>
+                            <th>Very Satisfied</th>
+                            <th>Somewhat Satisfied</th>
+                            <th>Somewhat Unsatisfied</th>
+                            <th>Very Unsatisfied</th>
                         </tr>
                         <tr>
-                            <td><input type="text" id="fname1"></td>
-                            <td><input type="text" id="lname1"></td>
+                            <th scope="row">Budgie bathing</th>
+                            <td><input type="radio" id="bb-vs"></td>
+                            <td><input type="radio" id="bb-ss"></td>
+                            <td><input type="radio" id="bb-su"></td>
+                            <td><input type="radio" id="bb-vu"></td>
                         </tr>
                         <tr>
-                            <td><input type="text" id="fname2"></td>
-                            <td><input type="text" id="lname2"></td>
+                            <th scope="row">Cat counting</th>
+                            <td><input type="radio" id="cc-vs"></td>
+                            <td><input type="radio" id="cc-ss"></td>
+                            <td><input type="radio" id="cc-su"></td>
+                            <td><input type="radio" id="cc-vu"></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Dog dancing</th>
+                            <td><input type="radio" id="dd-vs"></td>
+                            <td><input type="radio" id="dd-ss"></td>
+                            <td><input type="radio" id="dd-su"></td>
+                            <td><input type="radio" id="dd-vu"></td>
                         </tr>
                     </table>
+
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
         <strong>&lt;td&gt;&lt;b&gt;First Name&lt;/b&gt;&lt;/td&gt;
@@ -69,6 +98,17 @@ last-modified: November 2, 2026
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
                 <h3>HTML</h3>
+                <p></p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159 (<kbd>Tab</kbd>):
+                        <ul>
+                            <li></li>
+                        </ul>
+                    </li>
+                </ul>
+
                 <div class="example" style="width: 80%;">
                     <table>
                         <tr>
@@ -84,6 +124,7 @@ last-modified: November 2, 2026
                             <td><input type="text" id="lname4"></td>
                         </tr>
                     </table>
+
                     <pre><code>&lt;table&gt;
     &lt;tr&gt;
         <strong>&lt;th scope="col"&gt;First Name&lt;/th&gt;
@@ -99,51 +140,20 @@ last-modified: November 2, 2026
     &lt;/tr&gt;
 &lt;/table&gt;</code></pre>
                 </div>
-
-                <h3>ARIA</h3>
-                <div class="example" style="width: 80%;">
-                    <div role="table" class="divTable">
-                        <div role="row" class="divTableRow">
-                            <div role="columnheader" class="divTableHead">First Name</div>
-                            <div role="columnheader" class="divTableHead">Last Name</div>
-                        </div>
-                        <div role="row" class="divTableRow">
-                            <div role="cell" class="divTableCell"><input type="text" id="fname5"></div>
-                            <div role="cell" class="divTableCell"><input type="text" id="lname5"></div>
-                        </div>
-                        <div role="row" class="divTableRow">
-                            <div role="cell" class="divTableCell"><input type="text" id="fname6"></div>
-                            <div role="cell" class="divTableCell"><input type="text" id="lname6"></div>
-                        </div>
-                    </div>
-                    <pre><code>&lt;div role="table"&gt;
-    &lt;div role="row"&gt;
-        <strong>&lt;div role="columnheader"&gt;First Name&lt;/div&gt;
-        &lt;div role="columnheader"&gt;Last Name&lt;/div&gt;</strong>
-    &lt;/div&gt;
-    &lt;div role="row"&gt;
-        &lt;div role="cell"&gt;&lt;input type="text" id="fname1"&gt;&lt;/div&gt;
-        &lt;div role="cell"&gt;&lt;input type="text" id="lname1"&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div role="row"&gt;
-        &lt;div role="cell"&gt;&lt;input type="text" id="fname2"&gt;&lt;/div&gt;
-        &lt;div role="cell"&gt;&lt;input type="text" id="lname2"&gt;&lt;/div&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-                </div>
             </div>
         </div>
 
         <div class="block">
-            <h2 class="{{ sc.level }}">Not Applicable</h2>
+            <h2 class="{{ sc.level }}">Applicability</h2>
             <div>
+                <p>Identify which headers visually label the control. Check its computed accessible name and test both table navigation and direct focus. If table navigation already conveys the relationship and the context is only skipped on direct focus, that observation alone is insufficient for 1.3.1.</p>
+
+                <h3>Related findings</h3>
                 <ul>
-                    <li><strong>Labels or Instructions:</strong><br>
-                    File under <a href="{{ site.data[page.criterion][page.criterion]["13010601"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010601"].name }}.</a></li>
-                    <li><strong>Table headers without form fields:</strong><br>
-                    File under <a href="{{ site.data[page.criterion][page.criterion]["13010202"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010202"].name }}.</a></li>
-                    <li><strong>Visible labels:</strong><br>
-                    File under <a href="{{ site.data["3302"]["3302"]["33020101"].link | relative_url }}">{{ site.data["3302"]["3302"]["33020101"].name }}.</a></li>
+                    <li>If the missing association is with a dedicated visible label for a control, see <a href="{{ site.data[page.criterion][page.criterion]["13010601"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010601"].name }}</a>.</li>
+                    <li>If native HTML table headers aren't correctly associated with their data cells, see <a href="{{ site.data[page.criterion][page.criterion]["13010203"].link | relative_url }}">{{ site.data[page.criterion][page.criterion]["13010203"].name }}</a>.</li>
+                    <li>If a control has no visible label, see <a href="{{ site.data["3302"]["3302"]["33020101"].link | relative_url }}">{{ site.data["3302"]["3302"]["33020101"].name }}</a>.</li>
+                    <li>If the control has no accessible name, see <a href="{{ site.data["4102"]["4102"]["41020102"].link | relative_url }}">{{ site.data["4102"]["4102"]["41020102"].name }}</a>.</li>
                 </ul>
             </div>
         </div>
@@ -152,7 +162,7 @@ last-modified: November 2, 2026
             <h2 class="{{ sc.level }}">Disabilities Affected</h2>
             <div>
                 <ul>
-                    <li><strong>Blind/visual impairment:</strong> Screen reader users hear the table header cell text when they navigate to the form element cell without having to search around to find it.</li>
+                    <li><strong>Blind/visual impairment:</strong> Screen reader users need the same context to distinguish controls in a table and edit the intended value.</li>
                 </ul>
             </div>
         </div>
@@ -162,9 +172,8 @@ last-modified: November 2, 2026
             <div>
                 <ul>
                     <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F91">F91: Failure of Success Criterion 1.3.1 for not correctly marking up table headers</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H63">H63: Using the scope attribute to associate header cells with data cells in data tables</a></li>
-                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H43">H43: Using id and headers attributes to associate data cells with header cells in data tables</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA16">ARIA16: Using aria-labelledby to provide a name for user interface controls</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA9">ARIA9: Using aria-labelledby to concatenate a label from several text nodes</a></li>
                 </ul>
             </div>
         </div>
