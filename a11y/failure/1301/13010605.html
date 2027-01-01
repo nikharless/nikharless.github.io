@@ -30,8 +30,8 @@ last-modified: January 1, 2027
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Error next to field</h3>
-                <p></p>
+                <h3>Unassociated error messages</h3>
+                <p>This form has two fields with errors, and each has an error message directly after the field. However, the error messages are not associated with their corresponding fields, so a screen reader user navigating through the form in forms mode would not hear the error message.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -70,14 +70,16 @@ last-modified: January 1, 2027
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Error next to field</h3>
-                <p></p>
+                <h3>Associated error messages</h3>
+                <p>Here the invalid fields point to their error messages using <code>aria-describedby</code>.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159:
                         <ul>
-                            <li><kbd>Tab</kbd>: ""</li>
+                            <li><kbd>Tab</kbd>: "form landmark, First Name: edit required invalid entry First Name is required. blank"</li>
+                            <li><kbd>Tab</kbd>: "Last Name: edit required selected Smith"</li>
+                            <li><kbd>Tab</kbd>: "edit required invalid entry Date of Birth must be in format: mm/dd/yyyy selected Jan 1 1999"</li>
                         </ul>
                     </li>
                 </ul>
