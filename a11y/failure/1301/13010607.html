@@ -31,34 +31,35 @@ last-modified: January 1, 2027
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
                 <h3>Unassociated instructions inside <code>&lt;form&gt;</code></h3>
-                <p>Form instructions necessary for filling out the form successfully are placed inside the <code>&lt;form&gt;</code>. </p>
+                <p>Form instructions necessary for filling out the form successfully are placed inside the <code>&lt;form&gt;</code>. Screen reader users have no context for the emergency contact fields and may assume it should be their own information.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159:
                         <ul>
                             <li><kbd>Tab</kbd>: "Date of Birth (mm/dd/yyyy): edit blank"</li>
-                            <li><kbd>Tab</kbd>: "First Name: edit blank has auto complete"</li>
-                            <li><kbd>Tab</kbd>: "Last Name: edit blank has auto complete"</li>
+                            <li><kbd>Tab</kbd>: "First Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Last Name: edit blank"</li>
                             <li><kbd>Tab</kbd>: "Phone: edit blank"</li>
                         </ul>
                     </li>
                 </ul>
 
                 <div class="example">
+                    <p>For the sake of brevity, assume this form has multiple fields above this point.</p>
                     <form>
                         <label for="dobf" class="block_label">Date of Birth (mm/dd/yyyy):</label>
-                        <input id="dobf" type="text">
+                        <input id="dobf" type="text" autocomplete="bday">
 
                         <div>Provide contact information for your emergency contact.</div>
                         <label for="fnamef">First Name:</label>
-                        <input id="fnamef" type="text">
+                        <input id="fnamef" type="text" autocomplete="off">
 
                         <label for="lnamef">Last Name:</label>
-                        <input id="lnamef" type="text">
+                        <input id="lnamef" type="text" autocomplete="off">
 
                         <label for="phonef">Phone:</label>
-                        <input id="phonef" type="text"
+                        <input id="phonef" type="text" autocomplete="off">
                     </form>
 
                     <pre><code>&lt;form&gt;
@@ -67,7 +68,7 @@ last-modified: January 1, 2027
 
     &lt;div&gt;Provide contact information for your emergency contact.&lt;/div&gt;
     &lt;label for="fnamef"&gt;First Name:&lt;/label&gt;
-    &lt;input id="fnamef" type="text"&gt;
+    &lt;input id="fnamef" type="text" autocomplete="off"&gt;
     ...
 &lt;/form&gt;
 </code></pre>
@@ -86,28 +87,29 @@ last-modified: January 1, 2027
                     <li>NVDA 2026 / Chrome 159:
                         <ul>
                             <li><kbd>Tab</kbd>: "Date of Birth (mm/dd/yyyy): edit blank"</li>
-                            <li><kbd>Tab</kbd>: "Provide contact information for your emergency contact. grouping, First Name: edit blank has auto complete"</li>
-                            <li><kbd>Tab</kbd>: "Last Name: edit blank has auto complete"</li>
-                            <li><kbd>Tab</kbd>: "Phone: edit blank has auto complete"</li>
+                            <li><kbd>Tab</kbd>: "Provide contact information for your emergency contact. grouping, First Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Last Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Phone: edit blank"</li>
                         </ul>
                     </li>
                 </ul>
 
                 <div class="example">
+                    <p>For the sake of brevity, assume this form has multiple fields above this point.</p>
                     <form>
                         <label for="dob" class="block_label">Date of Birth (mm/dd/yyyy):</label>
-                        <input id="dob" type="text">
+                        <input id="dob" type="text" autocomplete="bday">
 
                         <fieldset>
                             <legend>Provide contact information for your emergency contact.</legend>
                             <label for="fname">First Name:</label>
-                            <input id="fname" type="text">
+                            <input id="fname" type="text" autocomplete="off">
 
                             <label for="lname">Last Name:</label>
-                            <input id="lname" type="text">
+                            <input id="lname" type="text" autocomplete="off">
 
                             <label for="phone">Phone:</label>
-                            <input id="phone" type="text">
+                            <input id="phone" type="text" autocomplete="off">
                         </fieldset>
                     </form>
 
@@ -118,7 +120,7 @@ last-modified: January 1, 2027
     &lt;fieldset&gt;
         &lt;legend&gt;Provide contact information for your emergency contact.&lt;/legend&gt;
         &lt;label for="fname"&gt;First Name:&lt;/label&gt;
-        &lt;input id="fname" type="text"&gt;
+        &lt;input id="fname" type="text" autocomplete="off"&gt;
         ...
     &lt;/fieldset&gt;
 &lt;/form&gt;
