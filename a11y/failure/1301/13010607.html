@@ -1,0 +1,154 @@
+---
+layout: default
+current: "13010606"
+criterion: "1301"
+checkpoint: "130107"
+last-modified: January 1, 2027
+---
+{% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Expected Result</h2>
+        	<div>
+                <p>Form-wide instructions are available to assistive technology users before they interact with the form.</p>
+            </div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Actual Result</h2>
+        	<div>
+                <p>The instructions are located inside the <code>&lt;form&gt;</code>. Screen reader users navigating through the form do not hear the instructions.</p>
+            </div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Solution</h2>
+        	<div>
+                <p>Place form-wide instructions before the <code>&lt;form&gt;</code> element so screen reader users encounter them before entering forms mode.</p>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Unassociated instructions inside <code>&lt;form&gt;</code></h3>
+                <p>Form instructions necessary for filling out the form successfully are placed inside the <code>&lt;form&gt;</code>. </p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159:
+                        <ul>
+                            <li><kbd>Tab</kbd>: "form landmark, Date of Birth: edit blank"</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <form>
+                        <label for="dobf" class="block_label">Date of Birth (mm/dd/yyyy):</label>
+                        <input id="dobf" type="text">
+
+                        <div>Provide contact information for your emergency contact.</div>
+                        <label for="fnamef">First Name:</label>
+                        <input id="fnamef" type="text">
+
+                        <label for="lnamef">Last Name:</label>
+                        <input id="lnamef" type="text">
+
+                        <label for="phonef">Phone:</label>
+                        <input id="phonef" type="text"
+                    </form>
+
+                    <pre><code>&lt;form&gt;
+    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
+    &lt;input id="dobf" type="text"&gt;
+
+    &lt;div&gt;Provide contact information for your emergency contact.&lt;/div&gt;
+    &lt;label for="fnamef"&gt;First Name:&lt;/label&gt;
+    &lt;input id="fnamef" type="text"&gt;
+    ...
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <div>
+                <h3>Associated instructions</h3>
+                <p>In this example, the instructions are associated with their corresponding fields using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159:
+                        <ul>
+                            <li><kbd>Tab</kbd>: "form landmark, Date of Birth: edit mm/dd/yyyy blank"</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <form>
+                        <label for="dob" class="block_label">Date of Birth (mm/dd/yyyy):</label>
+                        <input id="dob" type="text">
+
+                        <fieldset>
+                            <legend>Provide contact information for your emergency contact.</legend>
+                            <label for="fname">First Name:</label>
+                            <input id="fname" type="text">
+
+                            <label for="lname">Last Name:</label>
+                            <input id="lname" type="text">
+
+                            <label for="phone">Phone:</label>
+                            <input id="phone" type="text">
+                        </fieldset>
+                    </form>
+
+                    <pre><code>&lt;form&gt;
+    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
+    &lt;input id="dobf" type="text"&gt;
+
+    &lt;fieldset&gt;
+        &lt;legend&gt;Provide contact information for your emergency contact.&lt;/legend&gt;
+        &lt;label for="fname"&gt;First Name:&lt;/label&gt;
+        &lt;input id="fname" type="text"&gt;
+        ...
+    &lt;/fieldset&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Applicability</h2>
+            <div>
+                <p>This applies when form-wide instructions are inside the <code>&lt;form&gt;</code> as ordinary text, with no programmatic relationship to the controls they affect. Screen readers may switch to forms mode within a form and skip unassociated text.</p>
+
+                <h3>Related findings</h3>
+                <ul>
+                    <li>If the necessary instructions are absent altogether, see <a href="{{ site.data["3302"]["3302"]["3302"].link | relative_url }}">{{ site.data["3302"]["3302"]["3302"].name }}</a>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Disabilities Affected</h2>
+            <div>
+                <ul>
+                    <li><strong>Blind/visual impairment:</strong> Users need the instructions to complete the form successfully, and may miss ordinary text inside the form while navigating its controls.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">References</h2>
+            <div>
+                <ul>
+                    <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G184">G184: Providing text instructions at the beginning of a form or set of fields that describes the necessary input</a></li>
+                    <li><a href="https://www.w3.org/WAI/tutorials/forms/instructions/">W3C WAI: Form Instructions</a></li>
+                </ul>
+            </div>
+        </div>
