@@ -1,0 +1,159 @@
+---
+layout: default
+current: "13010608"
+criterion: "1301"
+checkpoint: "130106"
+last-modified: January 1, 2027
+---
+{% assign sc = site.data[page.criterion][page.criterion][page.criterion] %}
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Expected Result</h2>
+        	<div>
+                <p>Meaningful text that visually labels the field conveys the correct relationship to assistive technology.</p>
+            </div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Actual Result</h2>
+        	<div>
+                <p>Multiple <code>&lt;label&gt;</code> elements point to the same field. </p>
+            </div>
+        </div>
+
+        <div class="block">
+        	<h2 class="{{ sc.level }}">Solution</h2>
+        	<div>
+                <p>Combine the meaningful text from both labels into one visible <code>&lt;label&gt;</code> associated with the field. Verify the computed accessible name and screen reader output in the affected combination.</p>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
+            <div>
+                <h3>Multiple <code>&lt;label&gt;</code> tags</h3>
+                <p></p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159:
+                        <ul>
+                            <li><kbd>Tab</kbd>: "Date of Birth (mm/dd/yyyy): edit blank"</li>
+                            <li><kbd>Tab</kbd>: "First Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Last Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Phone: edit blank"</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <style>
+                        .example label { display:block; }
+                    </style>
+                    <form>
+                        <label>
+                            <p><b>Contact info</b></p>
+                            <label for="email">Email address</label>
+                            <input type="text" id="email">
+                            
+                            <label for="phone">Phone number</label>
+                            <input type="text" id="phone">
+                        </label>
+                    </form>
+
+                    <pre><code>&lt;form&gt;
+    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
+    &lt;input id="dobf" type="text"&gt;
+
+    &lt;div&gt;
+        &lt;!-- begin hidden instruction --&gt;
+        <strong>&lt;p&gt;Provide contact information for your emergency contact.&lt;/p&gt;</strong>
+        &lt;!-- end hidden instruction --&gt;
+        &lt;label for="fnamef"&gt;First Name:&lt;/label&gt;
+        &lt;input id="fnamef" type="text" autocomplete="off"&gt;
+        ...
+    &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
+            <div>
+                <h3>Associated instructions</h3>
+                <p>In this example, the instructions are associated with their corresponding fields using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</p>
+
+                <p>Example screen reader output:</p>
+                <ul>
+                    <li>NVDA 2026 / Chrome 159:
+                        <ul>
+                            <li><kbd>Tab</kbd>: "Date of Birth (mm/dd/yyyy): edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Provide contact information for your emergency contact. grouping, First Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Last Name: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "Phone: edit blank"</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="example">
+                    <form>
+                        <fieldset>
+                            <legend><b>Contact info</b></legend>
+                            <label for="email">Email address</label>
+                            <input type="text" id="email">
+                            
+                            <label for="phone">Phone number</label>
+                            <input type="text" id="phone">
+                        </fieldset>
+                    </form>
+
+                    <pre><code>&lt;form&gt;
+    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
+    &lt;input id="dobf" type="text"&gt;
+
+    &lt;!-- begin fieldset and legend --&gt;
+    <strong>&lt;fieldset&gt;
+        &lt;legend&gt;Provide contact information for your emergency contact.&lt;/legend&gt;</strong>
+        &lt;label for="fname"&gt;First Name:&lt;/label&gt;
+        &lt;input id="fname" type="text" autocomplete="off"&gt;
+        ...
+    &lt;/fieldset&gt;
+    &lt;!-- end fieldset and legend --&gt;
+&lt;/form&gt;
+</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Applicability</h2>
+            <div>
+                <p>If meaningful label text is unavailable in a browser/screen reader combination relevant to the product’s users and there’s no equivalent way to get that information, use this filing and record the versions and exact output.</p>
+
+                <h3>Related findings</h3>
+                <ul>
+                    <li>If the necessary instructions are absent altogether, see <a href="{{ site.data["3302"]["3302"]["3302"].link | relative_url }}">{{ site.data["3302"]["3302"]["3302"].name }}</a>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">Disabilities Affected</h2>
+            <div>
+                <ul>
+                    <li><strong>Blind/visual impairment:</strong> Losing part of a label can prevent screen reader users from identifying the field or distinguishing it from similar fields.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2 class="{{ sc.level }}">References</h2>
+            <div>
+                <ul>
+                    <li><a href="{{ sc.w3url }}">Understanding Success Criterion {{ sc.name }}</a></li>
+                    <li><a href="https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels">Deque: Form field must not have multiple label elements</a></li>
+                    <li><a href="https://www.accessibilitychecker.org/platform/engine/ace-form-multi-label/">AccessibilityChecker: Detect form controls with multiple associated label elements, which can cause inconsistent screen reader behavior</a></li> 
+                </ul>
+            </div>
+        </div>
