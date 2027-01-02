@@ -30,17 +30,15 @@ last-modified: January 1, 2027
         <div class="block">
             <h2 class="{{ sc.level }} bad"><span class="fa-solid fa-circle-xmark"></span> Failing Example</h2>
             <div>
-                <h3>Multiple <code>&lt;label&gt;</code> tags</h3>
-                <p></p>
+                <h3>Controls grouped with <code>&lt;label&gt;</code></h3>
+                <p>This example incorrectly uses <code>&lt;label&gt;</code> to associate the group label with two controls that also have their own exclusive <code>&lt;label&gt;</code>. As a result, the screen reader gives confusing announcements.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
                     <li>NVDA 2026 / Chrome 159:
                         <ul>
-                            <li><kbd>Tab</kbd>: "Date of Birth (mm/dd/yyyy): edit blank"</li>
-                            <li><kbd>Tab</kbd>: "First Name: edit blank"</li>
-                            <li><kbd>Tab</kbd>: "Last Name: edit blank"</li>
-                            <li><kbd>Tab</kbd>: "Phone: edit blank"</li>
+                            <li><kbd>Tab</kbd>: "form landmark, Contact info Email address Phone number Phone number Email address edit blank has auto complete"</li>
+                            <li><kbd>Tab</kbd>: "Phone number Phone number edit blank"</li>
                         </ul>
                     </li>
                 </ul>
@@ -61,17 +59,20 @@ last-modified: January 1, 2027
                     </form>
 
                     <pre><code>&lt;form&gt;
-    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
-    &lt;input id="dobf" type="text"&gt;
+    &lt;!-- begin outer label --&gt;
+    &lt;label&gt;
+        &lt;p&gt;&lt;b&gt;Contact info&lt;/b&gt;&lt;/p&gt;
 
-    &lt;div&gt;
-        &lt;!-- begin hidden instruction --&gt;
-        <strong>&lt;p&gt;Provide contact information for your emergency contact.&lt;/p&gt;</strong>
-        &lt;!-- end hidden instruction --&gt;
-        &lt;label for="fnamef"&gt;First Name:&lt;/label&gt;
-        &lt;input id="fnamef" type="text" autocomplete="off"&gt;
-        ...
-    &lt;/div&gt;
+        &lt;!-- begin nested label --&gt;        
+        <strong>&lt;label for="email"&gt;Email address&lt;/label&gt;</strong>
+        &lt;!-- end nested label --&gt;
+        &lt;input id="email" type="text"&gt;
+
+        &lt;!-- begin nested label --&gt;        
+        <strong>&lt;label for="phone"&gt;Phone number&lt;/label&gt;</strong>
+        &lt;!-- end nested label --&gt;
+        &lt;input id="phone" type="text"&gt;
+    &lt;/label&gt;
 &lt;/form&gt;
 </code></pre>
                 </div>
@@ -81,8 +82,8 @@ last-modified: January 1, 2027
         <div class="block">
             <h2 class="{{ sc.level }} good"> <span class="fa-solid fa-circle-check"></span> Passing Example</h2>
             <div>
-                <h3>Associated instructions</h3>
-                <p>In this example, the instructions are associated with their corresponding fields using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</p>
+                <h3>Controls grouped with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></h3>
+                <p>In this example, the controls are grouped using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</p>
 
                 <p>Example screen reader output:</p>
                 <ul>
@@ -109,15 +110,19 @@ last-modified: January 1, 2027
                     </form>
 
                     <pre><code>&lt;form&gt;
-    &lt;label for="dobf"&gt;Date of Birth (mm/dd/yyyy):&lt;/label&gt;
-    &lt;input id="dobf" type="text"&gt;
-
     &lt;!-- begin fieldset and legend --&gt;
     <strong>&lt;fieldset&gt;
-        &lt;legend&gt;Provide contact information for your emergency contact.&lt;/legend&gt;</strong>
-        &lt;label for="fname"&gt;First Name:&lt;/label&gt;
-        &lt;input id="fname" type="text" autocomplete="off"&gt;
-        ...
+        &lt;legend&gt;&lt;b&gt;Contact info&lt;/b&gt;&lt;/legend&gt;</strong>
+
+        &lt;!-- begin label --&gt;
+        <strong>&lt;label for="email"&gt;Email address&lt;/label&gt;</strong>
+        &lt;!-- end label --&gt;
+        &lt;input id="email" type="text"&gt;
+        
+        &lt;!-- begin label --&gt;
+        <strong>&lt;label for="phone"&gt;Phone number&lt;/label&gt;</strong>
+        &lt;!-- end label --&gt;
+        &lt;input id="phone" type="text"&gt;
     &lt;/fieldset&gt;
     &lt;!-- end fieldset and legend --&gt;
 &lt;/form&gt;
